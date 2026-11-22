@@ -1,0 +1,8 @@
+ngay  giay_moi_truy_van
+  T2              0.429
+  T4              0.434
+  T6              0.451
+  T7              0.430
+  CN              0.435
+Song song = tuần tự trên 20 truy vấn × 5 lịch: True
+Ước tính chạy đủ 1200 truy vấn × 5 lịch trên 11 tiến trình: khoảng 4 phút (lịch chính riêng: 1 phút)

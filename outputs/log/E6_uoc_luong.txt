@@ -1,0 +1,6 @@
+T2 0.051 s/truy vấn, khớp 20/20
+T4 0.049 s/truy vấn, khớp 20/20
+T6 0.052 s/truy vấn, khớp 20/20
+T7 0.051 s/truy vấn, khớp 20/20
+CN 0.058 s/truy vấn, khớp 20/20
+Ước tính đủ 1200 truy vấn × 5 lịch trên 11 tiến trình: khoảng 0 phút

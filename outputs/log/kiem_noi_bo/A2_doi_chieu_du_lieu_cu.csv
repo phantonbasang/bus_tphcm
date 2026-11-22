@@ -1,0 +1,13 @@
+ma,bang,van_de,so_luong,so_luong_du_lieu_cu,khop
+V01,Tuyến,"Không phải xe buýt đường bộ (metro, đường sông)",2,2,True
+V02,Chiều,Không có chuyến nào theo lịch đang dùng,6,6,True
+V03,Chiều,Chỉ có hai trạm đầu cuối,17,17,True
+V04,Chiều,Thời gian chạy thiếu hoặc cho tốc độ ngoài 8 đến 60 km/h,6,6,True
+V05,Chiều,Hai chiều của một tuyến ghi cùng một hướng,6,6,True
+V06,Trạm,Không ở trạng thái đang khai thác,184,184,True
+V07,Lịch,Bị lịch mới hơn thay thế,2,2,True
+V08,Lịch,Chưa có hiệu lực vào ngày tải,2,2,True
+V09,Lịch,Không có chuyến nào,2,2,True
+V10,Chuyến,Thuộc lịch không dùng cho ngày tải,136,136,True
+V11,Đường đi,Điểm trùng với điểm liền trước,32778,32778,True
+V12,Giá vé,Tuyến miễn vé mà eBMS còn ghi giá lớn hơn 0,141,141,True

@@ -1,0 +1,12 @@
+buoc,tep,co_lan_1,co_lan_2,giong_het
+A3,data/processed/chieu_pham_vi.parquet,True,True,True
+A3,data/processed/diem_dung.parquet,True,True,True
+A3,data/processed/gio_den_tram.parquet,True,True,True
+A3,outputs/bang/A3_kiem_dieu_kien.csv,True,True,True
+A3,outputs/bang/A3_kiem_dieu_kien.md,True,True,True
+A3,outputs/bang/A3_pham_vi_noi_suy.csv,True,True,True
+A3,outputs/bang/A3_so_sanh_noi_suy.csv,True,True,True
+A3,outputs/bang/A3_so_sanh_noi_suy.md,True,True,True
+A3,outputs/bang/A3_tram_doi_thu_tu.csv,True,True,True
+A3,outputs/log/A3_doan_vi_pham.csv,True,True,True
+A3,outputs/log/kiem_noi_bo/A3_doi_chieu_du_lieu_cu.csv,True,True,True

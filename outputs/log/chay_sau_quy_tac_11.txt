@@ -1,0 +1,649 @@
+== 1. Chạy lại A2–A9 (lần 1 + lần 2)
+
+===== Chạy lại A2 =====
+ ma     bang                                                   van_de  so_luong
+V01    Tuyến          Không phải xe buýt đường bộ (metro, đường sông)         2
+V02    Chiều                  Không có chuyến nào theo lịch đang dùng         6
+V03    Chiều                                 Chỉ có hai trạm đầu cuối        17
+V04    Chiều Thời gian chạy thiếu hoặc cho tốc độ ngoài 8 đến 60 km/h         6
+V05    Chiều               Hai chiều của một tuyến ghi cùng một hướng         6
+V06     Trạm                        Không ở trạng thái đang khai thác       184
+V07     Lịch                                 Bị lịch mới hơn thay thế         2
+V08     Lịch                            Chưa có hiệu lực vào ngày tải         2
+V09     Lịch                                      Không có chuyến nào         2
+V10   Chuyến                       Thuộc lịch không dùng cho ngày tải       136
+V11 Đường đi                           Điểm trùng với điểm liền trước     32778
+V12   Giá vé              Tuyến miễn vé mà eBMS còn ghi giá lớn hơn 0       141
+
+Kiểm toàn vẹn:
+                                        phep_kiem  dat
+           Chiều nào cũng thuộc một tuyến có thật True
+              Tuyến nào cũng có ít nhất một chiều True
+  Danh sách trạm nào cũng thuộc một chiều có thật True
+                 Chiều nào cũng có danh sách trạm True
+      Trạm trên chiều nào cũng có trong bảng trạm True
+        Trạm nào cũng được ít nhất một chiều dùng True
+            Lịch nào cũng thuộc một chiều có thật True
+           Chuyến nào cũng thuộc một lịch có thật True
+        Đường đi nào cũng thuộc một chiều có thật True
+                       Chiều nào cũng có đường đi True
+          Bảng giá có đúng một dòng cho mỗi tuyến True
+     Tuyến miễn vé nào cũng có giá áp dụng bằng 0 True
+Không chiều nào có hai lịch dùng cho cùng một thứ True
+                Khóa chính không trùng ở mọi bảng True
+                Đủ 134 số hiệu miễn vé, khớp eBMS True
+
+Trạm có thông tin khác nhau giữa các chiều: 0
+Chiều sẵn sàng nội suy: 314 trên 338
+Chuyến dùng cho ngày tải: 21434 trên 21570
+Parquet: data/interim/sach/tuyen.parquet, data/interim/sach/chieu.parquet, data/interim/sach/tram.parquet, data/interim/sach/tram_theo_chieu.parquet, data/interim/sach/lich.parquet, data/interim/sach/chuyen.parquet, data/interim/sach/duong_di.parquet, data/interim/sach/gia_ve.parquet
+
+A2: ĐẠT (đủ 12 loại: True; kiểm nội bộ: 12/12; toàn vẹn: 15/15)
+ ma     bang                                                   van_de  so_luong
+V01    Tuyến          Không phải xe buýt đường bộ (metro, đường sông)         2
+V02    Chiều                  Không có chuyến nào theo lịch đang dùng         6
+V03    Chiều                                 Chỉ có hai trạm đầu cuối        17
+V04    Chiều Thời gian chạy thiếu hoặc cho tốc độ ngoài 8 đến 60 km/h         6
+V05    Chiều               Hai chiều của một tuyến ghi cùng một hướng         6
+V06     Trạm                        Không ở trạng thái đang khai thác       184
+V07     Lịch                                 Bị lịch mới hơn thay thế         2
+V08     Lịch                            Chưa có hiệu lực vào ngày tải         2
+V09     Lịch                                      Không có chuyến nào         2
+V10   Chuyến                       Thuộc lịch không dùng cho ngày tải       136
+V11 Đường đi                           Điểm trùng với điểm liền trước     32778
+V12   Giá vé              Tuyến miễn vé mà eBMS còn ghi giá lớn hơn 0       141
+
+Kiểm toàn vẹn:
+                                        phep_kiem  dat
+           Chiều nào cũng thuộc một tuyến có thật True
+              Tuyến nào cũng có ít nhất một chiều True
+  Danh sách trạm nào cũng thuộc một chiều có thật True
+                 Chiều nào cũng có danh sách trạm True
+      Trạm trên chiều nào cũng có trong bảng trạm True
+        Trạm nào cũng được ít nhất một chiều dùng True
+            Lịch nào cũng thuộc một chiều có thật True
+           Chuyến nào cũng thuộc một lịch có thật True
+        Đường đi nào cũng thuộc một chiều có thật True
+                       Chiều nào cũng có đường đi True
+          Bảng giá có đúng một dòng cho mỗi tuyến True
+     Tuyến miễn vé nào cũng có giá áp dụng bằng 0 True
+Không chiều nào có hai lịch dùng cho cùng một thứ True
+                Khóa chính không trùng ở mọi bảng True
+                Đủ 134 số hiệu miễn vé, khớp eBMS True
+
+Trạm có thông tin khác nhau giữa các chiều: 0
+Chiều sẵn sàng nội suy: 314 trên 338
+Chuyến dùng cho ngày tải: 21434 trên 21570
+Parquet: data/interim/sach/tuyen.parquet, data/interim/sach/chieu.parquet, data/interim/sach/tram.parquet, data/interim/sach/tram_theo_chieu.parquet, data/interim/sach/lich.parquet, data/interim/sach/chuyen.parquet, data/interim/sach/duong_di.parquet, data/interim/sach/gia_ve.parquet
+
+A2: ĐẠT (đủ 12 loại: True; kiểm nội bộ: 12/12; toàn vẹn: 15/15)
+A2: 13/13 tệp giống hệt
+
+===== Chạy lại A3 =====
+Phạm vi nội suy:
+                      so_chieu  so_chuyen
+nhom_noi_suy                            
+Chỉ có hai trạm             2        110
+Không có chuyến             3          0
+Nội suy bình thường       306      20272
+
+Kiểm nội bộ (kiem_noi_bo):
+                  chi_so  thuc_te  du_lieu_cu  khop
+               so_tuyen      166         166  True
+               so_chieu      311         311  True
+              so_chuyen    20382       20382  True
+           so_luot_dung    13734       13734  True
+        so_dong_gio_den   940907      940907  True
+so_luot_dung_doi_thu_tu       14          14  True
+    so_chieu_doi_thu_tu        5           5  True
+
+Độ lệch chiếu trạm lên đường đi (m): {'count': 13734.0, 'mean': 0.3, 'std': 1.5, 'min': 0.0, '50%': 0.1, '90%': 0.3, '99%': 7.3, 'max': 57.1}
+Tốc độ trung bình chuyến (km/h): min 11.8 | trung vị 21.3 | max 52.7 | ngoài 8–60: 0
+
+So sánh ba cách:
+                         so_sanh  trung_vi_phut  p90_phut  p99_phut  lon_nhat_phut  ti_le_lech_tren_2_phut_%  ti_le_lech_tren_5_phut_%  so_luot_dung
+A (chia đều theo trạm) so với C           2.22     15.35     72.27         144.39                     53.27                     25.07       13651.0
+    B (đường chim bay) so với C           0.55      2.21     10.71          21.76                     11.46                      3.18       13651.0
+
+Kiểm điều kiện:
+                                                    phep_kiem  so_vi_pham  dat  dieu_kien_ke_hoach
+                Giờ không giảm dọc chuyến (giây đã làm tròn)           0 True                True
+Tốc độ đoạn trong 8–60 km/h (theo giờ nội suy chưa làm tròn)           0 True                True
+                    Không có đoạn dài > 0 m mà thời gian = 0           0 True               False
+                               Giờ ở trạm đầu = giờ xuất bến           0 True               False
+                                Giờ ở trạm cuối = giờ về bến           0 True               False
+                Số dòng = số chuyến × số điểm dừng của chiều           0 True               False
+
+A3: ĐẠT | kiểm phụ: 6/6 | kiểm nội bộ: 7/7
+Phạm vi nội suy:
+                      so_chieu  so_chuyen
+nhom_noi_suy                            
+Chỉ có hai trạm             2        110
+Không có chuyến             3          0
+Nội suy bình thường       306      20272
+
+Kiểm nội bộ (kiem_noi_bo):
+                  chi_so  thuc_te  du_lieu_cu  khop
+               so_tuyen      166         166  True
+               so_chieu      311         311  True
+              so_chuyen    20382       20382  True
+           so_luot_dung    13734       13734  True
+        so_dong_gio_den   940907      940907  True
+so_luot_dung_doi_thu_tu       14          14  True
+    so_chieu_doi_thu_tu        5           5  True
+
+Độ lệch chiếu trạm lên đường đi (m): {'count': 13734.0, 'mean': 0.3, 'std': 1.5, 'min': 0.0, '50%': 0.1, '90%': 0.3, '99%': 7.3, 'max': 57.1}
+Tốc độ trung bình chuyến (km/h): min 11.8 | trung vị 21.3 | max 52.7 | ngoài 8–60: 0
+
+So sánh ba cách:
+                         so_sanh  trung_vi_phut  p90_phut  p99_phut  lon_nhat_phut  ti_le_lech_tren_2_phut_%  ti_le_lech_tren_5_phut_%  so_luot_dung
+A (chia đều theo trạm) so với C           2.22     15.35     72.27         144.39                     53.27                     25.07       13651.0
+    B (đường chim bay) so với C           0.55      2.21     10.71          21.76                     11.46                      3.18       13651.0
+
+Kiểm điều kiện:
+                                                    phep_kiem  so_vi_pham  dat  dieu_kien_ke_hoach
+                Giờ không giảm dọc chuyến (giây đã làm tròn)           0 True                True
+Tốc độ đoạn trong 8–60 km/h (theo giờ nội suy chưa làm tròn)           0 True                True
+                    Không có đoạn dài > 0 m mà thời gian = 0           0 True               False
+                               Giờ ở trạm đầu = giờ xuất bến           0 True               False
+                                Giờ ở trạm cuối = giờ về bến           0 True               False
+                Số dòng = số chuyến × số điểm dừng của chiều           0 True               False
+
+A3: ĐẠT | kiểm phụ: 6/6 | kiểm nội bộ: 7/7
+A3: 11/11 tệp giống hệt
+
+===== Chạy lại A4 =====
+Điều kiện đạt:
+    chi_so  ky_vong  thuc_te  dat
+ so_tuyen      166      166 True
+  so_tram     5870     5870 True
+so_chuyen    20366    20366 True
+
+Lịch hết hạn trước 2026-10-10 bị bỏ: 2 lịch, 16 chuyến
+Chiều gán lại hướng: 0 | lượt dừng phải nhích quãng đường: 0
+
+Kiểm tham chiếu:
+                                                                              phep_kiem  dat
+Khóa chính duy nhất (route_id, stop_id, service_id, trip_id, (trip_id, stop_sequence)) True
+                                        trips.route_id ⊆ routes; service_id = calendar True
+                                           stop_times.trip_id = trips; stop_id ⊆ stops True
+                                                               trips.shape_id = shapes True
+                                   fare_rules phủ mọi tuyến; fare_id ⊆ fare_attributes True
+                                                      Trạm trong GTFS có tọa độ hợp lệ True
+                     Không lịch nào đã bị thay thế; không ngày nào hai lịch chồng nhau True
+                                               Ngày bắt đầu ≤ ngày kết thúc ở mọi lịch True
+                                              shape_dist_traveled tăng ngặt dọc chuyến True
+                                               Trạm xa nhất không vượt độ dài đường đi True
+                                                               Mọi tuyến đều có chuyến True
+                                                        Tuyến thu tiền nào cũng có giá True
+
+Tổng kết:
+                 tep  so_dong  dung_luong_MB
+         agency.txt        1           0.00
+       calendar.txt      334           0.01
+fare_attributes.txt       19           0.00
+     fare_rules.txt      166           0.00
+      feed_info.txt        1           0.00
+         routes.txt      166           0.03
+         shapes.txt    93672           3.38
+     stop_times.txt   940411          44.44
+          stops.txt     5870           0.69
+          trips.txt    20366           1.08
+
+Kiểm nội bộ (kiem_noi_bo):
+                 tep  so_dong  so_dong_du_lieu_cu  noi_dung_giong_het
+         agency.txt        1                   1                True
+       calendar.txt      334                 334                True
+fare_attributes.txt       19                  19                True
+     fare_rules.txt      166                 166                True
+      feed_info.txt        1                   1                True
+         routes.txt      166                 166                True
+         shapes.txt    93672               93672                True
+     stop_times.txt   940411              940411                True
+          stops.txt     5870                5870                True
+          trips.txt    20366               20366                True
+
+Tệp nén: data/gtfs_tphcm.zip (7.6 MB)
+
+A4: ĐẠT | kiểm tham chiếu 12/12 | kiểm nội bộ 10/10 tệp
+Điều kiện đạt:
+    chi_so  ky_vong  thuc_te  dat
+ so_tuyen      166      166 True
+  so_tram     5870     5870 True
+so_chuyen    20366    20366 True
+
+Lịch hết hạn trước 2026-10-10 bị bỏ: 2 lịch, 16 chuyến
+Chiều gán lại hướng: 0 | lượt dừng phải nhích quãng đường: 0
+
+Kiểm tham chiếu:
+                                                                              phep_kiem  dat
+Khóa chính duy nhất (route_id, stop_id, service_id, trip_id, (trip_id, stop_sequence)) True
+                                        trips.route_id ⊆ routes; service_id = calendar True
+                                           stop_times.trip_id = trips; stop_id ⊆ stops True
+                                                               trips.shape_id = shapes True
+                                   fare_rules phủ mọi tuyến; fare_id ⊆ fare_attributes True
+                                                      Trạm trong GTFS có tọa độ hợp lệ True
+                     Không lịch nào đã bị thay thế; không ngày nào hai lịch chồng nhau True
+                                               Ngày bắt đầu ≤ ngày kết thúc ở mọi lịch True
+                                              shape_dist_traveled tăng ngặt dọc chuyến True
+                                               Trạm xa nhất không vượt độ dài đường đi True
+                                                               Mọi tuyến đều có chuyến True
+                                                        Tuyến thu tiền nào cũng có giá True
+
+Tổng kết:
+                 tep  so_dong  dung_luong_MB
+         agency.txt        1           0.00
+       calendar.txt      334           0.01
+fare_attributes.txt       19           0.00
+     fare_rules.txt      166           0.00
+      feed_info.txt        1           0.00
+         routes.txt      166           0.03
+         shapes.txt    93672           3.38
+     stop_times.txt   940411          44.44
+          stops.txt     5870           0.69
+          trips.txt    20366           1.08
+
+Kiểm nội bộ (kiem_noi_bo):
+                 tep  so_dong  so_dong_du_lieu_cu  noi_dung_giong_het
+         agency.txt        1                   1                True
+       calendar.txt      334                 334                True
+fare_attributes.txt       19                  19                True
+     fare_rules.txt      166                 166                True
+      feed_info.txt        1                   1                True
+         routes.txt      166                 166                True
+         shapes.txt    93672               93672                True
+     stop_times.txt   940411              940411                True
+          stops.txt     5870                5870                True
+          trips.txt    20366               20366                True
+
+Tệp nén: data/gtfs_tphcm.zip (7.6 MB)
+
+A4: ĐẠT | kiểm tham chiếu 12/12 | kiểm nội bộ 10/10 tệp
+A4: 19/19 tệp giống hệt
+
+===== Chạy lại A5 =====
+                         chi_so  ky_vong  thuc_te  dat
+                   Số lỗi ERROR        0        0 True
+  Số lỗi hệ thống của validator        0        0 True
+Loại WARNING chưa có giải thích        0        0 True
+
+  muc_do                                      ma  so_luong                                                                theo_tep_truong_trong_mau
+WARNING            mixed_case_recommended_field       981 trips.txt:trip_headsign (932); stops.txt:stop_name (48); routes.txt:route_short_name (1)
+   INFO trip_headsign_matches_intermediate_stop      1568                                                                                         
+
+A5: ĐẠT
+                         chi_so  ky_vong  thuc_te  dat
+                   Số lỗi ERROR        0        0 True
+  Số lỗi hệ thống của validator        0        0 True
+Loại WARNING chưa có giải thích        0        0 True
+
+  muc_do                                      ma  so_luong                                                                theo_tep_truong_trong_mau
+WARNING            mixed_case_recommended_field       981 trips.txt:trip_headsign (932); stops.txt:stop_name (48); routes.txt:route_short_name (1)
+   INFO trip_headsign_matches_intermediate_stop      1568                                                                                         
+
+A5: ĐẠT
+A5: 5/5 tệp giống hệt
+
+===== Chạy lại A6 =====
+Nạp lại bảng đường đã đọc: {'tep': 'vietnam-latest.osm.pbf', 'dung_luong_MB': 315.3, 'so_way': 571870, 'cac_khung': [[10.189586, 105.93783599999999, 11.672208, 107.698143], [8.631082999999999, 106.554934, 8.782675000000001, 106.706965]], 'giay_doc': 401}
+Dựng mạng: 31 giây
+Bảng đi bộ: 49010 cặp, xong sau 90 giây
+
+Điều kiện đạt:
+                                   chi_so  ky_vong  thuc_te  dat
+                           Trạm gắn được   5870.0   5870.0 True
+Độ lệch chiếu trung vị (m), làm tròn 0,1      6.4      6.4 True
+
+Tổng kết:
+                                                  chi_so                           gia_tri
+                                                Tệp OSM vietnam-latest.osm.pbf (315.3 MB)
+                                Số way đi bộ trong vùng                            571870
+  Số nút (sau khi bỏ mẩu rời < 200 nút, kể cả nút trạm)                           3390094
+                    Số cạnh đường (kể cả cạnh nối trạm)                           3545782
+                         Tổng chiều dài cạnh đường (km)                            111930
+                      Số cạnh băng qua đường (C = 50 m)                             50277
+                                 Trạm gắn được vào mạng                         5870/5870
+Độ lệch chiếu trạm: trung vị / P90 / P99 / lớn nhất (m)          6.4 / 11.6 / 22.3 / 57.0
+                       Trạm lệch > 100 m (cần kiểm tay)                                 0
+
+Theo mức băng qua đường:
+                   cach_tinh  cap_le_300m  cap_le_500m  cap_le_800m  he_so_duong_vong_trung_vi  he_so_duong_vong_p90
+                Đường thẳng         9455        21992        49010                        NaN                   NaN
+         Đường phố, C = 0 m         5958        14861        32329                      1.196                 1.584
+        Đường phố, C = 30 m         6710        15823        33701                      1.136                 1.461
+Đường phố, C = 50 m (chính)         7216        16551        35020                      1.102                 1.399
+
+Phép kiểm:
+                                                      phep_kiem  so_ca  so_ca_sai  dat
+             Quãng đường phố ≥ đường thẳng (mọi cặp, ba mức C) 147030          0 True
+            Bằng Dijkstra viết riêng (heapq, không dùng scipy)    150          0 True
+                                            Đối xứng hai chiều  49010          0 True
+Điểm đặt tại trạm: 0 m tới chính trạm, bằng bảng tới trạm khác   5421          0 True
+              Cỡ ô lưới 2 km và 8 km cho cùng kết quả với 4 km  98020          0 True
+                    Hai điểm bất kỳ: đối xứng và ≥ đường thẳng    200          0 True
+      Bất đẳng thức tam giác d(a,c) ≤ d(a,b)+d(b,c) (Brief A1)   1000          0 True
+
+Kiểm nội bộ (kiem_noi_bo):
+                                            muc kich_thuoc kich_thuoc_du_lieu_cu  giong
+                         mang_di_bo.npz: vi_do (3390094,)            (3390094,)   True
+                       mang_di_bo.npz: kinh_do (3390094,)            (3390094,)   True
+                        mang_di_bo.npz: canh_u (3596059,)            (3596059,)   True
+                        mang_di_bo.npz: canh_v (3596059,)            (3596059,)   True
+                      mang_di_bo.npz: canh_met (3596059,)            (3596059,)   True
+                 mang_di_bo.npz: canh_bang_qua (3596059,)            (3596059,)   True
+                       mang_di_bo.npz: ma_tram    (5870,)               (5870,)   True
+                      mang_di_bo.npz: nut_tram    (5870,)               (5870,)   True
+                     mang_di_bo.npz: lech_tram    (5870,)               (5870,)   True
+                    mang_di_bo.npz: bang_qua_m         ()                    ()   True
+             di_bo_giua_tram_duong_pho: tram_1      49010                 49010   True
+             di_bo_giua_tram_duong_pho: tram_2      49010                 49010   True
+di_bo_giua_tram_duong_pho: khoang_cach_thang_m      49010                 49010   True
+      di_bo_giua_tram_duong_pho: khoang_cach_m      49010                 49010   True
+  di_bo_giua_tram_duong_pho: khoang_cach_bq0_m      49010                 49010   True
+ di_bo_giua_tram_duong_pho: khoang_cach_bq30_m      49010                 49010   True
+
+A6: ĐẠT | phép kiểm 7/7 | kiểm nội bộ 16/16 mục
+Đọc pbf: {'tep': 'vietnam-latest.osm.pbf', 'dung_luong_MB': 315.3, 'so_way': 571870, 'cac_khung': [[10.189586, 105.93783599999999, 11.672208, 107.698143], [8.631082999999999, 106.554934, 8.782675000000001, 106.706965]], 'giay_doc': 339}
+Dựng mạng: 31 giây
+Bảng đi bộ: 49010 cặp, xong sau 87 giây
+
+Điều kiện đạt:
+                                   chi_so  ky_vong  thuc_te  dat
+                           Trạm gắn được   5870.0   5870.0 True
+Độ lệch chiếu trung vị (m), làm tròn 0,1      6.4      6.4 True
+
+Tổng kết:
+                                                  chi_so                           gia_tri
+                                                Tệp OSM vietnam-latest.osm.pbf (315.3 MB)
+                                Số way đi bộ trong vùng                            571870
+  Số nút (sau khi bỏ mẩu rời < 200 nút, kể cả nút trạm)                           3390094
+                    Số cạnh đường (kể cả cạnh nối trạm)                           3545782
+                         Tổng chiều dài cạnh đường (km)                            111930
+                      Số cạnh băng qua đường (C = 50 m)                             50277
+                                 Trạm gắn được vào mạng                         5870/5870
+Độ lệch chiếu trạm: trung vị / P90 / P99 / lớn nhất (m)          6.4 / 11.6 / 22.3 / 57.0
+                       Trạm lệch > 100 m (cần kiểm tay)                                 0
+
+Theo mức băng qua đường:
+                   cach_tinh  cap_le_300m  cap_le_500m  cap_le_800m  he_so_duong_vong_trung_vi  he_so_duong_vong_p90
+                Đường thẳng         9455        21992        49010                        NaN                   NaN
+         Đường phố, C = 0 m         5958        14861        32329                      1.196                 1.584
+        Đường phố, C = 30 m         6710        15823        33701                      1.136                 1.461
+Đường phố, C = 50 m (chính)         7216        16551        35020                      1.102                 1.399
+
+Phép kiểm:
+                                                      phep_kiem  so_ca  so_ca_sai  dat
+             Quãng đường phố ≥ đường thẳng (mọi cặp, ba mức C) 147030          0 True
+            Bằng Dijkstra viết riêng (heapq, không dùng scipy)    150          0 True
+                                            Đối xứng hai chiều  49010          0 True
+Điểm đặt tại trạm: 0 m tới chính trạm, bằng bảng tới trạm khác   5421          0 True
+              Cỡ ô lưới 2 km và 8 km cho cùng kết quả với 4 km  98020          0 True
+                    Hai điểm bất kỳ: đối xứng và ≥ đường thẳng    200          0 True
+      Bất đẳng thức tam giác d(a,c) ≤ d(a,b)+d(b,c) (Brief A1)   1000          0 True
+
+Kiểm nội bộ (kiem_noi_bo):
+                                            muc kich_thuoc kich_thuoc_du_lieu_cu  giong
+                         mang_di_bo.npz: vi_do (3390094,)            (3390094,)   True
+                       mang_di_bo.npz: kinh_do (3390094,)            (3390094,)   True
+                        mang_di_bo.npz: canh_u (3596059,)            (3596059,)   True
+                        mang_di_bo.npz: canh_v (3596059,)            (3596059,)   True
+                      mang_di_bo.npz: canh_met (3596059,)            (3596059,)   True
+                 mang_di_bo.npz: canh_bang_qua (3596059,)            (3596059,)   True
+                       mang_di_bo.npz: ma_tram    (5870,)               (5870,)   True
+                      mang_di_bo.npz: nut_tram    (5870,)               (5870,)   True
+                     mang_di_bo.npz: lech_tram    (5870,)               (5870,)   True
+                    mang_di_bo.npz: bang_qua_m         ()                    ()   True
+             di_bo_giua_tram_duong_pho: tram_1      49010                 49010   True
+             di_bo_giua_tram_duong_pho: tram_2      49010                 49010   True
+di_bo_giua_tram_duong_pho: khoang_cach_thang_m      49010                 49010   True
+      di_bo_giua_tram_duong_pho: khoang_cach_m      49010                 49010   True
+  di_bo_giua_tram_duong_pho: khoang_cach_bq0_m      49010                 49010   True
+ di_bo_giua_tram_duong_pho: khoang_cach_bq30_m      49010                 49010   True
+
+A6: ĐẠT | phép kiểm 7/7 | kiểm nội bộ 16/16 mục
+A6: 13/13 tệp giống hệt
+
+===== Chạy lại A7 =====
+
+Điều kiện đạt:
+ loai_ngay                      ky_vong                      thuc_te  dat
+       T2  3 tuyến (0 nghỉ), 41 chuyến  3 tuyến (0 nghỉ), 41 chuyến True
+       T6  2 tuyến (0 nghỉ), 21 chuyến  2 tuyến (0 nghỉ), 21 chuyến True
+       T7 15 tuyến (5 nghỉ), 76 chuyến 15 tuyến (5 nghỉ), 76 chuyến True
+       CN 18 tuyến (9 nghỉ), 89 chuyến 18 tuyến (9 nghỉ), 89 chuyến True
+       T3                 giống thứ Tư       0 tuyến, 0 chuyến khác True
+       T5                 giống thứ Tư       0 tuyến, 0 chuyến khác True
+
+So với thứ Tư:
+ loai_ngay       ngay  so_chuyen  so_tuyen_chay  so_tuyen_lech_so_chuyen  so_tuyen_nghi  so_chuyen_lech_tong_tri_tuyet_doi  so_tuyen_khac_tap_chuyen  so_chuyen_khac_tap_chuyen
+       T2 2026-10-12      19591            166                        3              0                                 41                         3                        457
+       T3 2026-10-13      19550            166                        0              0                                  0                         0                          0
+       T5 2026-10-15      19550            166                        0              0                                  0                         0                          0
+       T6 2026-10-16      19571            166                        2              0                                 21                         2                        261
+       T7 2026-10-17      19576            161                       15              5                                 76                        17                       1550
+       CN 2026-10-18      19575            157                       18              9                                 89                        19                       1595
+       T4 2026-10-14      19550            166                        0              0                                  0                         0                          0
+
+Cấu trúc:
+ loai_ngay       ngay  so_tuyen_raptor  so_chuyen_ke_ca_lien_ngay  so_luot_dung  so_canh_di_bo_co_huong
+       T2 2026-10-12              311                      19644        896594                   70040
+       T4 2026-10-14              311                      19601        895069                   70040
+       T6 2026-10-16              311                      19622        895814                   70040
+       T7 2026-10-17              302                      19629        896330                   70040
+       CN 2026-10-18              295                      19628        896513                   70040
+
+Kiểm cấu trúc (lỗi):
+ Empty DataFrame
+Columns: [loai_ngay, phep_kiem, ket_qua, dat]
+Index: []
+
+Kiểm nội bộ (kiem_noi_bo):
+         muc  giong
+    ma_tram   True
+   so_tuyen   True
+  so_chuyen   True
+ tuyen_tram   True
+  tuyen_len   True
+tuyen_xuong   True
+    gio_den   True
+     gio_di   True
+  lech_ngay   True
+ di_bo_tram   True
+  di_bo_met   True
+  ma_chuyen   True
+
+Kiểm cấu trúc: 30 / 30
+A7: ĐẠT
+
+Điều kiện đạt:
+ loai_ngay                      ky_vong                      thuc_te  dat
+       T2  3 tuyến (0 nghỉ), 41 chuyến  3 tuyến (0 nghỉ), 41 chuyến True
+       T6  2 tuyến (0 nghỉ), 21 chuyến  2 tuyến (0 nghỉ), 21 chuyến True
+       T7 15 tuyến (5 nghỉ), 76 chuyến 15 tuyến (5 nghỉ), 76 chuyến True
+       CN 18 tuyến (9 nghỉ), 89 chuyến 18 tuyến (9 nghỉ), 89 chuyến True
+       T3                 giống thứ Tư       0 tuyến, 0 chuyến khác True
+       T5                 giống thứ Tư       0 tuyến, 0 chuyến khác True
+
+So với thứ Tư:
+ loai_ngay       ngay  so_chuyen  so_tuyen_chay  so_tuyen_lech_so_chuyen  so_tuyen_nghi  so_chuyen_lech_tong_tri_tuyet_doi  so_tuyen_khac_tap_chuyen  so_chuyen_khac_tap_chuyen
+       T2 2026-10-12      19591            166                        3              0                                 41                         3                        457
+       T3 2026-10-13      19550            166                        0              0                                  0                         0                          0
+       T5 2026-10-15      19550            166                        0              0                                  0                         0                          0
+       T6 2026-10-16      19571            166                        2              0                                 21                         2                        261
+       T7 2026-10-17      19576            161                       15              5                                 76                        17                       1550
+       CN 2026-10-18      19575            157                       18              9                                 89                        19                       1595
+       T4 2026-10-14      19550            166                        0              0                                  0                         0                          0
+
+Cấu trúc:
+ loai_ngay       ngay  so_tuyen_raptor  so_chuyen_ke_ca_lien_ngay  so_luot_dung  so_canh_di_bo_co_huong
+       T2 2026-10-12              311                      19644        896594                   70040
+       T4 2026-10-14              311                      19601        895069                   70040
+       T6 2026-10-16              311                      19622        895814                   70040
+       T7 2026-10-17              302                      19629        896330                   70040
+       CN 2026-10-18              295                      19628        896513                   70040
+
+Kiểm cấu trúc (lỗi):
+ Empty DataFrame
+Columns: [loai_ngay, phep_kiem, ket_qua, dat]
+Index: []
+
+Kiểm nội bộ (kiem_noi_bo):
+         muc  giong
+    ma_tram   True
+   so_tuyen   True
+  so_chuyen   True
+ tuyen_tram   True
+  tuyen_len   True
+tuyen_xuong   True
+    gio_den   True
+     gio_di   True
+  lech_ngay   True
+ di_bo_tram   True
+  di_bo_met   True
+  ma_chuyen   True
+
+Kiểm cấu trúc: 30 / 30
+A7: ĐẠT
+A7: 14/14 tệp giống hệt
+
+===== Chạy lại A9 =====
+     dac_tinh_iso_25012                                                                                    chi_so                      gia_tri                                             nguon_buoc
+   Chính xác (Accuracy)            Độ lệch chiếu trạm lên mạng đường phố OSM (m): trung vị / P90 / P99 / lớn nhất 6.43 / 11.64 / 22.31 / 56.99                                                     A6
+   Chính xác (Accuracy)                       Độ lệch chiếu trạm lên đường đi eBMS (m): trung vị / P99 / lớn nhất           0.1 / 7.29 / 57.09                                                     A3
+   Chính xác (Accuracy)        Lệch giờ nội suy giữa cách B (đường chim bay) và C (dọc đường đi), trung vị (phút)                         0.55                                                     A3
+   Chính xác (Accuracy) Thời gian chạy kế hoạch so với chuyến nhanh nhất cùng chiều, cửa sổ 06:30 / 12:00 / 17:00     1.0135 / 1.0110 / 1.0137 A3b (lịch gần như không kéo dài giờ cao điểm: hạn chế)
+   Chính xác (Accuracy)                                    Sai số giờ nội suy so với giờ xe thực tế tại trạm giữa                      chưa đo                                         E11 (thực địa)
+  Đầy đủ (Completeness)                                                          Tuyến có chi tiết, chiều và lịch             181/181 (100,0%)                                                 A1, A2
+  Đầy đủ (Completeness)                                               Chiều có danh sách trạm và đường đi (shape)             338/338 (100,0%)                                                     A2
+  Đầy đủ (Completeness)                                                                     Trạm có tọa độ hợp lệ           5906/5906 (100,0%)                                                     A2
+  Đầy đủ (Completeness)                                                                Lịch có ít nhất một chuyến              366/368 (99,5%)                                                     A2
+  Đầy đủ (Completeness)                       Chiều sẵn sàng nội suy (có chuyến, > 2 trạm, thời gian chạy hợp lý)              314/338 (92,9%)                                                     A2
+  Đầy đủ (Completeness)                                                                Chuyến trong GTFS có shape         20366/20366 (100,0%)                                                     A4
+  Đầy đủ (Completeness)                                                         Trạm GTFS gắn được vào mạng đi bộ           5870/5870 (100,0%)                                                     A6
+Nhất quán (Consistency)                                            Phép kiểm toàn vẹn khóa giữa các bảng eBMS đạt               15/15 (100,0%)                                                     A2
+Nhất quán (Consistency)                                                Phép kiểm tham chiếu giữa các tệp GTFS đạt               12/12 (100,0%)                                                     A4
+Nhất quán (Consistency)                                           Chuyến có giờ giảm dọc hành trình (sau nội suy)                            0                                                     A3
+Nhất quán (Consistency)                                              Đoạn có tốc độ ngoài 8–60 km/h (sau nội suy)                            0                                                     A3
+Nhất quán (Consistency)                         Route pattern vi phạm FIFO (trước tách) / số cặp chuyến vượt nhau                    3/308 / 9                                          FIFO (thứ Tư)
+Nhất quán (Consistency)                                     Route pattern vi phạm FIFO sau khi tách (5 loại ngày)                            0                                                     A7
+Nhất quán (Consistency)   Chiều thuộc tuyến có hai chiều ghi cùng một hướng (toàn bộ eBMS, trước khi lọc phạm vi)                            6                                                     A2
+Nhất quán (Consistency)                                           Lượt dừng được xếp lại thứ tự cho khớp đường đi             14 lượt, 5 chiều                                                     A3
+ Cập nhật (Currentness)                                                                     Ngày tải dữ liệu eBMS                   2026-10-09                                                     A1
+ Cập nhật (Currentness)                                                               Khoảng hiệu lực của bộ GTFS            20261010–20261231                                                     A4
+ Cập nhật (Currentness)                                                                     Thời điểm dữ liệu OSM         2026-10-14T20:21:12Z                                                     A6
+ Cập nhật (Currentness)                                                  Số ngày từ ngày tải eBMS tới ngày bảo vệ                           75                                                      —
+ Cập nhật (Currentness)                                 Lịch chưa có hiệu lực / bị lịch mới thay thế vào ngày tải                        2 / 2                                                     A2
+  Tuân thủ (Compliance)                                    GTFS validator MobilityData: số ERROR / WARNING / INFO               0 / 981 / 1568                                            A5 (v8.0.1)
+     dac_tinh_iso_25012                                                                                    chi_so                      gia_tri                                             nguon_buoc
+   Chính xác (Accuracy)            Độ lệch chiếu trạm lên mạng đường phố OSM (m): trung vị / P90 / P99 / lớn nhất 6.43 / 11.64 / 22.31 / 56.99                                                     A6
+   Chính xác (Accuracy)                       Độ lệch chiếu trạm lên đường đi eBMS (m): trung vị / P99 / lớn nhất           0.1 / 7.29 / 57.09                                                     A3
+   Chính xác (Accuracy)        Lệch giờ nội suy giữa cách B (đường chim bay) và C (dọc đường đi), trung vị (phút)                         0.55                                                     A3
+   Chính xác (Accuracy) Thời gian chạy kế hoạch so với chuyến nhanh nhất cùng chiều, cửa sổ 06:30 / 12:00 / 17:00     1.0135 / 1.0110 / 1.0137 A3b (lịch gần như không kéo dài giờ cao điểm: hạn chế)
+   Chính xác (Accuracy)                                    Sai số giờ nội suy so với giờ xe thực tế tại trạm giữa                      chưa đo                                         E11 (thực địa)
+  Đầy đủ (Completeness)                                                          Tuyến có chi tiết, chiều và lịch             181/181 (100,0%)                                                 A1, A2
+  Đầy đủ (Completeness)                                               Chiều có danh sách trạm và đường đi (shape)             338/338 (100,0%)                                                     A2
+  Đầy đủ (Completeness)                                                                     Trạm có tọa độ hợp lệ           5906/5906 (100,0%)                                                     A2
+  Đầy đủ (Completeness)                                                                Lịch có ít nhất một chuyến              366/368 (99,5%)                                                     A2
+  Đầy đủ (Completeness)                       Chiều sẵn sàng nội suy (có chuyến, > 2 trạm, thời gian chạy hợp lý)              314/338 (92,9%)                                                     A2
+  Đầy đủ (Completeness)                                                                Chuyến trong GTFS có shape         20366/20366 (100,0%)                                                     A4
+  Đầy đủ (Completeness)                                                         Trạm GTFS gắn được vào mạng đi bộ           5870/5870 (100,0%)                                                     A6
+Nhất quán (Consistency)                                            Phép kiểm toàn vẹn khóa giữa các bảng eBMS đạt               15/15 (100,0%)                                                     A2
+Nhất quán (Consistency)                                                Phép kiểm tham chiếu giữa các tệp GTFS đạt               12/12 (100,0%)                                                     A4
+Nhất quán (Consistency)                                           Chuyến có giờ giảm dọc hành trình (sau nội suy)                            0                                                     A3
+Nhất quán (Consistency)                                              Đoạn có tốc độ ngoài 8–60 km/h (sau nội suy)                            0                                                     A3
+Nhất quán (Consistency)                         Route pattern vi phạm FIFO (trước tách) / số cặp chuyến vượt nhau                    3/308 / 9                                          FIFO (thứ Tư)
+Nhất quán (Consistency)                                     Route pattern vi phạm FIFO sau khi tách (5 loại ngày)                            0                                                     A7
+Nhất quán (Consistency)   Chiều thuộc tuyến có hai chiều ghi cùng một hướng (toàn bộ eBMS, trước khi lọc phạm vi)                            6                                                     A2
+Nhất quán (Consistency)                                           Lượt dừng được xếp lại thứ tự cho khớp đường đi             14 lượt, 5 chiều                                                     A3
+ Cập nhật (Currentness)                                                                     Ngày tải dữ liệu eBMS                   2026-10-09                                                     A1
+ Cập nhật (Currentness)                                                               Khoảng hiệu lực của bộ GTFS            20261010–20261231                                                     A4
+ Cập nhật (Currentness)                                                                     Thời điểm dữ liệu OSM         2026-10-14T20:21:12Z                                                     A6
+ Cập nhật (Currentness)                                                  Số ngày từ ngày tải eBMS tới ngày bảo vệ                           75                                                      —
+ Cập nhật (Currentness)                                 Lịch chưa có hiệu lực / bị lịch mới thay thế vào ngày tải                        2 / 2                                                     A2
+  Tuân thủ (Compliance)                                    GTFS validator MobilityData: số ERROR / WARNING / INFO               0 / 981 / 1568                                            A5 (v8.0.1)
+A9: 2/2 tệp giống hệt
+
+Tổng hợp:
+       so_tep  giong_het
+buoc                   
+A2        13         13
+A3        11         11
+A4        19         19
+A5         5          5
+A6        13         13
+A7        14         14
+A9         2          2
+EXIT_A=0
+== 2. Phép kiểm 17, lần 1
+Phép kiểm 17 + phép đếm, 5 lịch song song: 504 s
+Đo số vòng: 408 s
+
+Phép kiểm 17:
+ ngay  so_truy_van  co_hanh_trinh  pareto_bat_bang_tat  so_lan_len_xe_bi_han_che  so_vong_lon_nhat  dat
+  T2          200            176                  200                    677247                13 True
+  T4          200            176                  200                    676859                13 True
+  T6          200            176                  200                    677627                13 True
+  T7          200            176                  200                    669042                13 True
+  CN          200            174                  200                    665450                13 True
+
+Đếm lần chuyển bị bỏ:
+ ngay  tong_lan_chuyen  bo_witt  bo_mo_rong  ti_le_bo_witt_%  ti_le_bo_mo_rong_%
+  T2         27338670   518834     7445943              1.9               27.24
+  T4         27276477   518123     7427364              1.9               27.23
+  T6         27301901   518487     7434642              1.9               27.23
+  T7         27235834   516765     7418631              1.9               27.24
+  CN         27227556   516658     7416636              1.9               27.24
+
+Số vòng:
+                                                                     chi_so  gia_tri
+Số truy vấn đo thời gian (thứ Tư; mỗi cấu hình 3 lần xen kẽ, lấy trung vị)  100.000
+                              Trung vị thời gian, chạy đến khi hội tụ (ms)  522.500
+                         Trung vị thời gian, giới hạn cố định 30 vòng (ms)  569.500
+                                       Tỷ lệ trung vị hội tụ / giới hạn 30    0.918
+                               Số truy vấn tập Pareto hội tụ = giới hạn 30  100.000
+                                        Số vòng thực tế: lớn nhất (5 lịch)   13.000
+                                             Số vòng thực tế: P99 (5 lịch)   11.000
+                                        Số vòng thực tế: trung vị (5 lịch)    7.000
+                     Số chuyến xe lớn nhất trong hành trình Pareto (K + 1)    9.000
+
+Phép kiểm 17 trên M0 : ĐẠT cả 5 lịch
+EXIT_C1=0
+== 3. Phép kiểm 17, lần 2
+Phép kiểm 17 + phép đếm, 5 lịch song song: 509 s
+Đo số vòng: 399 s
+
+Phép kiểm 17:
+ ngay  so_truy_van  co_hanh_trinh  pareto_bat_bang_tat  so_lan_len_xe_bi_han_che  so_vong_lon_nhat  dat
+  T2          200            176                  200                    677247                13 True
+  T4          200            176                  200                    676859                13 True
+  T6          200            176                  200                    677627                13 True
+  T7          200            176                  200                    669042                13 True
+  CN          200            174                  200                    665450                13 True
+
+Đếm lần chuyển bị bỏ:
+ ngay  tong_lan_chuyen  bo_witt  bo_mo_rong  ti_le_bo_witt_%  ti_le_bo_mo_rong_%
+  T2         27338670   518834     7445943              1.9               27.24
+  T4         27276477   518123     7427364              1.9               27.23
+  T6         27301901   518487     7434642              1.9               27.23
+  T7         27235834   516765     7418631              1.9               27.24
+  CN         27227556   516658     7416636              1.9               27.24
+
+Số vòng:
+                                                                     chi_so  gia_tri
+Số truy vấn đo thời gian (thứ Tư; mỗi cấu hình 3 lần xen kẽ, lấy trung vị)  100.000
+                              Trung vị thời gian, chạy đến khi hội tụ (ms)  522.200
+                         Trung vị thời gian, giới hạn cố định 30 vòng (ms)  514.700
+                                       Tỷ lệ trung vị hội tụ / giới hạn 30    1.015
+                               Số truy vấn tập Pareto hội tụ = giới hạn 30  100.000
+                                        Số vòng thực tế: lớn nhất (5 lịch)   13.000
+                                             Số vòng thực tế: P99 (5 lịch)   11.000
+                                        Số vòng thực tế: trung vị (5 lịch)    7.000
+                     Số chuyến xe lớn nhất trong hành trình Pareto (K + 1)    9.000
+
+Phép kiểm 17 trên M0 : ĐẠT cả 5 lịch
+EXIT_C2=0
+== 4. So hai lần
+kết quả từng truy vấn giống hệt: True 1000
+bảng phép kiểm 17 giống: True
+bảng đếm giống: True
+XONG sau 2930 giây

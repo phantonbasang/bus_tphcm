@@ -1,0 +1,37 @@
+                         theo                                   nhom  so_vi_pham  n_nhom  ty_le_pt
+                         Tầng                                   <5km          16   379.0       4.2
+                         Tầng                                 5-15km          15   356.0       4.2
+                         Tầng                                  >15km          25   306.0       8.2
+                   Cửa sổ giờ                                  06:30          11   240.0       4.6
+                   Cửa sổ giờ                                  09:00          12   240.0       5.0
+                   Cửa sổ giờ                                  12:00          17   238.0       7.1
+                   Cửa sổ giờ                                  17:00          12   223.0       5.4
+                   Cửa sổ giờ                                  21:00           4   100.0       4.0
+                   (K_A, K_B)                                 (0, 1)          14     NaN       NaN
+                   (K_A, K_B)                                 (1, 2)          18     NaN       NaN
+                   (K_A, K_B)                                 (2, 3)          20     NaN       NaN
+                   (K_A, K_B)                                 (3, 4)           3     NaN       NaN
+                   (K_A, K_B)                                 (5, 6)           1     NaN       NaN
+W_A − W_B mỗi lần chuyển thêm                                  1–9 m           2     NaN       NaN
+W_A − W_B mỗi lần chuyển thêm                                10–24 m          14     NaN       NaN
+W_A − W_B mỗi lần chuyển thêm                                25–49 m          40     NaN       NaN
+                    Dạng khác B có hai chặng liền nhau cùng mã tuyến          20     NaN       NaN
+                    Dạng khác                              T_B = T_A          17     NaN       NaN
+                    Dạng khác                              T_B < T_A           7     NaN       NaN
+                    Dạng khác                    T_B − T_A > 10 phút          17     NaN       NaN
+        Chênh bậc đi bộ A − B                                      1          56     NaN       NaN
+loai_ngay           vai_tro    n  so_vi_pham  ty_le_pt  can_tren_9833_pt  vi_pham_dK_1_va_chenh_1_bac
+       T2          khám phá 1042          55       5.3               7.0                           55
+       T4 chính (giao thức) 1041          56       5.4               7.1                           56
+       T6          khám phá 1041          56       5.4               7.1                           56
+       T7          khám phá 1038          52       5.0               6.7                           52
+       CN          khám phá 1033          52       5.0               6.7                           52
+                                                      chi_so                     gia_tri
+                      Số cặp vi phạm K4 trên S2 (lịch chính)              56/1041 = 5.4%
+                                     Cận trên 98,33% trên S2                        7.1%
+k4 trên S1 (ước lượng điểm dùng ở quy tắc chọn, ngưỡng ≤ 5%)             4.8% (n = 1039)
+            Cận trên 98,33% nếu áp tiêu chí kiểm định cho S1                        6.4%
+          Số cặp tối đa để cận trên 98,33% < 5% với n của S2 37 (ước lượng điểm ≤ 3.55%)
+       Cặp vi phạm có ΔK = 1 và W_A, W_B ở hai bậc liền nhau                       56/56
+       Cặp vi phạm mà B có hai chặng liền nhau cùng mã tuyến                       20/56
+Tiêu biểu: ['S2_0142', 'S2_0907', 'S2_0439', 'S2_0913']

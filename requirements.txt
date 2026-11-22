@@ -1,0 +1,24 @@
+# Môi trường: conda env "bus_tphcm", Python 3.12.16, kênh conda-forge (tạo ngày 20/11/2026).
+# Tạo lại:  conda create -n bus_tphcm -c conda-forge --override-channels python=3.12.16 --file requirements.txt
+# Danh sách đầy đủ mọi gói (kể cả phụ thuộc): moi_truong_conda.txt
+# Môi trường đặt PYTHONNOUSERSITE=1 (conda env config vars) để không lẫn gói trong AppData/Roaming/Python.
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+pytest==9.2.0
+hypothesis==6.170.16
+geopandas==1.2.0
+shapely==2.2.0
+pyproj==3.8.0
+networkx==3.7
+osmnx==2.2.0
+pyosmium==4.3.2
+h3-py==4.5.0
+esda==2.10.0
+tqdm==4.70.1
+ipykernel==7.4.0
+nbclient==0.11.0
+nbformat==5.11.1

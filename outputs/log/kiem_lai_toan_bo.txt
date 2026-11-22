@@ -1,0 +1,166 @@
+Đã xóa lô tạm C17_lo_M0
+== pytest_nhanh: python -m pytest -m not cham -q
+.......................................                                  [100%]
+39 passed, 4 deselected in 122.30s (0:02:02)
+EXIT_pytest_nhanh=0 sau 124 s
+== 17_M0_lan1: python -m src.dinh_tuyen.kiem_quay_dau M0
+Phép kiểm 17 + phép đếm, 20 lô song song: 419 s
+Đo số vòng (tuần tự): 2477 s
+
+Phép kiểm 17:
+ ngay  so_truy_van  co_hanh_trinh  pareto_bat_bang_tat  so_lan_len_xe_bi_han_che  so_vong_lon_nhat  dat
+  T2          200            176                  200                    684238                13 True
+  T4          200            176                  200                    683825                13 True
+  T6          200            176                  200                    684622                13 True
+  T7          200            176                  200                    675438                13 True
+  CN          200            174                  200                    671556                13 True
+
+Đếm lần chuyển bị bỏ:
+ ngay  tong_lan_chuyen  bo_witt  bo_mo_rong  ti_le_bo_witt_%  ti_le_bo_mo_rong_%
+  T2         27426980   519520     7505640             1.89               27.37
+  T4         27364576   518809     7486658             1.90               27.36
+  T6         27390181   519173     7494166             1.90               27.36
+  T7         27323894   517451     7477998             1.89               27.37
+  CN         27315617   517344     7475924             1.89               27.37
+
+Số vòng:
+                                                                                            chi_so                           gia_tri
+T2: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 650.2 / 666.7 / 0.975 / 100
+T4: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 695.0 / 666.2 / 1.043 / 100
+T6: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 662.6 / 696.2 / 0.952 / 100
+T7: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 664.7 / 645.9 / 1.029 / 100
+CN: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 643.0 / 645.7 / 0.996 / 100
+                 Số truy vấn đo thời gian (5 lịch × 100; mỗi cấu hình 3 lần xen kẽ, lấy trung vị)                               500
+                                             Trung vị thời gian, chạy đến khi hội tụ (ms, 5 lịch)                             662.6
+                                        Trung vị thời gian, giới hạn cố định 30 vòng (ms, 5 lịch)                             666.1
+                                                     Tỷ lệ trung vị hội tụ / giới hạn 30 (5 lịch)                             0.995
+                                                                      Tỷ lệ lớn nhất trong 5 lịch                             1.043
+                                                      Số truy vấn tập Pareto hội tụ = giới hạn 30                               500
+                                                               Số vòng thực tế: lớn nhất (5 lịch)                                13
+                                                                    Số vòng thực tế: P99 (5 lịch)                              11.0
+                                                               Số vòng thực tế: trung vị (5 lịch)                               7.0
+                                            Số chuyến xe lớn nhất trong hành trình Pareto (K + 1)                                 9
+
+Phép kiểm 17 trên M0 : ĐẠT cả 5 lịch
+EXIT_17_M0_lan1=0 sau 3022 s
+== 17_M0_lan2: python -m src.dinh_tuyen.kiem_quay_dau M0 _lan2
+Phép kiểm 17 + phép đếm, 20 lô song song: 421 s
+ngay  so_truy_van  co_hanh_trinh  pareto_bat_bang_tat  so_lan_len_xe_bi_han_che  so_vong_lon_nhat  dat
+  T2          200            176                  200                    684238                13 True
+  T4          200            176                  200                    683825                13 True
+  T6          200            176                  200                    684622                13 True
+  T7          200            176                  200                    675438                13 True
+  CN          200            174                  200                    671556                13 True
+
+Phép kiểm 17 trên M0 (lần chạy lại _lan2): ĐẠT cả 5 lịch
+EXIT_17_M0_lan2=0 sau 3445 s
+== Phép kiểm 17 trên M0, hai lần giống hệt: True
+== 17_S1_lan1: python -m src.dinh_tuyen.kiem_quay_dau S1
+Phép kiểm 17 + phép đếm, 120 lô song song: 2081 s
+Đo số vòng (tuần tự): 1944 s
+
+Phép kiểm 17:
+ ngay  so_truy_van  co_hanh_trinh  pareto_bat_bang_tat  so_lan_len_xe_bi_han_che  so_vong_lon_nhat  dat
+  T2         1200           1039                 1200                   3878747                13 True
+  T4         1200           1039                 1200                   3868293                13 True
+  T6         1200           1039                 1200                   3874033                13 True
+  T7         1200           1035                 1200                   3857822                13 True
+  CN         1200           1034                 1200                   3852125                13 True
+
+Đếm lần chuyển bị bỏ:
+ ngay  tong_lan_chuyen  bo_witt  bo_mo_rong  ti_le_bo_witt_%  ti_le_bo_mo_rong_%
+  T2         27426980   519520     7505640             1.89               27.37
+  T4         27364576   518809     7486658             1.90               27.36
+  T6         27390181   519173     7494166             1.90               27.36
+  T7         27323894   517451     7477998             1.89               27.37
+  CN         27315617   517344     7475924             1.89               27.37
+
+Số vòng:
+                                                                                            chi_so                           gia_tri
+T2: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 583.4 / 591.9 / 0.986 / 100
+T4: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 583.8 / 559.5 / 1.043 / 100
+T6: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 596.7 / 604.3 / 0.988 / 100
+T7: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 562.4 / 558.2 / 1.008 / 100
+CN: số truy vấn đo / trung vị hội tụ (ms) / trung vị giới hạn 30 (ms) / tỷ lệ / Pareto giống nhau 100 / 534.5 / 529.1 / 1.010 / 100
+                 Số truy vấn đo thời gian (5 lịch × 100; mỗi cấu hình 3 lần xen kẽ, lấy trung vị)                               500
+                                             Trung vị thời gian, chạy đến khi hội tụ (ms, 5 lịch)                             569.2
+                                        Trung vị thời gian, giới hạn cố định 30 vòng (ms, 5 lịch)                             560.6
+                                                     Tỷ lệ trung vị hội tụ / giới hạn 30 (5 lịch)                             1.015
+                                                                      Tỷ lệ lớn nhất trong 5 lịch                             1.043
+                                                      Số truy vấn tập Pareto hội tụ = giới hạn 30                               500
+                                                               Số vòng thực tế: lớn nhất (5 lịch)                                13
+                                                                    Số vòng thực tế: P99 (5 lịch)                              11.0
+                                                               Số vòng thực tế: trung vị (5 lịch)                               7.0
+                                            Số chuyến xe lớn nhất trong hành trình Pareto (K + 1)                                10
+
+Phép kiểm 17 trên S1 : ĐẠT cả 5 lịch
+EXIT_17_S1_lan1=0 sau 7475 s
+== 17_S1_lan2: python -m src.dinh_tuyen.kiem_quay_dau S1 _lan2
+Phép kiểm 17 + phép đếm, 120 lô song song: 2027 s
+ngay  so_truy_van  co_hanh_trinh  pareto_bat_bang_tat  so_lan_len_xe_bi_han_che  so_vong_lon_nhat  dat
+  T2         1200           1039                 1200                   3878747                13 True
+  T4         1200           1039                 1200                   3868293                13 True
+  T6         1200           1039                 1200                   3874033                13 True
+  T7         1200           1035                 1200                   3857822                13 True
+  CN         1200           1034                 1200                   3852125                13 True
+
+Phép kiểm 17 trên S1 (lần chạy lại _lan2): ĐẠT cả 5 lịch
+EXIT_17_S1_lan2=0 sau 9508 s
+== Phép kiểm 17 trên S1, hai lần giống hệt: True
+== bang_7_1_lan1: python -m pytest -v tests/test_c_thuat_toan.py::test_du_bo_bang_7_1
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\HP\anaconda3\envs\bus_tphcm\python.exe
+hypothesis profile 'default'
+rootdir: F:\bus_tphcm
+configfile: pytest.ini
+plugins: hypothesis-6.170.16, platformdirs-4.14.7
+collecting ... collected 1 item
+
+tests/test_c_thuat_toan.py::test_du_bo_bang_7_1 PASSED                   [100%]
+
+======================= 1 passed in 5752.11s (1:35:52) ========================
+EXIT_bang_7_1_lan1=0 sau 15263 s
+== bang_7_1_lan2: python -m src.dinh_tuyen.kiem_thuat_toan
+Kiểm theo phần khác biệt. Lịch đại diện T4: mọi truy vấn S1 (1200). Bốn lịch còn lại: mọi truy vấn có tập Pareto khác lịch đại diện (T2: 47, T6: 17, T7: 122, CN: 136) và 200 truy vấn đối chứng M0. Phép kiểm 3 và 11: 1/12 mẫu trên lịch đại diện, mọi truy vấn khác lịch đại diện, một nửa nhóm đối chứng. | Số việc: 2322 {('T4', 'lịch đại diện, mọi truy vấn'): 1200, ('T2', 'khác lịch đại diện'): 47, ('T2', 'đối chứng M0'): 200, ('T6', 'khác lịch đại diện'): 17, ('T6', 'đối chứng M0'): 200, ('T7', 'khác lịch đại diện'): 122, ('T7', 'đối chứng M0'): 200, ('CN', 'khác lịch đại diện'): 136, ('CN', 'đối chứng M0'): 200}
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\HP\anaconda3\envs\bus_tphcm\Lib\multiprocessing\spawn.py", line 108, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] The parameter is incorrect
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\HP\anaconda3\envs\bus_tphcm\Lib\multiprocessing\spawn.py", line 108, in spawn_main
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\HP\anaconda3\envs\bus_tphcm\Lib\multiprocessing\spawn.py", line 108, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] The parameter is incorrect
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] The parameter is incorrect
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\HP\anaconda3\envs\bus_tphcm\Lib\multiprocessing\spawn.py", line 108, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] The parameter is incorrect
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\HP\anaconda3\envs\bus_tphcm\Lib\multiprocessing\spawn.py", line 108, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] The parameter is incorrect
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\HP\anaconda3\envs\bus_tphcm\Lib\multiprocessing\spawn.py", line 108, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] The parameter is incorrect
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\HP\anaconda3\envs\bus_tphcm\Lib\multiprocessing\spawn.py", line 108, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] The parameter is incorrect

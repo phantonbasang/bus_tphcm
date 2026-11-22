@@ -1,0 +1,1 @@
+[{"RouteId": 336, "RouteVarId": 1, "TimeTableId": 1, "RouteVarShortName": "Thủ Thiêm", "StartDate": "17/03/2026", "EndDate": "", "StartStop": "Bến xe buýt Sài Gòn", "EndStop": "Bến xe buýt Sài Gòn", "IsCurrent": true, "RunningTime": "60", "Headway": "60", "TotalTrip": 24, "OperationTime": "00:00 - 23:00", "ApplyDates": "T2, T3, T4, T5, T6, T7, CN"}]

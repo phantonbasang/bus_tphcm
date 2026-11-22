@@ -1,0 +1,23 @@
+Mẫu số (truy vấn có hành trình, lịch T4): 1039
+Định nghĩa chọn: B1_noi25_san15_h50_c1 | đạt quy tắc
+dinh_nghia        B1_noi25_san15_h50_c1
+phan_xu                              B1
+noi_pt                             25.0
+san_phut                           15.0
+h_m                                50.0
+c                                     1
+n                                  1039
+k1_a_khac_b                    0.717998
+a_trung_b                      0.282002
+k4                             0.048123
+b_cham_gap_doi                      0.0
+k2_trung_vi_m                     226.0
+dau_van                6f7fd60361aa041d
+{'ty_le_dinh_nghia_k1_tren_50': 0.7388888888888889, 'ty_le_dinh_nghia_k4_duoi_5': 0.475, 'so_dinh_nghia_khac_nhau_trong_360': 321}
+Đã ghi F:\bus_tphcm\giao_thuc\dinh_nghia_chot.json
+loai_ngay           vai_tro    n  k1_pt_dn_chot  k4_pt_dn_chot  b_cham_pt_dn_chot  k2_trung_vi_m_dn_chot    dn_chon_rieng_lich ket_luan_rieng_lich  trung_dn_chot  ty_le_dn_k1_tren_50_pt  ty_le_dn_k4_duoi_5_pt  so_dinh_nghia_khac_nhau_trong_360
+       T2          khám phá 1039           72.2            4.9                0.0                  228.0 B1_noi25_san15_h50_c1         đạt quy tắc           True                    74.7                   46.9                                321
+       T4 chính (giao thức) 1039           71.8            4.8                0.0                  226.0 B1_noi25_san15_h50_c1         đạt quy tắc           True                    73.9                   47.5                                321
+       T6          khám phá 1039           72.1            4.9                0.0                  226.0 B1_noi25_san15_h50_c1         đạt quy tắc           True                    73.9                   47.8                                321
+       T7          khám phá 1035           72.2            4.6                0.0                  228.0 B1_noi25_san15_h50_c1         đạt quy tắc           True                    74.7                   47.8                                321
+       CN          khám phá 1034           72.2            4.6                0.0                  227.0 B1_noi25_san15_h50_c1         đạt quy tắc           True                    74.7                   47.8                                321

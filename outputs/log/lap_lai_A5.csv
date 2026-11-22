@@ -1,0 +1,6 @@
+buoc,tep,co_lan_1,co_lan_2,giong_het
+A5,outputs/bang/A5_kiem_dieu_kien.csv,True,True,True
+A5,outputs/bang/A5_kiem_dieu_kien.md,True,True,True
+A5,outputs/bang/A5_validator.csv,True,True,True
+A5,outputs/bang/A5_validator.md,True,True,True
+A5,outputs/gtfs_validator/system_errors.json,True,True,True

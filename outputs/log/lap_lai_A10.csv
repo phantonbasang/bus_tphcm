@@ -1,0 +1,4 @@
+buoc,tep,co_lan_1,co_lan_2,giong_het
+A10,data/processed/tram_don_vi_hanh_chinh.csv,True,True,True
+A10,outputs/bang/A10_don_vi_hanh_chinh.csv,True,True,True
+A10,outputs/bang/A10_don_vi_hanh_chinh.md,True,True,True

@@ -1,0 +1,17 @@
+# Tệp tạm, Python tự sinh hoặc tạo lại được
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+outputs/thuc_nghiem/_tam/
+
+# Giữ ở máy, không đưa lên repo
+# - Tệp OSM 315 MB vượt giới hạn 100 MB của GitHub (ngày dữ liệu ghi trong data/raw/osm/_thong_tin.json)
+data/raw/osm/*.pbf
+# - Bản lưu zip ở các mốc chốt (mã băm đã ghi trong giao_thuc/nhat_ky_chot.md)
+_ban_luu/
+# - Công cụ tải được: GTFS validator MobilityData v8.0.1
+cong_cu/
+
+# Tài liệu hết hiệu lực (thay bằng LuanVanF_Brief-GiaoThucThucNghiem_v2.md)
+LuanVanF_Brief-GiaoThucThucNghiem_v1.md

@@ -1,0 +1,70 @@
+== Lần 1
+Phép kiểm 17 + phép đếm, 5 lịch song song: 3126 s
+Đo số vòng: 400 s
+
+Phép kiểm 17:
+ ngay  so_truy_van  co_hanh_trinh  pareto_bat_bang_tat  so_lan_len_xe_bi_han_che  so_vong_lon_nhat   dat
+  T2         1200           1039                 1189                   3806518                13 False
+  T4         1200           1039                 1188                   3796217                13 False
+  T6         1200           1039                 1188                   3801866                13 False
+  T7         1200           1035                 1189                   3788294                13 False
+  CN         1200           1034                 1189                   3784064                13 False
+
+Đếm lần chuyển bị bỏ:
+ ngay  tong_lan_chuyen  bo_witt  bo_mo_rong  ti_le_bo_witt_%  ti_le_bo_mo_rong_%
+  T2         27338670   518834     7445943              1.9               27.24
+  T4         27276477   518123     7427364              1.9               27.23
+  T6         27301901   518487     7434642              1.9               27.23
+  T7         27235834   516765     7418631              1.9               27.24
+  CN         27227556   516658     7416636              1.9               27.24
+
+Số vòng:
+                                                                     chi_so  gia_tri
+Số truy vấn đo thời gian (thứ Tư; mỗi cấu hình 3 lần xen kẽ, lấy trung vị)  100.000
+                              Trung vị thời gian, chạy đến khi hội tụ (ms)  619.700
+                         Trung vị thời gian, giới hạn cố định 30 vòng (ms)  585.000
+                                       Tỷ lệ trung vị hội tụ / giới hạn 30    1.059
+                               Số truy vấn tập Pareto hội tụ = giới hạn 30  100.000
+                                        Số vòng thực tế: lớn nhất (5 lịch)   13.000
+                                             Số vòng thực tế: P99 (5 lịch)   11.000
+                                        Số vòng thực tế: trung vị (5 lịch)    7.000
+                     Số chuyến xe lớn nhất trong hành trình Pareto (K + 1)   10.000
+
+Phép kiểm 17 trên S1 : KHÔNG ĐẠT
+EXIT_LAN1=1 sau 3535 s
+== Lần 2
+Phép kiểm 17 + phép đếm, 5 lịch song song: 3141 s
+Đo số vòng: 381 s
+
+Phép kiểm 17:
+ ngay  so_truy_van  co_hanh_trinh  pareto_bat_bang_tat  so_lan_len_xe_bi_han_che  so_vong_lon_nhat   dat
+  T2         1200           1039                 1189                   3806518                13 False
+  T4         1200           1039                 1188                   3796217                13 False
+  T6         1200           1039                 1188                   3801866                13 False
+  T7         1200           1035                 1189                   3788294                13 False
+  CN         1200           1034                 1189                   3784064                13 False
+
+Đếm lần chuyển bị bỏ:
+ ngay  tong_lan_chuyen  bo_witt  bo_mo_rong  ti_le_bo_witt_%  ti_le_bo_mo_rong_%
+  T2         27338670   518834     7445943              1.9               27.24
+  T4         27276477   518123     7427364              1.9               27.23
+  T6         27301901   518487     7434642              1.9               27.23
+  T7         27235834   516765     7418631              1.9               27.24
+  CN         27227556   516658     7416636              1.9               27.24
+
+Số vòng:
+                                                                     chi_so  gia_tri
+Số truy vấn đo thời gian (thứ Tư; mỗi cấu hình 3 lần xen kẽ, lấy trung vị)  100.000
+                              Trung vị thời gian, chạy đến khi hội tụ (ms)  595.900
+                         Trung vị thời gian, giới hạn cố định 30 vòng (ms)  560.100
+                                       Tỷ lệ trung vị hội tụ / giới hạn 30    1.064
+                               Số truy vấn tập Pareto hội tụ = giới hạn 30  100.000
+                                        Số vòng thực tế: lớn nhất (5 lịch)   13.000
+                                             Số vòng thực tế: P99 (5 lịch)   11.000
+                                        Số vòng thực tế: trung vị (5 lịch)    7.000
+                     Số chuyến xe lớn nhất trong hành trình Pareto (K + 1)   10.000
+
+Phép kiểm 17 trên S1 : KHÔNG ĐẠT
+EXIT_LAN2=1 sau 7060 s
+== Hai lần giống hệt (Pareto, số vòng, hạn chế, hội tụ = 30): True
+XONG sau 7060 s

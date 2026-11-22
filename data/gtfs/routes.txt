@@ -1,0 +1,167 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_color,route_text_color
+1,TTQLGTCC,01,Ga Ba Son - Bến xe buýt Chợ Lớn,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFB07C,000000
+3,TTQLGTCC,03,Bến Thành - Thạnh Xuân,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,9A0EEA,FFFFFF
+4,TTQLGTCC,04,Bến Thành - Cộng Hòa - Bến xe An Sương,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0504AA,FFFFFF
+5,TTQLGTCC,05,Bến xe buýt Chợ Lớn - Bến xe Biên Hòa,Đơn vị vận hành: Hợp tác xã vận tải xe buýt Quyết Thắng; Công ty Cổ phần Đầu tư Phát triển Vận tải Vĩnh Phú,3,650021,FFFFFF
+6,TTQLGTCC,06,Bến xe buýt Chợ Lớn - Đại học Nông Lâm,Đơn vị vận hành: Công ty Cổ phần Xe khách Sài Gòn,3,7E1E9C,FFFFFF
+7,TTQLGTCC,07,Bến xe buýt Chợ Lớn - Gò Vấp,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF796C,000000
+8,TTQLGTCC,08,Bến xe buýt Quận 8 - Đại học Quốc gia,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,CEB301,000000
+9,TTQLGTCC,09,Bến xe buýt Chợ Lớn - Bình Chánh - Hưng Long,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0504AA,FFFFFF
+10,TTQLGTCC,10,Đại học Quốc Gia - Bến xe Miền Tây,Đơn vị vận hành: Công ty Cổ phần Xe khách Sài Gòn,3,FF028D,FFFFFF
+11,TTQLGTCC,100,Bến xe Củ Chi - Cầu Tân Thái,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0343DF,FFFFFF
+12,TTQLGTCC,101,Bến xe buýt Chợ Lớn - Chợ Tân Nhựt,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,06C2AC,FFFFFF
+13,TTQLGTCC,102,Bến xe buýt Sài Gòn - Nguyễn Văn Linh - Bến xe Miền Tây,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF81C0,000000
+14,TTQLGTCC,103,Bến xe buýt Chợ Lớn - Bến xe Ngã tư Ga,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFB07C,000000
+15,TTQLGTCC,104,Bến xe An Sương - Bến xe buýt Văn Thánh,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,13EAC9,000000
+16,TTQLGTCC,107,Bến xe Củ Chi - Bố Heo,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,89FE05,000000
+18,TTQLGTCC,110,Hiệp Phước - Phước Lộc,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,06C2AC,FFFFFF
+20,TTQLGTCC,122,Bến xe An Sương - Tân Quy,Đơn vị vận hành: Hợp tác xã vận tải 19/5,3,FF796C,000000
+23,TTQLGTCC,126,Bến xe Củ Chi - Bình Mỹ,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,13EAC9,000000
+24,TTQLGTCC,13,Bến xe buýt Sài Gòn - Bến xe Củ Chi,Đơn vị vận hành: Hợp tác xã vận tải xe buýt và du lịch Quyết Tiến; Hợp tác xã vận tải 19/5,3,06C2AC,FFFFFF
+25,TTQLGTCC,139,Bến xe Miền Tây - Khu Tái Định Cư Phú Mỹ,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,06C2AC,FFFFFF
+26,TTQLGTCC,14,Bến xe Miền Đông - Bến xe Miền Tây,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF81C0,000000
+27,TTQLGTCC,140,Bến xe buýt Sài Gòn - Phạm Thế Hiển - Khu dân cư Phú Lợi,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,53FCA1,000000
+28,TTQLGTCC,141,Khu du lịch BCR - Long Trường - Khu chế xuất Linh Trung II,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,15B01A,FFFFFF
+30,TTQLGTCC,145,Bến xe buýt Chợ Lớn - Chợ Hiệp Thành,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,D1B26F,000000
+31,TTQLGTCC,146,Bến xe Miền Đông - Chợ Hiệp Thành,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,01FF07,000000
+32,TTQLGTCC,148,Bến xe Miền Tây - Gò Vấp,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,677A04,FFFFFF
+34,TTQLGTCC,15,Chợ Phú Định - Đầm Sen,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF028D,FFFFFF
+35,TTQLGTCC,150,Bến xe buýt Chợ Lớn - Bến xe Miền Đông mới,Đơn vị vận hành: Công ty TNHH Vận tải sinh thái Vinbus,3,AD8150,FFFFFF
+36,TTQLGTCC,151,Bến xe Miền Tây - Bến xe An Sương,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,333333,FFFFFF
+37,TTQLGTCC,152,Khu dân cư Trung Sơn - Bến Thành - Sân bay Tân Sơn Nhất,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF796C,000000
+38,TTQLGTCC,16,Bến xe buýt Chợ Lớn - Bến xe buýt Tân Phú,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0504AA,FFFFFF
+40,TTQLGTCC,18,Bến Thành - Chợ Hiệp Thành,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,677A04,FFFFFF
+41,TTQLGTCC,19,Bến Thành - Khu chế xuất Linh Trung - Đại học Quốc gia,Đơn vị vận hành: Hợp tác xã vận tải 19/5,3,01FF07,000000
+42,TTQLGTCC,20,Bến Thành - Nhà Bè,Đơn vị vận hành: Công ty Cổ phần vận tải 26,3,000080,FFFFFF
+43,TTQLGTCC,22,Bến xe buýt Quận 8 - Bến xe buýt Lê Minh Xuân,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF796C,000000
+44,TTQLGTCC,23,Bến xe buýt Chợ Lớn - Ngã ba Giồng - Cầu Lớn,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,6E750E,FFFFFF
+45,TTQLGTCC,24,Bến xe Miền Đông - Hóc Môn,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,53FCA1,000000
+46,TTQLGTCC,25,Bến Xe buýt Quận 8 - Khu dân cư Vĩnh Lộc A,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,13EAC9,000000
+48,TTQLGTCC,27,Bến xe buýt Sài Gòn - Âu Cơ - Bến xe An Sương,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,01FF07,000000
+49,TTQLGTCC,28,Bến xe buýt Sài Gòn - Chợ Xuân Thới Thượng,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,AE7181,FFFFFF
+50,TTQLGTCC,29,Phà Cát Lái - Chợ nông sản Thủ Đức,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,13EAC9,000000
+51,TTQLGTCC,30,Chợ Tân Hương - Bến xe buýt Văn Thánh,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0000FF,FFFFFF
+52,TTQLGTCC,31,Đại Học Tôn Đức Thắng - Bến Thành - Đại học Văn Lang,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,9A0EEA,FFFFFF
+53,TTQLGTCC,32,Bến xe Miền Tây - Bến xe Ngã tư Ga,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,CB416B,FFFFFF
+54,TTQLGTCC,33,Bến xe An Sương - Suối Tiên - Đại học Quốc gia,Đơn vị vận hành: Công ty TNHH Vận tải sinh thái Vinbus,3,75BBFD,000000
+55,TTQLGTCC,34,Bến xe buýt Sài Gòn - Bến xe buýt Quận 8,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,008000,FFFFFF
+57,TTQLGTCC,36,Bến Thành - Thới An,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF796C,000000
+59,TTQLGTCC,38,Khu dân cư Tân Quy - Bến Thành - Đầm Sen,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,15B01A,FFFFFF
+60,TTQLGTCC,39,Bến Thành - Võ Văn Kiệt - Bến xe Miền Tây,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,653700,FFFFFF
+62,TTQLGTCC,41,Bến xe Miền Tây - Ngã tư Bốn Xã - Bến xe An Sương,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,C20078,FFFFFF
+64,TTQLGTCC,43,Bến xe Miền Đông - Trường Đại học Quản lý và Công nghệ,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,13EAC9,000000
+65,TTQLGTCC,44,Cảng Quận 4 - Bình Quới,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFB07C,000000
+66,TTQLGTCC,45,Đại học Kinh tế - Bến Thành - Bến xe Miền Đông,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,C20078,FFFFFF
+67,TTQLGTCC,46,Công viên Tôn Thất Thuyết - Bến Mễ Cốc,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,677A04,FFFFFF
+68,TTQLGTCC,47,Bến xe buýt Chợ Lớn - Quốc lộ 50 - Hưng Long,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,F97306,FFFFFF
+69,TTQLGTCC,48,Bến xe buýt Tân Phú - Chợ Hiệp Thành,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,653700,FFFFFF
+70,TTQLGTCC,50,Đại học Bách khoa - Đại học Quốc gia,Đơn vị vận hành: Công ty Cổ phần Xe khách Sài Gòn,3,0504AA,FFFFFF
+72,TTQLGTCC,52,Bến Thành - Đại học Quốc gia,Đơn vị vận hành: Công ty Cổ phần Xe khách Sài Gòn,3,F97306,FFFFFF
+73,TTQLGTCC,53,Lê Hồng Phong - Đại học Quốc gia,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,7E1E9C,FFFFFF
+75,TTQLGTCC,55,Công viên phần mềm Quang Trung - Bến xe buýt Văn Thánh,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF81C0,000000
+76,TTQLGTCC,56,Bến xe buýt Chợ Lớn - Bến xe Miền Đông mới,Đơn vị vận hành: Hợp tác xã vận tải xe buýt Quyết Thắng,3,53FCA1,000000
+77,TTQLGTCC,57,Chợ Phước Bình - Trường Trung học Phổ thông Hiệp Bình,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,9A0EEA,FFFFFF
+78,TTQLGTCC,58,Bến xe Ngã tư Ga - Khu công nghiệp Đông Nam,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,F97306,FFFFFF
+79,TTQLGTCC,59,Bến xe buýt Quận 8 - Bến xe Ngã tư Ga,Đơn vị vận hành: Công ty Cổ phần vận tải Thành phố,3,D1B26F,000000
+81,TTQLGTCC,60-1,Bến xe Miền Tây - Bến xe Biên Hòa,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,7E1E9C,FFFFFF
+82,TTQLGTCC,60-3,Bến xe Miền Đông (cũ) - Khu Công nghiệp Nhơn Trạch,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFB07C,000000
+84,TTQLGTCC,61,Bến xe buýt Chợ Lớn - Bến xe buýt Lê Minh Xuân,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFB07C,000000
+86,TTQLGTCC,61-3,Thủ Dầu Một - Bến xe An Sương,Đơn vị vận hành: Hợp tác xã vận tải du lịch số 22,3,AE7181,FFFFFF
+90,TTQLGTCC,61-8,Thủ Dầu Một - Bến xe Miền Đông,Đơn vị vận hành: Công ty Cổ phần Phương Trinh,3,653700,FFFFFF
+91,TTQLGTCC,62,Bến xe buýt Quận 8 - Thới An,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,C20078,FFFFFF
+92,TTQLGTCC,62-10,Bến xe buýt Chợ Lớn - Thanh Vĩnh Đông,Đơn vị vận hành: Hợp tác xã vận tải liên tỉnh và du lịch Việt Thắng; Hợp tác xã vận tải Châu Thành,3,8E82FE,FFFFFF
+93,TTQLGTCC,62-11,Bến xe buýt Quận 8 - Tân Tập,Đơn vị vận hành: Minh hiếu HTX Đồng Tâm,3,01FF07,000000
+94,TTQLGTCC,62-2,Bến xe buýt Chợ Lớn - Ngã ba Tân Lân,Đơn vị vận hành: Hợp tác xã vận tải liên tỉnh và du lịch Việt Thắng; Thanh Bình-Long An,3,AD8150,FFFFFF
+97,TTQLGTCC,62-5,Bến xe An Sương - Bến xe Hậu Nghĩa,Đơn vị vận hành: Hợp tác xã vận tải 19/5,3,AD8150,FFFFFF
+98,TTQLGTCC,62-7,Bến xe buýt Chợ Lớn - Bến xe Đức Huệ,Đơn vị vận hành: Hợp tác xã vận tải liên tỉnh và du lịch Việt Thắng; Đông Thành-Long An Hợp tác xã Xe khách liên tỉnh Miền Tây; Hợp tác xã xe DL và VT số 4; Hợp Tác Xã Vận Tải Đức Hòa,3,FF028D,FFFFFF
+99,TTQLGTCC,62-8,Bến xe buýt Chợ Lớn - Bến xe Tân An,Đơn vị vận hành: Hợp tác xã vận tải liên tỉnh và du lịch Việt Thắng; Hợp tác xã Xe khách liên tỉnh Miền Tây; HTX VT Trung Dũng Công ty Cổ Phần Vận Tải Long An,3,01FF07,000000
+100,TTQLGTCC,62-9,Bến xe buýt Quận 8 - Thị xã Gò Công,Đơn vị vận hành: Hợp tác xã vận tải liên tỉnh và du lịch Việt Thắng; Hợp tác xã Xe khách liên tỉnh Miền Tây; Hợp tác xã xe DL và VT số 4; Hợp Tác Xã Vận tải Đồng Hiệp HTX Giao thông vận tải Gò Công Tây Hợp tác xã vận tải thủy bộ Toàn Thắng,3,6E750E,FFFFFF
+101,TTQLGTCC,64,Bến xe Miền Đông - Đầm Sen,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,01FF07,000000
+102,TTQLGTCC,65,Bến Thành - Cách Mạng Tháng Tám - Bến xe An Sương,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0343DF,FFFFFF
+104,TTQLGTCC,68,Bến xe buýt Chợ Lớn - Đại học Tài Chính - Marketing,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,CB416B,FFFFFF
+105,TTQLGTCC,69,Bến xe buýt Sài Gòn - Khu dân cư Vĩnh Lộc,Đơn vị vận hành: Công ty Cổ phần vận tải Thành phố,3,75BBFD,000000
+106,TTQLGTCC,70,Tân Quy - Bến Súc,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,677A04,FFFFFF
+107,TTQLGTCC,70-1,Bến xe Củ Chi - Bến xe Tây Ninh,Đơn vị vận hành: Hợp tác xã vận tải xe buýt và du lịch Quyết Tiến; Hợp Tác Xã Du Lịch Vận Tải Đồng Tiến,3,E50000,FFFFFF
+108,TTQLGTCC,70-2,Bến xe Củ Chi - Tòa Thánh - Khu du lịch Núi Bà Đen,Đơn vị vận hành: Hợp tác xã vận tải 19/5,3,CEB301,000000
+111,TTQLGTCC,71,Bến xe An Sương - Phật Cô Đơn,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,75BBFD,000000
+112,TTQLGTCC,72,Bến xe buýt Sài Gòn - Hiệp Phước,Đơn vị vận hành: Công ty Cổ phần vận tải Thành phố,3,8E82FE,FFFFFF
+113,TTQLGTCC,73,Chợ Bình Chánh - Bến xe buýt Lê Minh Xuân,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF796C,000000
+114,TTQLGTCC,74,Bến xe An Sương - Bến xe Củ Chi,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,AD8150,FFFFFF
+115,TTQLGTCC,75,Sài Gòn - Cần Giờ,Đơn vị vận hành: Hợp tác xã vận tải số 26,3,FF81C0,000000
+116,TTQLGTCC,76,Long Phước - Bến xe Miền Đông mới,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF0000,FFFFFF
+117,TTQLGTCC,77,Đồng Hòa - Cần Thạnh,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,7E1E9C,FFFFFF
+118,TTQLGTCC,78,Bến xe buýt Thới An - Ngã ba Giồng - Cầu Lớn,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,06C2AC,FFFFFF
+119,TTQLGTCC,79,Bến xe Củ Chi - Đền Bến Dược,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,06C2AC,FFFFFF
+121,TTQLGTCC,81,Bến xe buýt Chợ Lớn - Lê Minh Xuân,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,53FCA1,000000
+124,TTQLGTCC,84,Bến xe buýt Chợ Lớn - Tân Túc,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,15B01A,FFFFFF
+125,TTQLGTCC,85,Bến xe An Sương - Khu công nghiệp Nhị Xuân,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF796C,000000
+126,TTQLGTCC,86,Bến Thành - Đại học Tôn Đức Thắng - Nhơn Đức,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,15B01A,FFFFFF
+127,TTQLGTCC,87,Bến xe Củ Chi - An Nhơn Tây,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,15B01A,FFFFFF
+128,TTQLGTCC,88,Bến Thành - Chợ Long Phước,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0343DF,FFFFFF
+129,TTQLGTCC,89,Đại học Nông Lâm - Bến tàu Hiệp Bình Chánh,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,677A04,FFFFFF
+130,TTQLGTCC,90,Phà Bình Khánh - Cần Thạnh,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,8E82FE,FFFFFF
+131,TTQLGTCC,91,Bến xe Miền Tây - Chợ nông sản Thủ Đức,Đơn vị vận hành: Công ty Cổ phần Xe khách Sài Gòn,3,15B01A,FFFFFF
+133,TTQLGTCC,93,Bến Thành - Bến xe Miền Đông mới,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,CEB301,000000
+134,TTQLGTCC,94,Bến xe buýt Chợ Lớn - Bến xe Củ Chi,Đơn vị vận hành: Hợp tác xã vận tải 19/5; Hợp tác xã vận tải liên tỉnh và du lịch Việt Thắng,3,653700,FFFFFF
+137,TTQLGTCC,99,Chợ Thạnh Mỹ Lợi - Đại học Quốc gia,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF028D,FFFFFF
+178,TTQLGTCC,127,An Thới Đông - Ngã ba Bà Xán,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,0000FF,FFFFFF
+179,TTQLGTCC,128,Tân Điền - An Nghĩa,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0000FF,FFFFFF
+199,TTQLGTCC,109,Bến xe buýt Sài Gòn - Sân bay Tân Sơn Nhất,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0000FF,FFFFFF
+204,TTQLGTCC,62-1,Bến xe buýt Chợ Lớn - Bến xe Tân Trụ,Đơn vị vận hành: Công ty Cổ phần vận tải Thành phố; Hợp tác xã vận tải liên tỉnh và du lịch Việt Thắng,3,0000FF,FFFFFF
+215,TTQLGTCC,60-2,Đại học Nông Lâm - Bến xe Phú Túc,Đơn vị vận hành: Hợp tác xã vận tải xe buýt và du lịch Quyết Tiến; Hợp tác xã vận tải du lịch số 22; HTX DVVT Thống Nhất,3,0000FF,FFFFFF
+335,TTQLGTCC,72-1,Sân bay Tân Sơn Nhất – Đường cao tốc – Bến xe Vũng Tàu,Đơn vị vận hành: Công ty Cổ phần đầu tư AVIGO; Công ty TNHH Toàn Thắng,3,0000FF,FFFFFF
+340,TTQLGTCC,D4,Vinhomes Grand Park - Bến xe buýt Sài Gòn,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,CC99FF,000000
+344,TTQLGTCC,159,Ga Văn Thánh - Điện Biên Phủ - Ga Tân Cảng,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFCC99,000000
+345,TTQLGTCC,155,Ga Bến Thành (Cổng 1) - Bến Vân Đồn - Ga Nhà hát Thành phố,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFFF99,000000
+346,TTQLGTCC,61-9,Thủ Dầu Một - Suối Tiên - Bến xe Miền Đông Mới,Đơn vị vận hành: Công ty CP VT Bình Dương,3,FF00FF,FFFFFF
+347,TTQLGTCC,156D,Ga Bến Thành - Ga Hòa Hưng - Bệnh viện Mắt TP.HCM,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,00FF00,FFFFFF
+348,TTQLGTCC,61-77,Thành phố mới - Thành phố Dĩ An - Bến xe Miền Đông mới,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,CC99FF,000000
+349,TTQLGTCC,156V,Ga Bến Thành - Đại học Sài Gòn Cơ sở 3 - Ga Hòa Hưng,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,00FFFF,000000
+350,TTQLGTCC,167D,Đại học Hutech - Ga Khu công nghệ cao - Đại học Kinh tế Luật - Khu Chế xuất Linh Trung 1,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFCC99,000000
+353,TTQLGTCC,167V,Đại học Hutech - Đại học Kinh tế Luật - Khu chế xuất linh trung 1 - Ga Khu công nghệ cao,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFFF99,000000
+355,TTQLGTCC,168D,Đại học Ngân Hàng - Ga Thủ Đức - Nhà Thiếu nhi Thành phố Thủ Đức,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF99CC,000000
+356,TTQLGTCC,154,Trường Đại học Quản lý và Công nghệ - Masteri An Phú,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,CCFFCC,000000
+359,TTQLGTCC,165,Đại học Nông Lâm - Khu Công nghệ cao,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF00FF,FFFFFF
+362,TTQLGTCC,162,Ga Thủ Đức - Chung cư Man Thiện - Ga Bình Thái,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFCC00,000000
+364,TTQLGTCC,161,Bến xe buýt Văn Thánh – Bến xe Ngã tư Ga,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF00FF,FFFFFF
+365,TTQLGTCC,160,Ga Văn Thánh - Vinhomes Central Park,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF99CC,000000
+367,TTQLGTCC,168V,Đại học Ngân hàng - Nhà Thiếu nhi Thành phố Thủ Đức - Ga Thủ Đức,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFCC99,000000
+368,TTQLGTCC,169D,Ga Metro Bình Thái - Vincom Thủ Đức - Cảng Phúc Long,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,C0C0C0,000000
+369,TTQLGTCC,169V,Ga Metro Bình Thái - Cảng Phúc Long - Vincom Thủ Đức,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF99CC,000000
+372,TTQLGTCC,158,Bến xe buýt Văn Thánh - Cư xá Thanh Đa,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,993366,FFFFFF
+373,TTQLGTCC,157,Bến xe buýt Văn Thánh - Khu dân cư Thạnh Mỹ Lợi,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,CC99FF,000000
+375,TTQLGTCC,153,Bến tàu thủy Bình An - Đường Liên Phường,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,99CCFF,000000
+376,TTQLGTCC,166,Đại học Quốc Gia - Suối Tiên,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFFF99,000000
+380,TTQLGTCC,63-1,Bến xe buýt Tân Phú - Bến xe Tiền Giang,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF9900,000000
+381,TTQLGTCC,60-5,Bến xe buýt Đại học Quốc Gia – Bến xe Biên Hòa,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF00FF,FFFFFF
+382,TTQLGTCC,60-7,Bến xe Miền Đông mới - Bến xe Biên Hòa,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0000FF,FFFFFF
+383,TTQLGTCC,67,Bến xe Miền Đông (cũ) - Bến xe Miền Đông (mới),Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF99CC,000000
+393,TTQLGTCC,163D,Ga Bình Thái - Trường Trung học cơ sở Phước Bình - Cao đẳng Công Thương,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,00FF00,FFFFFF
+394,TTQLGTCC,163V,Ga Bình Thái - Cao đẳng Công Thương - Trường Trung học cơ sở Phước Bình,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,00FFFF,000000
+395,TTQLGTCC,164D,Đại học Nông Lâm - Ga Metro Khu Công nghệ cao - Chung cư Topaz,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFCC99,000000
+396,TTQLGTCC,164V,Đại học Nông Lâm - Chung cư Topaz - Ga Metro Khu Công nghệ cao,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FFFF99,000000
+403,TTQLGTCC,72-2B,Thành phố Vũng Tàu - Sân bay Tân Sơn Nhất,Đơn vị vận hành: Chi nhánh Công ty liên doanh vận chuyển Quốc tế Hải Vân tại Bà Rịa - Vũng Tàu,3,FFFFFF,000000
+404,TTQLGTCC,172,Bến xe Vũng Tàu - Trung tâm hành chính Bà Rịa Vũng Tàu - Bến Thành,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF6600,FFFFFF
+405,TTQLGTCC,171,Bến xe Phú Chánh - Trung tâm hành chính Bình Dương - Bến Thành,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,FF6600,FFFFFF
+407,TTQLGTCC,61-2,Thủ Dầu Một - Mỹ Phước,Đơn vị vận hành: Công ty Cổ phần Phương Trinh,3,FF0000,FFFFFF
+409,TTQLGTCC,61-37,Becamex Tower - Huỳnh Văn Lũy - Văn phòng công ty xe buýt Becamex Tokyu,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+410,TTQLGTCC,61-38,Becamex Tower - Huỳnh Văn Lũy - Trường Ngô Thời Nhiệm,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+411,TTQLGTCC,61-39,Becamex Tower - Khu công nghiệp VSIP 2 - Nhà ở An sinh xã hội Hòa Lợi,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+412,TTQLGTCC,61-51,Becamex Tower - Thành phố mới Bình Dương - Nhà ở an sinh xã hội Định Hoà,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,FFFF00,000000
+413,TTQLGTCC,61-52,Becamex Tower - Hikari - Văn phòng công ty xe buýt Becamex Tokyu,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+414,TTQLGTCC,61-53,Becamex Tower - Trường Ngô Thời Nhiệm,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+415,TTQLGTCC,61-55,Becamex Tower - Đại học Quốc Tế Miền Đông,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+416,TTQLGTCC,61-67,Hikari - Sora Gardens - Nhà ở an sinh xã hội Định Hòa,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+417,TTQLGTCC,61-68,Hikari - Chợ Phú Chánh - Nhà ở an sinh xã hội Hòa Lợi,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+418,TTQLGTCC,61-70,Thành phố mới - Thành phố Bến Cát,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+419,TTQLGTCC,61-4,Thủ Dầu Một - Thanh Tuyền - Dầu Tiếng,Đơn vị vận hành: Công ty Cổ phần Phương Trinh,3,FF0000,FFFFFF
+420,TTQLGTCC,61-73,Thành phố mới - Thành phố Tân Uyên,Đơn vị vận hành: Công ty TNHH Xe buýt Becamex Tokyu,3,C0C0C0,000000
+421,TTQLGTCC,173,Trung tâm Côn Đảo - Cỏ Ống,Đơn vị vận hành: Công ty Cổ phần Tập đoàn Côn Đảo,3,00FF00,FFFFFF
+422,TTQLGTCC,60-15,Thủ Dầu Một - Đồng Xoài,Đơn vị vận hành: Công ty TNHH Phúc Gia Khang,3,00FF00,FFFFFF
+423,TTQLGTCC,60-18,Khu du lịch Đại Nam - Khu du lịch sinh thái Vườn Xoài,Đơn vị vận hành: Hợp tác xã Vận tải - Dịch vụ - Du lịch Đồng Nai,3,FFFFFF,000000
+426,TTQLGTCC,170,Bến xe buýt khu A - Bến xe buýt khu B,Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,0000FF,FFFFFF
+427,TTQLGTCC,72-2C,Vũng Tàu - Công viên Lê Văn Tám - Sân bay Tân Sơn Nhất,Đơn vị vận hành: Chi nhánh Công ty liên doanh vận chuyển Quốc tế Hải Vân tại Bà Rịa - Vũng Tàu,3,FFFFFF,000000
+430,TTQLGTCC,72-4,Bến xe Vũng Tàu - Bình Châu,Đơn vị vận hành: Công ty CP VT Ôtô Tỉnh Bà Rịa - Vũng Tàu,3,00FF00,FFFFFF
+435,TTQLGTCC,179,Tuyến nội khu Vinhomes Grand Park,Đơn vị vận hành: Công ty TNHH Dịch vụ Vận tải sinh thái Vinbus,3,00FF00,FFFFFF
+436,TTQLGTCC,180,Vinhomes Grand Park - Trung tâm thành phố,,3,00FF00,FFFFFF
+438,TTQLGTCC,08_TC,Bến xe buýt Quận 8 - Đại học Quốc gia (TC),Đơn vị vận hành: Công ty Cổ phần Xe khách Phương Trang FutaBusLines,3,339966,FFFFFF

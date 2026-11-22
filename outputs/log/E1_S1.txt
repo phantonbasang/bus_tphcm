@@ -1,0 +1,20 @@
+10/120 lô, 96 s
+20/120 lô, 234 s
+30/120 lô, 298 s
+40/120 lô, 386 s
+50/120 lô, 498 s
+60/120 lô, 564 s
+70/120 lô, 689 s
+80/120 lô, 704 s
+90/120 lô, 831 s
+100/120 lô, 920 s
+110/120 lô, 993 s
+120/120 lô, 1095 s
+loai_ngay           vai_tro  so_truy_van  co_hanh_trinh  so_dong_pareto  pareto_trung_vi  pareto_lon_nhat  so_vong_lon_nhat  so_vong_p99  K_lon_nhat  so_loi_tu_kiem  ms_trung_vi
+       T2          khám phá         1200           1039            7975              6.0               44                13         11.0           8               0   1535.64290
+       T4 chính (giao thức)         1200           1039            7966              6.0               44                13         11.0           8               0   1624.60915
+       T6          khám phá         1200           1039            7980              6.0               44                13         11.0           8               0   1567.50225
+       T7          khám phá         1200           1035            7956              6.0               51                13         11.0           8               0   1620.36340
+       CN          khám phá         1200           1034            7915              6.0               51                13         11.0           8               0   1555.95780
+E1 S1  : ĐẠT (tự kiểm T/K/W từ chặng, hành trình đi được, số vòng)
+EXIT=0

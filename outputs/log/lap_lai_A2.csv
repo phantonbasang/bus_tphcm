@@ -1,0 +1,14 @@
+buoc,tep,co_lan_1,co_lan_2,giong_het
+A2,data/interim/sach/chieu.parquet,True,True,True
+A2,data/interim/sach/chuyen.parquet,True,True,True
+A2,data/interim/sach/duong_di.parquet,True,True,True
+A2,data/interim/sach/gia_ve.parquet,True,True,True
+A2,data/interim/sach/lich.parquet,True,True,True
+A2,data/interim/sach/tram.parquet,True,True,True
+A2,data/interim/sach/tram_theo_chieu.parquet,True,True,True
+A2,data/interim/sach/tuyen.parquet,True,True,True
+A2,outputs/bang/A2_kiem_toan_ven.csv,True,True,True
+A2,outputs/bang/A2_kiem_toan_ven.md,True,True,True
+A2,outputs/bang/B_van_de_du_lieu.csv,True,True,True
+A2,outputs/bang/B_van_de_du_lieu.md,True,True,True
+A2,outputs/log/kiem_noi_bo/A2_doi_chieu_du_lieu_cu.csv,True,True,True

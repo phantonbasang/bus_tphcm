@@ -1,0 +1,12 @@
+buoc,tep,co_lan_1,co_lan_2,giong_het
+A3b_FIFO,outputs/bang/A3b_theo_chieu.csv,True,True,True
+A3b_FIFO,outputs/bang/A3b_theo_cua_so.csv,True,True,True
+A3b_FIFO,outputs/bang/A3b_theo_cua_so.md,True,True,True
+A3b_FIFO,outputs/bang/A3b_theo_gio.csv,True,True,True
+A3b_FIFO,outputs/bang/A3b_theo_gio.md,True,True,True
+A3b_FIFO,outputs/bang/A3b_tong_ket.csv,True,True,True
+A3b_FIFO,outputs/bang/A3b_tong_ket.md,True,True,True
+A3b_FIFO,outputs/bang/FIFO_pattern_vi_pham.csv,True,True,True
+A3b_FIFO,outputs/bang/FIFO_pattern_vi_pham.md,True,True,True
+A3b_FIFO,outputs/bang/FIFO_tong_ket.csv,True,True,True
+A3b_FIFO,outputs/bang/FIFO_tong_ket.md,True,True,True

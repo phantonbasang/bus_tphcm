@@ -1,0 +1,25 @@
+10/120 lô, 19 s
+20/120 lô, 55 s
+30/120 lô, 69 s
+40/120 lô, 72 s
+50/120 lô, 113 s
+60/120 lô, 113 s
+70/120 lô, 151 s
+80/120 lô, 159 s
+90/120 lô, 188 s
+100/120 lô, 204 s
+110/120 lô, 205 s
+120/120 lô, 238 s
+loai_ngay           vai_tro  so_truy_van  co_hanh_trinh_ung_dung  co_hanh_trinh_day_du  khop_ca_F_A_B  lech  tim_lai_pt  ms_trung_vi_song_song  ms_p90_song_song
+       T2          khám phá         1200                    1042                  1042           1200     0         0.0                  226.1            1202.5
+       T4 chính (giao thức)         1200                    1041                  1041           1200     0         0.0                  229.2            1156.9
+       T6          khám phá         1200                    1041                  1041           1200     0         0.0                  231.9            1212.1
+       T7          khám phá         1200                    1038                  1038           1200     0         0.0                  236.3            1217.8
+       CN          khám phá         1200                    1033                  1033           1200     0         0.0                  231.3            1079.4
+E6 S2 _lan2 : ĐẠT (trùng bản đầy đủ ở mọi truy vấn)
+T2 giống hệt (trừ cột thời gian)
+T4 giống hệt (trừ cột thời gian)
+T6 giống hệt (trừ cột thời gian)
+T7 giống hệt (trừ cột thời gian)
+CN giống hệt (trừ cột thời gian)
+E6 hai lần giống hệt: True

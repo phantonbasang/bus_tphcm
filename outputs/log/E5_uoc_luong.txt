@@ -1,0 +1,11 @@
+cấu hình  0 (Gốc): 0.88 s/truy vấn
+cấu hình  1 (v = 1,0 m/s): 0.93 s/truy vấn
+cấu hình  2 (v = 1,2 m/s): 0.97 s/truy vấn
+cấu hình  3 (r = 300 m): 0.80 s/truy vấn
+cấu hình  4 (r = 800 m): 1.31 s/truy vấn
+cấu hình  5 (Đệm 60 s): 1.04 s/truy vấn
+cấu hình  6 (Đệm 180 s): 0.94 s/truy vấn
+cấu hình  7 (Đệm 300 s): 0.91 s/truy vấn
+cấu hình 11 (Khoảng cách đường thẳng thay đường phố): 1.14 s/truy vấn
+cấu hình 12 (Tắt quy tắc quay đầu): 0.92 s/truy vấn
+Ước tính 300 truy vấn × 10 cấu hình cần chạy × 5 lịch trên 11 tiến trình: 22 phút (chỉ lịch chính: 4 phút)

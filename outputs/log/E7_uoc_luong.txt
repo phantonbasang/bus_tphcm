@@ -1,0 +1,15 @@
+T4: 3/3 truy vấn, 07:53:26
+RAPTOR (chỉ F): trung bình 28 ms/lần
+Dijkstra nhiều lớp (chỉ F): trung bình 468 ms/lần
+Chi phí tổng quát, phạt lên xe 30 phút: trung bình 211 ms/lần
+Chi phí tổng quát, đi bộ ×4: trung bình 352 ms/lần
+McRAPTOR đầy đủ: trung bình 732 ms/lần
+McRAPTOR giới hạn (hai giai đoạn, không cận dưới): trung bình 203 ms/lần
+McRAPTOR giới hạn + cận dưới (bản ứng dụng): trung bình 83 ms/lần
+McRAPTOR gần đúng (W so ở bậc 100 m) + giới hạn + cận dưới: trung bình 68 ms/lần
+Dijkstra nhiều nhãn: trung bình 5531 ms/lần
+Dijkstra nhiều nhãn, giới hạn số chuyến: trung bình 2158 ms/lần
+Ứng viên từ RAPTOR: trung bình 362 ms/lần
+Loại bỏ: tắt giới hạn Ω / hai giai đoạn (McRAPTOR đầy đủ + cận dưới): trung bình 573 ms/lần
+Loại bỏ: bản ứng dụng, tắt quy tắc quay đầu: trung bình 81 ms/lần
+Ước tính (rất thô, 3 truy vấn): lịch chính 2.4 giờ; 4 lịch còn lại (chỉ hàm ứng dụng) 0.07 giờ

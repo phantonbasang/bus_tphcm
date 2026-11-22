@@ -1,0 +1,337 @@
+{
+  "ten": "Giao thức thực nghiệm và kiểm định: tìm và đề xuất lộ trình xe buýt đa tiêu chí tại TP.HCM",
+  "phien_ban": "2",
+  "ngay_soan": "2026-11-21",
+  "nguon": "LuanVanF_Brief-GiaoThucThucNghiem_v2.md (bản 2, 20/11/2026); định nghĩa và phép kiểm phần mềm theo LuanVanF_Brief-DeXuatThuatToan_v1.md",
+  "vai_tro": "Ghi trước mọi quy tắc về mẫu, mô hình, định nghĩa, giả thuyết, phép kiểm thống kê và quy tắc báo cáo. Chốt (mã băm SHA-256 ghi ở giao_thuc/nhat_ky_chot.md) trước khi sinh S1, S2. Sau khi chốt không sửa; định nghĩa F, A, B chọn trên S1 ghi riêng ở giao_thuc/dinh_nghia_chot.json và chốt trước khi chạy S2.",
+
+  "quan_the": {
+    "don_vi": "Một truy vấn (trạm đi, trạm đến, giờ xuất phát τ) trên lịch của một loại ngày.",
+    "cau_dinh_nghia": "Quần thể là mọi truy vấn có trạm đi có đón khách, trạm đến có trả khách, hai trạm cách nhau ≥ 1 km đường chim bay, ngoài Côn Đảo, giờ xuất phát τ nằm trong một trong năm cửa sổ giờ (06:00–07:00, 08:30–09:30, 11:30–12:30, 16:30–17:30, 20:30–21:30), trên mạng xe buýt TP.HCM theo dữ liệu eBMS ngày 09/10/2026.",
+    "lich_ket_qua_chinh": "Thứ Tư 14/10/2026 (T4)",
+    "chi_tiet": {
+      "don_tra": "Trạm có đón (trả) khách khi có ít nhất một route pattern cho lên (xuống) tại trạm đó trên lịch thứ Tư.",
+      "con_dao": "Trạm có vĩ độ ≤ 9,5° (Côn Đảo) bị loại.",
+      "khoang_cach_chim_bay": "Khoảng cách Euclid trên phép chiếu phẳng quanh vĩ độ 10,8° (cùng phép chiếu của mạng đi bộ A6)."
+    }
+  },
+
+  "lich": {
+    "nam_loai_ngay": {"T2": "2026-10-12", "T4": "2026-10-14", "T6": "2026-10-16", "T7": "2026-10-17", "CN": "2026-10-18"},
+    "ghi_chu": "Thứ Ba, thứ Năm có lịch trùng thứ Tư.",
+    "lech_so_voi_thu_tu": {
+      "T2": {"so_tuyen_lech": 3, "so_tuyen_nghi": 0, "so_chuyen_lech": 41},
+      "T6": {"so_tuyen_lech": 2, "so_tuyen_nghi": 0, "so_chuyen_lech": 21},
+      "T7": {"so_tuyen_lech": 15, "so_tuyen_nghi": 5, "so_chuyen_lech": 76},
+      "CN": {"so_tuyen_lech": 18, "so_tuyen_nghi": 9, "so_chuyen_lech": 89}
+    },
+    "su_dung": "K1, K2, K4 chỉ dựa trên thứ Tư. Bốn lịch còn lại dùng cho E4 và phân tích khám phá theo ngày. Mọi phép kiểm phần mềm và kiểm dữ liệu xét đủ 5 lịch."
+  },
+
+  "mau": {
+    "S1": {"vai_tro": "Chỉnh: chạy lưới định nghĩa, chọn định nghĩa (E1, E2)", "hat_giong": 20261121, "co": 1200, "khong_duoc_dung": "Kiểm định giả thuyết"},
+    "S2": {"vai_tro": "Xác nhận: kiểm định K1, K2, K4 một lần và mọi phân tích khác", "hat_giong": 20261122, "co": 1200, "khong_duoc_dung": "Chọn hay chỉnh bất cứ thứ gì"},
+    "khong_trung": "S1, S2, M0 không trùng nhau theo cặp có thứ tự (mã trạm đi, mã trạm đến), bỏ qua giờ. Khi sinh S1 loại các cặp của M0; khi sinh S2 loại các cặp của M0 và S1. Báo số lần rút bị loại vì trùng.",
+    "phan_tang": {
+      "tang": [
+        {"ten": "<5km", "tu_m": 1000, "den_m": 5000},
+        {"ten": "5-15km", "tu_m": 5000, "den_m": 15000},
+        {"ten": ">15km", "tu_m": 15000, "den_m": null}
+      ],
+      "bien": "Khoảng [tu_m, den_m): cận dưới thuộc tầng, cận trên không thuộc.",
+      "co_moi_tang": 400,
+      "moi_cua_so_moi_tang": 80
+    },
+    "cua_so_gio": [
+      {"ten": "06:30", "tu": "06:00:00", "den": "07:00:00"},
+      {"ten": "09:00", "tu": "08:30:00", "den": "09:30:00"},
+      {"ten": "12:00", "tu": "11:30:00", "den": "12:30:00"},
+      {"ten": "17:00", "tu": "16:30:00", "den": "17:30:00"},
+      {"ten": "21:00", "tu": "20:30:00", "den": "21:30:00"}
+    ],
+    "gio_xuat_phat": "τ = giây đầu cửa sổ + số nguyên rút đều trong [0, 3600). Lý do: tránh kết quả phụ thuộc phút tròn trùng giờ xe chạy. Báo theo tên cửa sổ.",
+    "cach_rut": [
+      "Bộ sinh số: numpy.random.default_rng(hạt_giống), một bộ cho cả mẫu.",
+      "Rút lần lượt các tầng theo thứ tự <5km, 5-15km, >15km.",
+      "Trong một tầng: rút đều có hoàn lại một trạm đi trong tập trạm đi hợp lệ, rồi một trạm đến trong tập trạm đến hợp lệ (chỉ số tăng dần theo mã trạm của lịch thứ Tư).",
+      "Loại cặp: trạm đi trùng trạm đến; cách nhau < 1 km; không thuộc tầng; đã có trong mẫu; thuộc tập loại trừ. Rút tiếp đến khi đủ.",
+      "Cặp thứ k (k = 0, 1, ...) được nhận trong tầng thuộc cửa sổ k mod 5; τ rút ngay sau khi nhận cặp."
+    ],
+    "M0": {
+      "vai_tro": "Mẫu phát triển, dùng trước khi chốt giao thức: chỉ kiểm code (phép kiểm 17) và đo thời gian (mục 12.2). Không chọn định nghĩa, ngưỡng hay tham số nào; không báo kết quả nghiên cứu trên M0.",
+      "hat_giong": 20261212, "co": 200, "co_moi_tang": [67, 67, 66],
+      "cach_rut": "Như S1."
+    },
+    "mau_phu": [
+      {"ten": "quan_the_tham_chieu", "co": 1000000, "hat_giong": 20261201, "dung_cho": "Tỷ lệ tầng N_h/N cho trọng số hậu phân tầng",
+       "cach_rut": "Rút đều có hoàn lại trạm đi, trạm đến như S1 nhưng không phân tầng; loại cặp trùng trạm hoặc cách < 1 km; giữ 1.000.000 cặp hợp lệ đầu tiên (cho phép trùng cặp). N_h = số cặp thuộc tầng h. Cửa sổ giờ chia đều theo thiết kế nên không cần trọng số theo giờ."},
+      {"ten": "toa_do", "co": 200, "hat_giong": 20261202, "dung_cho": "E9",
+       "cach_rut": "Vùng phủ = tập điểm cách trạm hợp lệ gần nhất (đất liền, có đón hoặc trả khách) ≤ 500 m đường chim bay. Rút điểm đều theo (vĩ độ, kinh độ) trong hình chữ nhật bao các trạm hợp lệ, giữ điểm thuộc vùng phủ; điểm đi rồi điểm đến; giữ cặp cách ≥ 1 km; tọa độ làm tròn 6 chữ số thập phân. 40 cặp mỗi cửa sổ (cặp thứ k thuộc cửa sổ k mod 5); τ như S1. Lịch thứ Tư."},
+      {"ten": "vung_ven", "co": 160, "hat_giong": 20261203, "dung_cho": "E9",
+       "cach_rut": "Trạm vùng ven = trạm hợp lệ cách chợ Bến Thành (10,7725° N; 106,6980° E) > 15 km đường chim bay. Cặp chẵn: trạm đi rút đều trong trạm đi vùng ven, trạm đến rút đều trong mọi trạm đến hợp lệ; cặp lẻ: ngược lại. Điều kiện quần thể như mục 1; loại cặp trùng trong mẫu. 32 cặp mỗi cửa sổ; τ như S1. Lịch thứ Tư."},
+      {"ten": "lien_tinh", "co": 200, "hat_giong": 20261204, "dung_cho": "E9",
+       "cach_rut": "Nhóm tuyến theo số hiệu: liên tỉnh = bắt đầu bằng 60-, 62-, 63-, 70- hoặc là 05. Trạm liên tỉnh = trạm hợp lệ mà mọi tuyến đi qua (lịch thứ Tư) đều là tuyến liên tỉnh. Cặp chẵn: trạm đi là trạm liên tỉnh, trạm đến bất kỳ; cặp lẻ: ngược lại. Điều kiện quần thể như mục 1; loại cặp trùng trong mẫu. 40 cặp mỗi cửa sổ; τ như S1. Lịch thứ Tư."},
+      {"ten": "google_maps", "co": 30, "hat_giong": 20261205, "tu": "S2", "dung_cho": "E10", "chia": "2 truy vấn mỗi ô (tầng × cửa sổ)"},
+      {"ten": "doi_chieu_r5", "co": 200, "hat_giong": 20261206, "tu": "S2", "dung_cho": "E13", "chia": "không chia ô"},
+      {"ten": "mo_phong_tre", "co": 300, "hat_giong": 20261207, "tu": "S2", "dung_cho": "E12", "chia": "20 truy vấn mỗi ô (tầng × cửa sổ)"},
+      {"ten": "nhieu_lich", "co": null, "hat_giong": 20261208, "dung_cho": "E12: sinh 200 lịch nhiễu mỗi kịch bản"},
+      {"ten": "bootstrap", "co": null, "hat_giong": 20261209, "dung_cho": "Mọi KTC bootstrap (2.000 lần)"},
+      {"ten": "do_nhay", "co": 300, "hat_giong": 20261210, "tu": "S2", "dung_cho": "E5", "chia": "100 truy vấn mỗi tầng"},
+      {"ten": "do_toc_do", "co": 260, "hat_giong": 20261211, "tu": "S2", "dung_cho": "E7", "chia": "không chia ô"},
+      {"ten": "mang_nho_phep_kiem_16", "co": 500, "hat_giong": 20261213, "dung_cho": "Phép kiểm 16: 500 mạng ngẫu nhiên, 5–15 trạm, 2–5 tuyến"}
+    ],
+    "cach_rut_mau_tu_S2": "Sinh ngay sau S2, trước E3: với mỗi mẫu, xếp các truy vấn S2 của từng ô (hoặc cả mẫu khi không chia ô) theo hoán vị numpy.random.default_rng(hạt_giống).permutation, ghi thứ tự này ra tệp. Sau E3, lấy theo thứ tự đó các truy vấn có hành trình (thuộc mẫu số chung, mục giả thuyết) đến khi đủ cỡ; giữ τ của S2. Việc chọn không phụ thuộc giá trị F, A, B.",
+    "cach_rut_mau_tu_S2_thu_tu_o": "Ô theo thứ tự tầng (<5km, 5-15km, >15km) rồi cửa sổ (06:30 … 21:00); trong một ô các truy vấn xếp theo ma_truy_van trước khi hoán vị."
+  },
+
+  "mo_hinh": {
+    "toc_do_di_bo_m_s": 1.33,
+    "di_bo": "Giữa hai chuyến xe, hành khách đi bộ tối đa một đoạn, dài không quá r = 500 m theo đường phố (tương đương tổng ≤ 500 m nhờ bất đẳng thức tam giác). Không có hai đoạn đi bộ liền nhau.",
+    "ban_kinh_di_bo_m": 500,
+    "mang_di_bo": "OpenStreetMap, tệp đã lưu ở data/raw/osm (ngày dữ liệu ghi trong data/raw/osm/_thong_tin.json); băng qua đường tính thêm 50 m.",
+    "dem_chuyen_tuyen_giay": 120,
+    "T": "T = giờ tới − τ, gồm thời gian chờ ở trạm đầu.",
+    "K": "K = số chuyến xe − 1; lên lại chính tuyến cũ vẫn tính một lần chuyển.",
+    "W": "Tổng quãng đi bộ theo đường phố (m), so ở độ phân giải 1 m trong quan hệ trội.",
+    "quay_dau": {
+      "ten": "Quy tắc U-turn mở rộng (mở rộng Witt 2015), r = 500 m",
+      "ky_hieu": "p = trạm ngay trước trạm i trên chuyến t; q = trạm ngay sau trạm j trên chuyến u.",
+      "dieu_kien_han_che": [
+        "Hành khách lên t tại vị trí ≤ i − 2",
+        "d(p, q) ≤ 500 m theo đường phố (d = 0 khi p = q)",
+        "giờ tới p của t + d(p, q)/v + 120 s ≤ giờ đi tại q của u",
+        "d(p, q) ≤ d(trạm i của t, trạm j của u)",
+        "Trạm p cho xuống trên chuyến t",
+        "Trạm q cho lên trên chuyến u"
+      ],
+      "khi_du_sau_dieu_kien": "Vẫn được lên u tại j nhưng chỉ được xuống tại q; mọi điểm xuống sau q bị bỏ.",
+      "ly_do": "Mệnh đề 3: mọi hành trình bị bỏ đều bị một hành trình hợp lệ trội yếu, nên tập Pareto (T, K, W) không đổi. Kiểm bằng phép kiểm 17."
+    },
+    "so_vong": "Không giới hạn: chạy đến khi một vòng không còn trạm nào được cải thiện (điều kiện dừng của RAPTOR gốc, Delling, Pajor & Werneck 2015). Chốt an toàn 30 vòng; chạm chốt là lỗi code, dừng và báo. Báo phân bố số vòng (lớn nhất, P99) trên S1, S2 và số lần chuyển lớn nhất trong các hành trình Pareto.",
+    "fifo": "Mọi route pattern thỏa FIFO; pattern có chuyến vượt nhau được tách thành các nhóm không vượt.",
+    "nguong_toc_do": "Trung vị < 300 ms áp cho hàm ứng dụng (bản giới hạn dùng cho web), đo ở E6, E7; không áp cho McRAPTOR đầy đủ."
+  },
+
+  "dinh_nghia": {
+    "P": "Tập Pareto đầy đủ theo (T, K, W).",
+    "T_sao": "T* = min T trên P.",
+    "Omega": "Ω = { j ∈ P : T(j) ≤ T* + max(nới · T*, sàn) }.",
+    "F": "lexmin(T, K, W) trên P.",
+    "A": "lexmin(K, T, W) trên Ω.",
+    "B": "Chọn trên tập ứng viên U = { j ∈ Ω : K(j) ≤ K(A) + c } theo cách phân xử, dùng bậc đi bộ h.",
+    "phan_xu": {
+      "B0": "lexmin(⌊W/h⌋, T, K, W): cùng bậc đi bộ thì ưu tiên nhanh hơn.",
+      "B1": "lexmin(⌊W/h⌋, K, T, W).",
+      "B2": "W_min = min W trên U; trong { j ∈ U : W ≤ W_min + h }: lexmin(K, T, W)."
+    },
+    "khi_bang_nhau": "Bằng nhau trên cả (T, K, W): giữ hành trình có mã tuyến nhỏ hơn theo thứ tự từ điển.",
+    "h_khong_lam_tron": "h = 'không làm tròn' nghĩa là h = 1 m (W chính xác tới mét). Khi đó B2 trùng B1; báo cáo lưới ghi số định nghĩa thật sự khác nhau.",
+    "D1": "Định nghĩa thuần túy: A = lexmin(K, T, W) trên P, B = lexmin(W, K, T) trên P.",
+    "luoi": {
+      "noi": [0, 0.10, 0.25, 0.50, 1.00],
+      "san_phut": [0, 15],
+      "h_m": ["khong_lam_tron", 50, 100, 200],
+      "c": [1, 2, "khong_gioi_han"],
+      "phan_xu": ["B0", "B1", "B2"],
+      "so_dinh_nghia": 360,
+      "cong_D1": true,
+      "ghi_chu": "Lưới chỉ chọn lại trên tập Pareto đã lưu từ E1, không chạy lại thuật toán."
+    },
+    "quy_tac_chon_tren_S1": [
+      "1. Loại mọi định nghĩa có > 1% cặp (trong các cặp có hành trình) mà T_B ≥ 2·T_F.",
+      "2. Cố định nới 25% kèm sàn 15 phút. Đây là quyết định thiết kế, không chọn từ dữ liệu.",
+      "3. Xét cách phân xử theo thứ tự B0 → B1 → B2. Với mỗi cách phân xử, xét h theo thứ tự không làm tròn, 50, 100, 200 m; với mỗi h, xét c theo thứ tự 1, 2, không giới hạn. Lấy định nghĩa đầu tiên thỏa trên S1: ước lượng điểm của K4 ≤ 5% và tỷ lệ A trùng B ≤ 50%.",
+      "4. Không định nghĩa nào đạt: lấy định nghĩa có K4 thấp nhất trong các định nghĩa thỏa bước 1–2 (bằng nhau thì theo thứ tự ở bước 3), ghi 'không đạt quy tắc'."
+    ],
+    "bao_kem": "Trong 360 định nghĩa: tỷ lệ có K1 > 50% trên S1, tỷ lệ có K4 ≤ 5% trên S1 (Hình H7.4b).",
+    "ket_qua": "Ghi giao_thuc/dinh_nghia_chot.json, tính mã băm, tạo bản lưu, rồi mới chạy S2."
+  },
+
+  "gia_thuyet": {
+    "mau_so_chung": "Các truy vấn S2 (thứ Tư) có cả F, A, B (có ít nhất một hành trình). Mọi bảng ghi mẫu số và số truy vấn không có hành trình theo tầng và cửa sổ (sơ đồ luồng mẫu H7.1).",
+    "A_khac_B": "A ≠ B khi (T_A, K_A, W_A) ≠ (T_B, K_B, W_B).",
+    "tang_1_chinh": {
+      "muc_y_nghia": 0.05,
+      "muc_tin_cay_dong_thoi": "98,33% = 1 − 0,05/3 (Bonferroni), một phía",
+      "hieu_chinh": "Holm trên p của K1, K2, K4. Báo p gốc, p sau Holm, kết luận.",
+      "quy_tac_ket_luan": "Đạt khi thỏa cột dat_khi (khoảng tin cậy đồng thời 98,33%). p sau Holm báo kèm; nếu hai cách cho kết luận khác nhau, báo cả hai và kết luận theo dat_khi (cách chặt hơn).",
+      "K1": {
+        "phat_bieu": "p₁ = P[(T_A, K_A, W_A) ≠ (T_B, K_B, W_B)] > 0,5",
+        "phep_kiem": "Nhị thức chính xác một phía, H₀: p₁ ≤ 0,5 (scipy.stats.binomtest, alternative='greater')",
+        "khoang_tin_cay": "Cận dưới Clopper–Pearson một phía, mức 98,33%",
+        "dat_khi": "Cận dưới > 50%"
+      },
+      "K2": {
+        "phat_bieu": "Trên các cặp A ≠ B: trung vị(W_A − W_B) > δ, δ = max(200 m, 2h), h là bậc đi bộ của định nghĩa chốt (h = không làm tròn thì 2h = 2 m).",
+        "ten_goi": "Kiểm định hiệu ứng tối thiểu (Lakens 2017; Lakens, Scheel & Isager 2018)",
+        "ly_do_delta": "200 m ≈ 2,5 phút đi bộ ở 1,33 m/s, mức người dùng cảm nhận được. 2h để ngưỡng luôn bằng 2 bậc: cách định nghĩa B chỉ bảo đảm khoảng 1 bậc, nên 2 bậc là điều phải kiểm thật. δ cố định trước khi chạy S2.",
+        "phep_kiem": "Kiểm định dấu trên d = W_A − W_B − δ, H₀: trung vị ≤ δ; bỏ cặp d = 0 và báo số lượng; nhị thức chính xác một phía trên số cặp d > 0.",
+        "khoang_tin_cay": "Cận dưới một phía của trung vị theo thống kê thứ tự nhị thức (chính xác), mức 98,33%",
+        "dat_khi": "Cận dưới > δ"
+      },
+      "K4": {
+        "phat_bieu": "p₄ = P[K_B > K_A và (W_A − W_B)/(K_B − K_A) < 50 m] ≤ 5%",
+        "phep_kiem": "Nhị thức chính xác một phía, H₀: p₄ ≥ 0,05 (alternative='less'); mẫu số là mẫu số chung.",
+        "khoang_tin_cay": "Cận trên Clopper–Pearson một phía, mức 98,33%",
+        "dat_khi": "Cận trên < 5%"
+      },
+      "phu_luc": "Khoảng Wilson (Brown, Cai & DasGupta 2001) và KTC bootstrap phân vị 2.000 lần (hạt giống 20261209).",
+      "kiem_do_ben": "Bootstrap theo cụm trạm đi (lấy lại trạm đi có hoàn lại, giữ mọi truy vấn của trạm đó), 2.000 lần, cho K1, K2, K4. Không đổi kết luận chính.",
+      "kiem_cheo_phan_mem": "Bản chính dùng scipy; tính lại p và KTC của K1, K2, K4 bằng statsmodels. Ghi kết quả hai bên vào phụ lục.",
+      "y_nghia_thuc_te": "Mỗi kết quả quy đổi mét ↔ giây đi bộ (v = 1,33 m/s) và phút.",
+      "tinh_chat_P3": "Không phải giả thuyết: báo tỷ lệ B chậm gấp đôi F trong nhóm T* ≤ 900 s và nhóm T* > 900 s. Nhóm sau phải bằng 0 theo chứng minh; khác 0 là lỗi code, dừng."
+    },
+    "tang_2_phu_ghi_truoc": {
+      "ghi_chu": "Báo p riêng, không gộp vào kết luận chính.",
+      "H-R1": {
+        "phat_bieu": "Tỷ lệ lỡ nối chuyến của A thấp hơn của F (mô phỏng X2, kịch bản σ = 3 phút).",
+        "phep_kiem": "Wilcoxon dấu hạng một phía trên (p_F − p_A) theo cặp; loại cặp A = F và báo số lượng.",
+        "bao": "Trung vị chênh lệch, rank-biserial r, KTC bootstrap."
+      },
+      "U1": {
+        "phat_bieu": "Tỷ lệ A, B là điểm Pareto không hỗ trợ.",
+        "phep_kiem": "Mô tả: tỷ lệ + Clopper–Pearson 95%, theo tầng. Không đặt ngưỡng.",
+        "bao": "Bảng 7.7, H7.10"
+      }
+    },
+    "tang_3_kham_pha": {
+      "noi_dung": ["Theo ngày (T2, T6, T7, CN so với T4)", "Theo cửa sổ giờ", "12 cấu hình độ nhạy E5", "3 cách trọng số mẫu", "Trọng số hòa vốn P*, m*", "Lưới chi phí tổng quát 108 bộ", "X3 không gian", "X4 hồi quy", "Ablation"],
+      "quy_tac": "Chỉ báo ước lượng và KTC 95%; không dùng chữ 'có ý nghĩa thống kê', không dùng để kết luận. Các phép kiểm theo ngày (Cochran's Q, Friedman, hậu kiểm McNemar / Wilcoxon + Holm) báo như số mô tả, kèm câu 'phân tích khám phá'."
+    }
+  },
+
+  "thuc_nghiem": {
+    "E1": {"mau": "S1", "lich": "T4", "viec": "McRAPTOR đầy đủ; lưu tập Pareto (mã truy vấn, T, K, W, thời gian chờ, danh sách chặng)", "dau_ra": "outputs/thuc_nghiem/E1_pareto_S1.parquet", "dieu_kien_truoc": "17 phép kiểm qua hết; phép kiểm 17 và phép đo số vòng chạy lại trên S1"},
+    "E2": {"mau": "S1", "viec": "Lưới 361 định nghĩa → quy tắc chọn → giao_thuc/dinh_nghia_chot.json", "dau_ra": "Bảng lưới, H7.4, H7.4b, H7.5"},
+    "E3": {"mau": "S2", "lich": "T4", "viec": "McRAPTOR đầy đủ; F, A, B theo định nghĩa chốt", "dau_ra": "E3_pareto_S2.parquet, E3_FAB_S2.parquet"},
+    "E4": {"mau": "S2", "lich": ["T2", "T6", "T7", "CN"], "viec": "Như E3", "dau_ra": "E4_FAB_S2_<ngày>.parquet"},
+    "E5": {
+      "mau": "do_nhay (300 truy vấn S2, thứ Tư)",
+      "cau_hinh": [
+        {"so": 0, "thay_doi": "Gốc"},
+        {"so": 1, "thay_doi": "v = 1,0 m/s"}, {"so": 2, "thay_doi": "v = 1,2 m/s"},
+        {"so": 3, "thay_doi": "r = 300 m"}, {"so": 4, "thay_doi": "r = 800 m"},
+        {"so": 5, "thay_doi": "Đệm 60 s"}, {"so": 6, "thay_doi": "Đệm 180 s"}, {"so": 7, "thay_doi": "Đệm 300 s"},
+        {"so": 8, "thay_doi": "Sàn 0"}, {"so": 9, "thay_doi": "Sàn 10 phút"}, {"so": 10, "thay_doi": "Sàn 20 phút"},
+        {"so": 11, "thay_doi": "Khoảng cách đường thẳng thay đường phố"},
+        {"so": 12, "thay_doi": "Tắt quy tắc quay đầu (K1, K2, K4 phải không đổi, chỉ khác ở trường hợp hòa chọn theo mã tuyến)"}
+      ],
+      "bao": "K1, K2, K4 (ước lượng + KTC 95%) mỗi cấu hình → H7.13"
+    },
+    "E6": {"mau": "S2", "viec": "Hàm ứng dụng trên toàn S2: trùng bản đầy đủ không, thời gian"},
+    "E7": {
+      "mau": "do_toc_do (260 truy vấn S2, thứ Tư)",
+      "viec": "11 thuật toán, mỗi truy vấn chạy 3 lần lấy trung vị, bỏ lần khởi động. Chạy tuần tự, một tiến trình, không chạy việc nặng khác.",
+      "bao": "P50, P90, P99, % dưới 300 ms, % dưới 1 s; cấu hình máy. Friedman + Kendall W; hậu kiểm Wilcoxon + Holm; biểu đồ chênh lệch tới hạn (Demšar 2006).",
+      "ablation": "Tắt lần lượt Ω, cắt tỉa cận dưới, quy tắc quay đầu, hàm hai giai đoạn. Báo ms, số nhãn, số vòng, F/A/B có đổi không (Bảng 7.12).",
+      "api": "100 truy vấn qua API web (khi có web)."
+    },
+    "E8": {
+      "mau": "S2, thứ Tư",
+      "chi_phi": "C(j) = T + (m − 1)·W/v + P·K, hệ số chờ cố định bằng 1 (khi đó min C luôn nằm trong P).",
+      "luoi_108": {
+        "m": [1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 4.0, 5.0],
+        "P_phut": [0, 1, 2, 5, 8, 10, 15, 20, 30, 45, 60, 90]
+      },
+      "bien_the": ["min C trên P (không chặn)", "min C trên Ω (có chặn)"],
+      "bao_moi_bo": "% cặp đạt bậc đi bộ của B; % cặp kết quả vượt Ω (bản không chặn); % trùng A, trùng B.",
+      "danh_dau": {"OTP_mac_dinh": {"m": 2, "P_phut": 10}, "Madrid": {"m": 2, "P_phut": 15}},
+      "luoi_min": "m ∈ [1, 5] × P ∈ [0, 90] phút, 50 × 50 điểm cách đều, cho bản đồ vùng trọng số.",
+      "E8b_tuy_chon": "m_chờ ∈ {1,5; 2,0} trên 300 cặp, bằng tìm kiếm có lưu thời gian chờ trong nhãn."
+    },
+    "X1": {
+      "mau": "S2, thứ Tư",
+      "P_sao": "Cặp có K_B > K_A và W_B < W_A: P* = [(m − 1)(W_A − W_B)/v − (T_B − T_A)] / (K_B − K_A), m = 2 (chính), 1,5 và 3 (phụ); đơn vị phút.",
+      "m_sao": "Cặp có K_B = K_A và W_B < W_A: m* = 1 + v(T_B − T_A)/(W_A − W_B).",
+      "bao": "ECDF; tỷ lệ cặp có P* > 10 phút và > 15 phút.",
+      "diem_co_ho_tro": "Chuẩn hóa T, K, W về [0, 1] theo min–max trong P của từng cặp (|P| = 1 thì bỏ qua và báo số lượng). Với x ∈ {A, B}, giải quy hoạch tuyến tính tìm w ≥ 10⁻⁶, Σw = 1, w·(f_j − f_x) ≥ 0 với mọi j ∈ P (scipy.optimize.linprog, method='highs'). Có nghiệm thì có hỗ trợ."
+    },
+    "X2_E12": {
+      "mau": "mo_phong_tre (300 truy vấn S2, thứ Tư)",
+      "mo_hinh_nhieu": "Độ lệch tại trạm s của chuyến r = D_r + σ·√(d_s / L_r)·Z_{r,s}; D_r ~ N(0, σ²) cắt dưới tại −60 s; Z_{r,s} ~ N(0, 1) độc lập; d_s = quãng đường từ đầu tuyến tới s, L_r = chiều dài tuyến. Sau khi cộng nhiễu, ép giờ không giảm dọc chuyến.",
+      "kich_ban": ["σ = 1 phút", "σ = 3 phút", "σ = 5 phút", "σ hiệu chỉnh từ thực địa: P90 của |sai số| mô phỏng tại trạm giữa bằng P90 đo được ở E11", "Cao điểm: σ nhân 1,5 cho cửa sổ 06:30 và 17:00"],
+      "so_lich_nhieu": 200,
+      "hat_giong": 20261208,
+      "thuc_thi": "Hành khách đi đúng kế hoạch F, A hoặc B. Lỡ chuyến nối thì lên chuyến kế tiếp của cùng route pattern tại trạm đó; không còn chuyến thì ghi 'không tới' và đếm riêng.",
+      "chi_so": "Lỡ nối (0/1), giờ tới thực tế, độ trễ so với kế hoạch; mỗi cặp: p_F, p_A, p_B.",
+      "kiem_dinh": "H-R1 trên kịch bản σ = 3 phút; các kịch bản khác báo mô tả.",
+      "E12b_tuy_chon": "Chạy lại McRAPTOR trên 20 lịch nhiễu cho 200 cặp, báo K1."
+    },
+    "X3": {
+      "mau": "S1 + S2 gộp, thứ Tư (khám phá)",
+      "luoi": "Lục giác H3 độ phân giải 7, gắn theo trạm đi.",
+      "o_it": "Ô có < 10 truy vấn: tô xám, loại khỏi thống kê.",
+      "dai_luong": ["Tỷ lệ A ≠ B", "Trung vị W_A − W_B"],
+      "tu_tuong_quan": "Moran's I, láng giềng chung cạnh, 999 hoán vị (esda)."
+    },
+    "X4": {
+      "bien_phu_thuoc": "A ≠ B (0/1)",
+      "bien_doc_lap": [
+        "log khoảng cách đường chim bay",
+        "cửa sổ giờ (phân loại, gốc 12:00)",
+        "số tuyến trong 500 m của trạm đi",
+        "số tuyến trong 500 m của trạm đến",
+        "trung vị giãn cách chuyến tại trạm đi",
+        "nội đô hay ngoại thành",
+        "log T*"
+      ],
+      "dinh_nghia_bien": {
+        "so_tuyen_500m": "Số route_id khác nhau có ít nhất một trạm cho lên (với trạm đi) hoặc cho xuống (với trạm đến) cách trạm đó ≤ 500 m theo đường phố, kể cả chính trạm đó; lịch thứ Tư.",
+        "gian_cach": "Trung vị (giây) của khoảng cách giữa hai giờ đi liên tiếp của cùng route pattern tại trạm đi, gộp mọi pattern cho lên tại trạm, cả ngày thứ Tư.",
+        "noi_do_ngoai_thanh": "Ngoại thành khi trạm đi cách chợ Bến Thành (10,7725° N; 106,6980° E) > 15 km đường chim bay; còn lại nội đô."
+      },
+      "mo_hinh": "Hồi quy logistic (statsmodels), sai số chuẩn theo cụm trạm đi. Khớp trên S1, đánh giá trên S2: AUC, đường hiệu chuẩn 10 nhóm. Báo OR và KTC 95%."
+    },
+    "tham_dinh": {
+      "E9": {"mau": ["toa_do (200)", "vung_ven (160)", "lien_tinh (200)"], "bao": "Tỷ lệ có hành trình, K1"},
+      "E10": {"mau": "google_maps (30)", "viec": "Google Maps, 'Khởi hành lúc τ', ghi giờ tới, số chuyến, đi bộ, chụp màn hình", "bao": "Chênh lệch ΔT, ΔK, ΔW; gọi là 'đối chiếu', không gọi là sai số"},
+      "E11": {"viec": "Thực địa: ghi giờ xe tới trạm giữa bằng ảnh có dấu thời gian, ưu tiên 16:30–18:30", "co": "mục tiêu 40–60 lượt, tối thiểu 20", "bao": "Trung vị, P90 sai số, KTC bootstrap"},
+      "E13": {"mau": "doi_chieu_r5 (200)", "viec": "R5 qua r5py, cùng GTFS và OSM, cùng v, cùng thời gian đi bộ tối đa", "bao": "Chênh lệch T*: trung vị, P90, % ≤ 2 phút; phân loại nguyên nhân cặp lệch lớn"},
+      "D3": {"co": 30, "viec": "Cặp trạm có hệ số đường vòng > 2, so với chỉ đường đi bộ Google", "bao": "% cặp OSM dài hơn > 20%"}
+    }
+  },
+
+  "trong_so": {
+    "khong_trong_so": "Chính: mỗi truy vấn như nhau.",
+    "hau_phan_tang": "w_h = (N_h / N) / (n_h / n), N_h từ mẫu quan_the_tham_chieu.",
+    "dai_dien_nhu_cau": "w ∝ (số chuyến qua trạm đi) × (số chuyến qua trạm đến), lịch thứ Tư.",
+    "bao": "K1, K2 theo cả ba cách (Bảng 7.10)."
+  },
+
+  "kiem_thu_phan_mem": {
+    "so_phep_kiem": 17,
+    "nguon": "Phép kiểm 1–16 theo LuanVanF_Brief-DeXuatThuatToan_v1.md mục B.2; phép kiểm 17: bật và tắt quy tắc quay đầu cho cùng tập giá trị Pareto (T, K, W) trên M0 cho đủ 5 lịch, lặp lại trên S1 trước E1.",
+    "phep_kiem_phu": "P1 mô hình đi bộ một đoạn ≤ r; P2 T, K, W tính lại từ các chặng khớp nhãn; P3 các phần tử của tập Pareto không trội nhau.",
+    "quy_tac": "Phép kiểm chậm gắn @pytest.mark.cham. Phải qua hết trước E1; chạy lại đủ bộ trước mỗi mốc chốt. Bảng 7.1: outputs/bang/C_phep_kiem.{csv,md}."
+  },
+
+  "quy_tac_bao_cao": {
+    "dinh_dang": "Tỷ lệ: phần trăm, 1 chữ số thập phân; mét: số nguyên; phút: 1 chữ số thập phân; p: 3 chữ số có nghĩa (p < 0,001 ghi '< 0,001').",
+    "mau_so": "Mọi bảng và hình ghi n và mẫu số.",
+    "so_lieu": "Mọi con số dùng trong bài ghi vào outputs/so_lieu.json với khóa dạng <mã bước>_<tên>.",
+    "ket_qua_am_tinh": "Giả thuyết tầng 1 và 2 luôn có dòng trong bảng kết quả, kể cả khi không đạt.",
+    "tu_ngu": "Chữ 'có ý nghĩa thống kê' chỉ dùng cho tầng 1 và 2.",
+    "lap_lai": "Mỗi bước chạy lại lần hai, so mã băm tệp đầu ra (parquet: so nội dung đã sắp xếp)."
+  },
+
+  "trinh_tu": [
+    "1. 17 phép kiểm qua hết (phép kiểm 17 trên M0)",
+    "2. Chốt giao thức này",
+    "3. Sinh S1, S2, mẫu phụ (quần thể tham chiếu, E9) và thứ tự rút các mẫu từ S2",
+    "4. Phép kiểm 17 và phép đo số vòng trên S1; E1",
+    "5. E2, chốt định nghĩa",
+    "6. E3",
+    "7. F1 (tầng 1)",
+    "8. Các bước còn lại"
+  ],
+
+  "tai_lieu": [
+    "Delling, D., Pajor, T., & Werneck, R. F. (2015). Round-based public transit routing. Transportation Science, 49(3), 591–604. https://doi.org/10.1287/trsc.2014.0534",
+    "Delling, D., Dibbelt, J., Pajor, T., Wagner, D., & Werneck, R. F. (2013). Computing multimodal journeys in practice. SEA 2013, LNCS 7933. https://doi.org/10.1007/978-3-642-38527-8_24",
+    "Witt, S. (2015). Trip-based public transit routing. ESA 2015, LNCS 9294. https://arxiv.org/abs/1504.07149",
+    "Lakens, D. (2017). Equivalence tests. Social Psychological and Personality Science, 8(4), 355–362. https://doi.org/10.1177/1948550617697177",
+    "Lakens, D., Scheel, A. M., & Isager, P. M. (2018). Equivalence testing for psychological research: A tutorial. Advances in Methods and Practices in Psychological Science, 1(2), 259–269.",
+    "Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation for a binomial proportion. Statistical Science, 16(2), 101–133.",
+    "Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. Journal of Machine Learning Research, 7, 1–30."
+  ]
+}

@@ -1,0 +1,6 @@
+loai_ngay,vai_tro,n_S2,bo_vi_thieu_gian_cach,AUC_S2,sai_lech_hieu_chuan_tb
+T2,khám phá,1042,0,0.625,0.026
+T4,chính (giao thức),1041,0,0.625,0.025
+T6,khám phá,1041,0,0.625,0.025
+T7,khám phá,1032,6,0.63,0.029
+CN,khám phá,1029,4,0.629,0.03

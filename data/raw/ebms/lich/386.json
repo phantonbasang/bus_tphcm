@@ -1,0 +1,1 @@
+[{"RouteId": 386, "RouteVarId": 1, "TimeTableId": 1, "RouteVarShortName": "Chợ Lớn", "StartDate": "08/07/2024", "EndDate": "", "StartStop": "Bến xe buýt Sài Gòn", "EndStop": "Bến xe buýt Sài Gòn", "IsCurrent": true, "RunningTime": "80", "Headway": "60", "TotalTrip": 8, "OperationTime": "09:00 - 16:00", "ApplyDates": "T2, T3, T4, T5, T6, T7, CN"}]

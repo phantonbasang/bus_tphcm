@@ -1,0 +1,12 @@
+== 1. pytest đủ bộ
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\HP\anaconda3\envs\bus_tphcm\python.exe
+hypothesis profile 'default'
+rootdir: F:\bus_tphcm
+configfile: pytest.ini
+testpaths: tests
+plugins: hypothesis-6.170.16, platformdirs-4.14.7
+collecting ... collected 17 items
+
+tests/test_17_quay_dau.py::test_17_nhanh PASSED                          [  5%]
+tests/test_17_quay_dau.py::test_17_du[T2] 

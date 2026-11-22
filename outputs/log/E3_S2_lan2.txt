@@ -1,0 +1,37 @@
+Định nghĩa chốt: B1_noi25_san15_h50_c1 DinhNghia(noi=0.25, san_giay=900, h=50.0, c=1, phan_xu='B1')
+10/120 lô, 427 s
+20/120 lô, 806 s
+30/120 lô, 1295 s
+40/120 lô, 1375 s
+50/120 lô, 1958 s
+60/120 lô, 1958 s
+70/120 lô, 2679 s
+80/120 lô, 2679 s
+90/120 lô, 2784 s
+100/120 lô, 3377 s
+110/120 lô, 3377 s
+120/120 lô, 3815 s
+loai_ngay thuc_nghiem           vai_tro  so_truy_van  co_hanh_trinh  so_dong_pareto  so_vong_lon_nhat  so_loi_tu_kiem  so_loi_phep_kiem_9  a_khac_b_pt  k4_pt  b_cham_gap_doi_pt  trung_vi_W_A_tru_W_B_m  so_cap_a_khac_b  dai_dien_doi_theo_quy_tac_hoa  dai_dien_vuot_ngan_sach
+       T2          E4          khám phá         1200           1042            8069                12               0                   0         71.1    5.3                0.3                   230.0              741                           1224                      221
+       T4          E3 chính (giao thức)         1200           1041            8072                12               0                   0         71.4    5.4                0.3                   229.0              743                           1248                      219
+       T6          E4          khám phá         1200           1041            8073                12               0                   0         71.4    5.4                0.3                   229.0              743                           1243                      219
+       T7          E4          khám phá         1200           1038            8054                12               0                   0         70.5    5.0                0.2                   227.5              732                           1211                      225
+       CN          E4          khám phá         1200           1033            8019                12               0                   0         70.5    5.0                0.2                   227.0              728                           1209                      216
+E3/E4 S2 _lan2 : ĐẠT (tự kiểm T/K/W từ chặng, hành trình đi được, F/A/B thuộc P, Ω, U, số vòng)
+T2 pareto: giống hệt
+T2 truy_van: giống hệt
+T2 FAB: giống hệt
+T4 pareto: giống hệt
+T4 truy_van: giống hệt
+T4 FAB: giống hệt
+T6 pareto: giống hệt
+T6 truy_van: giống hệt
+T6 FAB: giống hệt
+T7 pareto: giống hệt
+T7 truy_van: giống hệt
+T7 FAB: giống hệt
+CN pareto: giống hệt
+CN truy_van: giống hệt
+CN FAB: giống hệt
+E3/E4 hai lần giống hệt: True
+EXIT=0

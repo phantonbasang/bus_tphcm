@@ -1,0 +1,17 @@
+phien_ban,chang,loai,route_id,chang_vi_pham
+Tắt quy tắc,0,xe,105,False
+Tắt quy tắc,1,bo,,False
+Tắt quy tắc,2,xe,62,True
+Tắt quy tắc,3,bo,,False
+Tắt quy tắc,4,xe,51,False
+Tắt quy tắc,5,bo,,False
+Tắt quy tắc,6,xe,48,False
+Tắt quy tắc,7,bo,,False
+Bật quy tắc,0,xe,105,False
+Bật quy tắc,1,bo,,False
+Bật quy tắc,2,xe,62,False
+Bật quy tắc,3,bo,,False
+Bật quy tắc,4,xe,51,False
+Bật quy tắc,5,bo,,False
+Bật quy tắc,6,xe,48,False
+Bật quy tắc,7,bo,,False

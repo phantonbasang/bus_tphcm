@@ -1,0 +1,17 @@
+doi_tuong,buoc,so_luong
+Tuyến,eBMS thô,181
+Tuyến,Bỏ: tuyến du lịch,-6
+Tuyến,Bỏ: tuyến đường sông,-1
+Tuyến,Bỏ: tuyến học sinh,-7
+Tuyến,Bỏ: tuyến metro,-1
+Tuyến,GTFS,166
+Trạm,eBMS thô,5906
+Trạm,Bỏ: chỉ có tuyến ngoài phạm vi đi qua,-20
+Trạm,Bỏ: ga metro,-14
+Trạm,Bỏ: không có chuyến nào đi qua,-2
+Trạm,GTFS,5870
+Chuyến,eBMS thô,21570
+Chuyến,Bỏ: thuộc tuyến ngoài phạm vi,-1068
+Chuyến,Bỏ: lịch không dùng cho ngày tải,-120
+Chuyến,Bỏ: lịch hết hạn trước ngày đầu bộ GTFS,-16
+Chuyến,GTFS,20366

@@ -1,0 +1,40 @@
+{
+  "ten": "Phụ lục 02 của giao thức thực nghiệm và kiểm định (giao_thuc_v2.json): tuyến chung của các chặng xe",
+  "ngay_soan": "2026-11-21",
+  "ap_dung_cho": {
+    "tep": "giao_thuc/giao_thuc_v2.json",
+    "sha256": "3578d345f655074c9105ceaca3676e022f361f0a4e22891af7d0f439e0d8e48f",
+    "dinh_nghia_chot": "giao_thuc/dinh_nghia_chot.json",
+    "dinh_nghia_chot_sha256": "1522989bba4eada563ea58a1d7803b4ce556d57140bc3e9d82ae0cf7163056cf"
+  },
+  "thoi_diem": "Lập sau E3, E4 (đã có tập Pareto và F, A, B của S2), trước khi tính bất kỳ chỉ số tuyến chung nào trên S2. Định nghĩa và code được viết, kiểm trên S1; chốt rồi mới chạy trên S2.",
+  "pham_vi": "Phân tích khám phá và thông tin hiển thị thêm cho mỗi phương án F, A, B. Không đổi tập Pareto, T, K, W, cách chọn F, A, B, giả thuyết K1, K2, K4, H-R1, phép kiểm, tiêu chí đạt, X2 chính. Muốn đưa tuyến chung vào mô phỏng trễ (X2) thì phải có phụ lục riêng, chốt trước khi chạy X2.",
+  "ly_do": "Tại một trạm có thể có nhiều tuyến cùng chạy tới trạm cần xuống; hành khách nên lên chuyến tới trước trong các tuyến đó thay vì chờ đúng một tuyến (bài toán tuyến chung: Chriqui và Robillard 1975; tập tuyến hấp dẫn trong mô hình chiến lược: Spiess và Florian 1989). Thông tin này giúp người dùng không phải đợi một chuyến khi có chuyến khác cùng chặng, theo góp ý của giảng viên hướng dẫn.",
+
+  "dinh_nghia": {
+    "chang_xe": "Một chặng đi xe của phương án X ∈ {F, A, B}: route pattern r, mã tuyến R (route_id), trạm lên s, trạm xuống d, giờ lên, giờ xuống (lấy từ danh sách chặng ở E3, E4).",
+    "gio_co_mat": "t_s = giờ hành khách có mặt tại s: giờ kết thúc chặng ngay trước (xuống xe hoặc đi bộ tới); chặng đầu không có chặng trước thì t_s = giờ truy vấn.",
+    "tuyen_chung": "Mã tuyến R' ≠ R có ít nhất một route pattern cho lên tại s và cho xuống tại d ở vị trí sau s (cùng trạm, so theo chỉ số trạm của lịch chạy). Chuyến được xét của R': chuyến rời s sớm nhất mà kịp lên, tức giờ chạy ≥ t_s + đệm lên xe (120 s, như mô hình), xét mọi route pattern của R'; bằng giờ chạy thì lấy chuyến tới d sớm hơn.",
+    "moc_giu_hanh_trinh": "m_c: nếu sau chặng c còn chặng xe kế tiếp thì m_c = giờ chạy của chặng xe kế − đệm lên xe − thời gian các chặng đi bộ xen giữa; nếu c là chặng xe cuối thì m_c = giờ xuống của c.",
+    "giu_hanh_trinh": "Chuyến của R' tới d ≤ m_c: đi chuyến đó thì các chặng sau giữ nguyên, nên T, K, W của phương án không đổi.",
+    "di_truoc_xe_chinh": "Chuyến của R' rời s trước giờ lên của chặng c.",
+    "khong_xet": "Không áp quy tắc quay đầu và không xét trạm lân cận (chỉ đúng trạm s, d)."
+  },
+
+  "chi_so": {
+    "theo_chang": ["số tuyến chung", "số tuyến chung giữ hành trình", "số tuyến chung giữ hành trình và đi trước xe chính", "danh sách tuyến chung (mã tuyến, giờ chạy, giờ tới d, giữ hành trình, đi trước xe chính)"],
+    "theo_lich_va_phuong_an": {
+      "chang_co_tuyen_chung_pt": "% chặng xe có ít nhất một tuyến chung",
+      "chang_co_tuyen_chung_giu_pt": "% chặng xe có ít nhất một tuyến chung giữ hành trình",
+      "tuyen_chung_trung_binh": "số tuyến chung trung bình mỗi chặng xe",
+      "phuong_an_co_chang_giu_pt": "% phương án có ít nhất một chặng có tuyến chung giữ hành trình",
+      "phuong_an_moi_chang_giu_pt": "% phương án mà mọi chặng xe đều có tuyến chung giữ hành trình",
+      "so_ca_cham_xe_chinh_toi_som_hon": "Phép kiểm nhất quán: số chặng xe cuối có tuyến chung tới d sớm hơn chặng chính. Một ca như vậy cho hành trình cùng K, W mà T nhỏ hơn; chỉ có thể xảy ra khi quy tắc quay đầu cấm lần chuyển đó. Báo đúng số đếm được."
+    },
+    "mau_so": "Mọi truy vấn có hành trình; F, A, B tính riêng (A trùng B thì tính ở cả hai)."
+  },
+
+  "du_lieu_va_lich": "S2, đủ 5 lịch (T2, T4, T6, T7, CN) từ E3, E4. Lịch chính T4 báo trước; bốn lịch còn lại cùng bảng. Tất cả là phân tích khám phá, không kiểm định.",
+  "dau_ra": "outputs/thuc_nghiem/TC_chang_S2[_<ngày>].parquet (mỗi chặng xe một dòng), outputs/bang/TC_tuyen_chung_S2.{csv,md}.",
+  "code": "src/danh_gia/tuyen_chung.py; phép kiểm trong tests/test_e_thuc_nghiem.py (dùng dữ liệu S1)."
+}

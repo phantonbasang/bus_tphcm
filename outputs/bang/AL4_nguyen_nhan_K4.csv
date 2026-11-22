@@ -1,0 +1,8 @@
+chi_so,gia_tri
+Số cặp vi phạm K4 trên S2 (lịch chính),56/1041 = 5.4%
+"Cận trên 98,33% trên S2",7.1%
+"k4 trên S1 (ước lượng điểm dùng ở quy tắc chọn, ngưỡng ≤ 5%)",4.8% (n = 1039)
+"Cận trên 98,33% nếu áp tiêu chí kiểm định cho S1",6.4%
+"Số cặp tối đa để cận trên 98,33% < 5% với n của S2",37 (ước lượng điểm ≤ 3.55%)
+"Cặp vi phạm có ΔK = 1 và W_A, W_B ở hai bậc liền nhau",56/56
+Cặp vi phạm mà B có hai chặng liền nhau cùng mã tuyến,20/56

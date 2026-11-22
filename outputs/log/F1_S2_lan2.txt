@@ -1,0 +1,17 @@
+gia_thuyet    n  so_dem  uoc_luong  can_9833 loai_can  nguong don_vi   p_goc  p_holm  dat_theo_ktc  dat_theo_holm                                          ghi_chu  ket_luan  hai_cach_khac_nhau
+        K1 1041     743       71.4      68.3     dưới    50.0      % < 0,001 < 0,001          True           True                                                        Đạt               False
+        K2  743     418      229.0     210.0     dưới   200.0      m < 0,001 < 0,001          True           True kiểm định dấu: 418/743 cặp d > 0; bỏ 0 cặp d = 0       Đạt               False
+        K4 1041      56        5.4       7.1     trên     5.0      %   0,741   0,741         False          False                                                  Không đạt               False
+gia_thuyet  wilson_9833  bootstrap_9833  bootstrap_cum_9833 statsmodels_p  statsmodels_can loai_can
+        K1         68.3            68.3                68.1       < 0,001             68.3     dưới
+        K2          NaN           209.0               208.0       < 0,001              NaN     dưới
+        K4          7.1             7.0                 6.8         0,741              7.1     trên
+      nhom    n  so_b_cham_gap_doi  ty_le_pt
+T* ≤ 900 s   17                  3      17.6
+T* > 900 s 1024                  0       0.0
+loai_ngay           vai_tro    n  k1_pt  k1_ktc95  k2_trung_vi_m k2_ktc95_m  so_cap_a_khac_b  k4_pt k4_ktc95
+       T2          khám phá 1042   71.1 68.3–73.9          230.0    212–252              741    5.3  4.0–6.8
+       T4 chính (giao thức) 1041   71.4 68.5–74.1          229.0    211–252              743    5.4  4.1–6.9
+       T6          khám phá 1041   71.4 68.5–74.1          229.0    211–252              743    5.4  4.1–6.9
+       T7          khám phá 1038   70.5 67.6–73.3          227.5    211–251              732    5.0  3.8–6.5
+       CN          khám phá 1033   70.5 67.6–73.2          227.0    211–249              728    5.0  3.8–6.5

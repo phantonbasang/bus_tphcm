@@ -1,0 +1,15 @@
+buoc,tep,co_lan_1,co_lan_2,giong_het
+A7,data/processed/lich_chay_CN.npz,True,True,True
+A7,data/processed/lich_chay_T2.npz,True,True,True
+A7,data/processed/lich_chay_T4.npz,True,True,True
+A7,data/processed/lich_chay_T6.npz,True,True,True
+A7,data/processed/lich_chay_T7.npz,True,True,True
+A7,outputs/bang/A7_cau_truc_lich.csv,True,True,True
+A7,outputs/bang/A7_cau_truc_lich.md,True,True,True
+A7,outputs/bang/A7_kiem_cau_truc.csv,True,True,True
+A7,outputs/bang/A7_kiem_cau_truc.md,True,True,True
+A7,outputs/bang/A7_kiem_dieu_kien.csv,True,True,True
+A7,outputs/bang/A7_kiem_dieu_kien.md,True,True,True
+A7,outputs/bang/A7_so_voi_thu_tu.csv,True,True,True
+A7,outputs/bang/A7_so_voi_thu_tu.md,True,True,True
+A7,outputs/log/kiem_noi_bo/A7_doi_chieu_du_lieu_cu.csv,True,True,True

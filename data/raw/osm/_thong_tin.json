@@ -1,0 +1,11 @@
+{
+ "tep": "vietnam-latest.osm.pbf",
+ "nguon": "Geofabrik (download.geofabrik.de), trích xuất OpenStreetMap Việt Nam; © OpenStreetMap contributors, ODbL",
+ "thoi_diem_du_lieu_osm": "2026-10-14T20:21:12Z",
+ "ngay_sua_tep_ban_cu": "2026-10-15 18:30",
+ "dung_luong_byte": 330592562,
+ "sha256": "cea7e061c8e9eb18527156ae7f7e186a3904821e808a1f0f15e39556fe4d6362",
+ "chep_tu": "F:\\Luan van new\\data\\raw\\osm\\vietnam-latest.osm.pbf",
+ "ngay_chep": "2026-11-20",
+ "ghi_chu": "Không tải mới (quy tắc 9). Mạng đi bộ dựng từ tệp này khớp 16/16 mục với bản cũ."
+}

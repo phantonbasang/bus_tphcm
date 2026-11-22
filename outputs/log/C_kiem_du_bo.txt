@@ -1,0 +1,53 @@
+== 1. pytest đủ bộ
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\HP\anaconda3\envs\bus_tphcm\python.exe
+hypothesis profile 'default'
+rootdir: F:\bus_tphcm
+configfile: pytest.ini
+testpaths: tests
+plugins: hypothesis-6.170.16, platformdirs-4.14.7
+collecting ... collected 13 items
+
+tests/test_17_quay_dau.py::test_17_nhanh PASSED                          [  7%]
+tests/test_17_quay_dau.py::test_17_du PASSED                             [ 15%]
+tests/test_c_thuat_toan.py::test_theo_truy_van_nhanh[T4] PASSED          [ 23%]
+tests/test_c_thuat_toan.py::test_theo_truy_van_nhanh[T7] PASSED          [ 30%]
+tests/test_c_thuat_toan.py::test_15_nhanh PASSED                         [ 38%]
+tests/test_c_thuat_toan.py::test_06_di_bo PASSED                         [ 46%]
+tests/test_c_thuat_toan.py::test_12_diem_khong_ho_tro PASSED             [ 53%]
+tests/test_c_thuat_toan.py::test_14_fifo PASSED                          [ 61%]
+tests/test_c_thuat_toan.py::test_16_nhanh PASSED                         [ 69%]
+tests/test_c_thuat_toan.py::test_p1_mo_hinh_di_bo PASSED                 [ 76%]
+tests/test_c_thuat_toan.py::test_07_toa_do PASSED                        [ 84%]
+tests/test_c_thuat_toan.py::test_10_tai_lap PASSED                       [ 92%]
+tests/test_c_thuat_toan.py::test_du_bo_bang_7_1 PASSED                   [100%]
+
+======================= 13 passed in 2448.85s (0:40:48) =======================
+EXIT_PYTEST=0 sau 2450 s
+== 2. Bảng 7.1 lần 2
+Kiểm theo truy vấn (1000 việc, 11 tiến trình): 1762 s
+ma                                                                         phep_kiem  so_ca  so_ca_sai  dat
+01         RAPTOR = Dijkstra phụ thuộc thời gian (T* và giờ đến theo từng số chuyến)   1878          0 True
+02                                                       McRAPTOR tắt đi bộ = RAPTOR   1000          0 True
+03                               McRAPTOR = Dijkstra nhiều nhãn (tập giá trị Pareto)    500          0 True
+04                           Hàm ứng dụng = chọn từ tập Pareto đầy đủ (8 định nghĩa)   7146          0 True
+05                                           Mọi hành trình Pareto đi được theo lịch   7061          0 True
+06                   Đi bộ đường phố ≥ đường thẳng; đối xứng; bất đẳng thức tam giác 264456          0 True
+07                                 Truy vấn tại tọa độ trạm = truy vấn trạm tới trạm     50          0 True
+08 Không hành trình Pareto nào dùng lần chuyển bị hạn chế (quay đầu) rồi xuống sau q   7061          0 True
+09                               F, A, B thuộc P; A, B thuộc Ω; B thuộc tập ứng viên   7024          0 True
+10                                        Cùng hạt giống, cùng dữ liệu: cùng kết quả     22          0 True
+11                           min C trên P = Dijkstra chi phí tổng quát (hệ số chờ 1)   1425          0 True
+12                            Phát hiện đúng điểm không hỗ trợ trên ví dụ biết trước      9          0 True
+13                                     Tập Pareto không đổi khi so W ở 1 m và 0,01 m   1000          0 True
+14                                              Mọi route pattern thỏa FIFO (5 lịch)   1530          0 True
+15                      Ba quan hệ đơn điệu: bán kính 800 m, thêm chuyến, đi sớm hơn   2878          0 True
+16                    500 mạng nhỏ: McRAPTOR = Dijkstra nhiều nhãn = liệt kê vét cạn   1500          0 True
+17                          Bật và tắt quy tắc quay đầu cho cùng tập Pareto (5 lịch)   1000          0 True
+P1                     Phụ (Brief A1): mô hình đi bộ một đoạn ≤ r trên mạng dựng tay      6          0 True
+P2                   Phụ (Brief A2): T, số chuyến, W tính lại từ các chặng khớp nhãn   7061          0 True
+P3                        Phụ (Brief A3): các phần tử của tập Pareto không trội nhau   7061          0 True
+Tổng thời gian: 1834 s
+EXIT_LAN2=0
+== 3. Bảng 7.1 hai lần giống hệt: True
+XONG sau 4287 s

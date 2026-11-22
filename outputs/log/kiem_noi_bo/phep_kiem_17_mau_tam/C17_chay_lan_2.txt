@@ -1,0 +1,48 @@
+Đếm lần chuyển: 10 s
+                                                                chi_so  so_luong
+                         Tổng số lần chuyển (t, i) → (u, j) trên lịch  27276477
+                                   Bị bỏ theo Witt nguyên bản (p = q)    518123
+                    Bị bỏ theo quy tắc mở rộng (điều kiện 2–4, i ≥ 2)   7428272
+Bị bỏ theo quy tắc mở rộng, bản an toàn (thêm p cho xuống, q cho lên)   7427364
+  lô 0: 50 cặp, 599 s
+  lô 1: 50 cặp, 587 s
+  lô 2: 50 cặp, 201 s
+  lô 3: 50 cặp, 128 s
+
+C17_kiem:
+                                                phep_kiem  so_cap  so_cap_bang_nhau  dat
+     Phép kiểm 17, bản nguyên văn 12.4: Pareto bật = tắt     200               200 True
+             Phép kiểm 17, bản an toàn: Pareto bật = tắt     200               200 True
+Kiểm chuyển code: McRAPTOR mới (tắt) = McRAPTOR cũ (tắt)     200               200 True
+
+C17_doi_chieu_ban_cu:
+                                                      chi_so  gia_tri
+   Quy tắc cũ (Sửa đổi 04) khác quy tắc mới, bản nguyên văn       89
+      Quy tắc cũ (Sửa đổi 04) khác quy tắc mới, bản an toàn       89
+     Quy tắc cũ (Sửa đổi 04) khác mô hình gốc (tắt quy tắc)       89
+                  Tổng số lần lên xe bị bỏ (bản nguyên văn)   668669
+Tổng số lần lên xe bị hạn chế chỉ xuống tại q (bản an toàn)   668669
+           Số cặp có ít nhất một lần bị bỏ (bản nguyên văn)      187
+
+C12_so_vong:
+                                                        chi_so  gia_tri
+Số cặp đo thời gian (mỗi cấu hình 3 lần xen kẽ, lấy trung vị)  100.000
+                 Trung vị thời gian, chạy đến khi hội tụ (ms) 1125.200
+         Trung vị thời gian, giới hạn 30 vòng như bản cũ (ms) 1126.200
+                          Tỷ lệ trung vị hội tụ / giới hạn 30    0.999
+                       Số cặp tập Pareto hội tụ = giới hạn 30  100.000
+                          Số vòng thực tế: lớn nhất (mọi cặp)   11.000
+                               Số vòng thực tế: P99 (mọi cặp)   11.000
+                          Số vòng thực tế: trung vị (mọi cặp)    7.000
+       Số chuyến lớn nhất trong các hành trình Pareto (K + 1)    9.000
+                                         Số cặp có hành trình  176.000
+
+C_quay_dau_dem:
+                                                                chi_so  so_luong
+                         Tổng số lần chuyển (t, i) → (u, j) trên lịch  27276477
+                                   Bị bỏ theo Witt nguyên bản (p = q)    518123
+                    Bị bỏ theo quy tắc mở rộng (điều kiện 2–4, i ≥ 2)   7428272
+Bị bỏ theo quy tắc mở rộng, bản an toàn (thêm p cho xuống, q cho lên)   7427364
+EXIT=0 sau 1529 giây
+cột so: 19 | giống hệt: True
+mẫu giống hệt: True

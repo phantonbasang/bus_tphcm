@@ -1,0 +1,10 @@
+buoc,noi_dung,ma_buoc
+"eBMS (API, lưu 09/10/2026)","181 tuyến, 21.570 chuyến, 5.906 trạm",A1
+"Làm sạch, gắn nhãn",12 loại vấn đề dữ liệu; không xóa dòng nào,A2
+Nội suy giờ trạm giữa,theo quãng đường dọc đường đi (cách C),A3
+GTFS + validator,"166 tuyến, 20.366 chuyến, 5.870 trạm, 940.411 lượt dừng","A4, A5"
+Lịch chạy 5 loại ngày,route pattern FIFO; mảng số cho RAPTOR,A7
+Mạng đi bộ OSM,quãng đường phố giữa các trạm ≤ 800 m,A6
+Mẫu truy vấn,"S1 (chỉnh), S2 (xác nhận): mỗi mẫu 1.200 cặp",D1
+"McRAPTOR → tập Pareto → F, A, B",S2 × 5 lịch; 40.287 phần tử Pareto,E1–E4
+"Kiểm định, phân tích","K1, K2, K4 (Holm); X1, E8, AL4…",F

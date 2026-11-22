@@ -1,0 +1,13 @@
+buoc,tep,co_lan_1,co_lan_2,giong_het
+D1,data/processed/mau/quan_the_tham_chieu_tang.csv,True,True,True
+D1,data/processed/mau/thu_tu_tu_S2.csv,True,True,True
+D1,data/processed/mau/truy_van_M0.csv,True,True,True
+D1,data/processed/mau/truy_van_S1.csv,True,True,True
+D1,data/processed/mau/truy_van_S2.csv,True,True,True
+D1,data/processed/mau/truy_van_phu_lien_tinh.csv,True,True,True
+D1,data/processed/mau/truy_van_phu_toa_do.csv,True,True,True
+D1,data/processed/mau/truy_van_phu_vung_ven.csv,True,True,True
+D1,outputs/bang/D_kiem_mau.csv,True,True,True
+D1,outputs/bang/D_kiem_mau.md,True,True,True
+D1,outputs/bang/D_mau_tong_ket.csv,True,True,True
+D1,outputs/bang/D_mau_tong_ket.md,True,True,True

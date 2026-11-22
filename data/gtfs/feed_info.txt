@@ -1,0 +1,2 @@
+feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version,feed_contact_url
+Luận văn tốt nghiệp: hệ thống trợ lý tìm kiếm và đề xuất lộ trình xe buýt TP.HCM,https://ebms.vn,vi,20261010,20261231,ebms-2026-10-09,https://ebms.vn

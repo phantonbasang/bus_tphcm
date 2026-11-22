@@ -1,0 +1,61 @@
+{
+  "ten": "Phụ lục 01 của giao thức thực nghiệm và kiểm định (giao_thuc_v2.json)",
+  "ngay_soan": "2026-11-21",
+  "ap_dung_cho": {
+    "tep": "giao_thuc/giao_thuc_v2.json",
+    "sha256": "3578d345f655074c9105ceaca3676e022f361f0a4e22891af7d0f439e0d8e48f"
+  },
+  "thoi_diem": "Lập và chốt trước E1: chưa chạy thuật toán nào trên S1, S2 hay các mẫu phụ; chưa có kết quả F, A, B nào của hai mẫu này.",
+  "pham_vi": "Chỉ thay cách rút ba mẫu thẩm định E9 (toa_do, vung_ven, lien_tinh) và định nghĩa hai biến của X4 (khám phá). Không đổi quần thể, S1, S2, M0, mô hình, lưới định nghĩa, quy tắc chọn, giả thuyết K1, K2, K4, H-R1, U1, phép kiểm, tiêu chí đạt, hạt giống. Các mục khác của giao_thuc_v2.json giữ nguyên.",
+  "ly_do_chung": "Định nghĩa vùng ven, liên tỉnh dựa trên địa giới hành chính chính thức thay cho ngưỡng hoặc quy ước số hiệu do đề tài tự đặt; mẫu tọa độ dồn về nơi có trạm, gần với nơi người dùng xuất phát hơn.",
+
+  "du_lieu_dau_vao_moi": {
+    "tep": "data/processed/tram_don_vi_hanh_chinh.csv",
+    "sha256": "c5b0dc6bc4bea824c32250b5c272484a17cc8b456a40de9b5efb332249de0ba3",
+    "cach_tao": "src/du_lieu/don_vi_hanh_chinh.py: gắn tọa độ mỗi trạm vào vùng boundary=administrative của tệp OSM đã lưu (data/raw/osm/vietnam-latest.osm.pbf); admin_level 4 = cấp tỉnh, admin_level 6 = cấp xã (xã, phường, đặc khu) theo địa giới từ 01/07/2025. Không tải dữ liệu mới.",
+    "ket_qua": "5.870 trạm đều gắn được: 5.848 trạm trong TP.HCM (4.050 ở phường, 1.760 ở xã, 38 ở đặc khu Côn Đảo), 22 trạm ngoài TP.HCM (Tây Ninh 15, Đồng Nai 5, Đồng Tháp 2)."
+  },
+
+  "thay_the": {
+    "mau.mau_phu.vung_ven.cach_rut": {
+      "quy_tac": "Trạm vùng ven = trạm hợp lệ (mục quan_the) nằm trong địa giới một xã của TP.HCM (loai_cap_xa = 'Xã' và tinh = 'Thành phố Hồ Chí Minh' trong tram_don_vi_hanh_chinh.csv). Cặp chẵn: trạm đi rút đều trong các trạm đi vùng ven, trạm đến rút đều trong mọi trạm đến hợp lệ; cặp lẻ: trạm đi rút đều trong mọi trạm đi hợp lệ, trạm đến rút đều trong các trạm đến vùng ven. Điều kiện quần thể như mục quan_the; loại cặp trùng trong mẫu. 160 cặp, 32 cặp mỗi cửa sổ (cặp thứ k thuộc cửa sổ k mod 5); τ như S1. Lịch thứ Tư. Hạt giống 20261203.",
+      "ly_do": "Đơn vị hành chính cấp xã gồm xã, phường, đặc khu (Luật Tổ chức chính quyền địa phương số 72/2025/QH15, Điều 1); việc mỗi đơn vị của TP.HCM là xã hay phường do Nghị quyết 1685/NQ-UBTVQH15 quy định. Phường gắn với khu vực đô thị, xã gắn với khu vực nông thôn. Dùng địa giới chính thức thay cho ngưỡng khoảng cách tới trung tâm do đề tài tự đặt."
+    },
+    "mau.mau_phu.lien_tinh.cach_rut": {
+      "quy_tac": "Trạm liên tỉnh = trạm hợp lệ nằm ngoài địa giới TP.HCM (tinh khác 'Thành phố Hồ Chí Minh' trong tram_don_vi_hanh_chinh.csv). Cặp chẵn: trạm đi là trạm liên tỉnh, trạm đến rút đều trong mọi trạm đến hợp lệ; cặp lẻ: ngược lại. Điều kiện quần thể như mục quan_the; loại cặp trùng trong mẫu. 200 cặp, 40 cặp mỗi cửa sổ; τ như S1. Lịch thứ Tư. Hạt giống 20261204.",
+      "ly_do": "Truy vấn liên tỉnh là truy vấn có một đầu ở tỉnh khác; xác định bằng địa giới thì khách quan và không phụ thuộc quy ước đánh số tuyến (từ 01/07/2025 các tuyến mang mã Bình Dương, Bà Rịa – Vũng Tàu cũ đã là tuyến trong thành phố)."
+    },
+    "mau.mau_phu.toa_do.cach_rut": {
+      "quy_tac": "Mỗi cặp: rút đều một trạm trong các trạm đi hợp lệ, rồi một điểm đều trong hình tròn bán kính 500 m quanh trạm đó trên mặt phẳng chiếu (góc = 2π·U₁, bán kính = 500·√U₂, U₁ rút trước U₂); rút đều một trạm trong các trạm đến hợp lệ và một điểm quanh trạm đó theo cùng cách. Tọa độ đổi về (vĩ độ, kinh độ) bằng phép chiếu ngược và làm tròn 6 chữ số thập phân. Hai điểm cách < 1 km thì bỏ cả cặp và rút lại. 200 cặp, 40 cặp mỗi cửa sổ (cặp thứ k thuộc cửa sổ k mod 5); τ như S1. Lịch thứ Tư. Hạt giống 20261202.",
+      "ly_do": "Rút đều theo diện tích dồn mẫu về vùng thưa trạm, khác nơi người dùng thường xuất phát. Rút quanh trạm làm mẫu theo mật độ trạm mà không cần dữ liệu dân số bên ngoài. Bán kính 500 m bằng bán kính đi bộ của mô hình và gần khoảng cách đi bộ tới trạm buýt ở phân vị 85 đo được (khoảng 524 m, El-Geneidy và cộng sự 2014)."
+    },
+    "thuc_nghiem.X4.dinh_nghia_bien.noi_do_ngoai_thanh": {
+      "quy_tac": "Biến 'nội đô hay ngoại thành' đổi thành 'trạm đi ở phường hay ở xã' theo tram_don_vi_hanh_chinh.csv (gốc: phường). Trạm đi ở đặc khu hoặc ngoài TP.HCM: không có trong S1, S2 (S1, S2 loại Côn Đảo; trạm ngoài TP.HCM, nếu có, xếp vào nhóm xã hay phường theo loại cấp xã của nơi đặt trạm).",
+      "ly_do": "Cùng căn cứ địa giới chính thức như mẫu vùng ven."
+    },
+    "thuc_nghiem.X4.dinh_nghia_bien.gian_cach": {
+      "quy_tac": "Trung vị (giây) của khoảng cách giữa hai giờ đi liên tiếp của cùng route pattern tại trạm đi, gộp mọi pattern cho lên tại trạm, chỉ xét giờ đi trong 06:00–22:00 của ngày thứ Tư. Trạm đi có ít hơn hai giờ đi trong khung này: biến thiếu, truy vấn bỏ khỏi X4 và báo số lượng.",
+      "ly_do": "Trung vị theo khung ban ngày tránh khoảng nghỉ đêm làm lệch giãn cách; cùng cách tính tần suất tại trạm của gói tidytransit (mặc định 06:00–22:00, dùng trung vị)."
+    }
+  },
+
+  "phan_tich_bo_sung_kham_pha": {
+    "K2_cap_bang_delta": "Ngoài phép kiểm chính (bỏ cặp W_A − W_B = δ), báo thêm bản thận trọng tính các cặp đó về phía H₀. Chỉ báo như phân tích khám phá, không đổi kết luận K2."
+  },
+
+  "khong_doi_va_ly_do": {
+    "ket_luan_tang_1": "Giữ: kết luận theo khoảng tin cậy đồng thời 98,33%, p sau Holm báo kèm. Khoảng tin cậy tương thích với Holm chỉ cho thông tin khi bác bỏ mọi giả thuyết (Strassburger & Bretz 2008; Brannath & Kluge 2024), nên khoảng Bonferroni là cách báo khoảng đồng thời rõ ràng.",
+    "K2_cap_bang_delta": "Giữ: bỏ cặp bằng δ, báo số lượng; đây là cách mặc định của sách giáo khoa và phần mềm.",
+    "mau_tu_S2": "Giữ: lấy truy vấn có hành trình theo thứ tự đã ghi trước E3; việc chọn không phụ thuộc giá trị F, A, B.",
+    "quan_the_tham_chieu": "Giữ: sai số Monte Carlo của tỷ lệ tầng với 1.000.000 cặp khoảng 0,05 điểm phần trăm."
+  },
+
+  "tai_lieu": [
+    "Luật Tổ chức chính quyền địa phương số 72/2025/QH15, Công báo số 807–808 (2025).",
+    "Nghị quyết 1685/NQ-UBTVQH15 (2025) về sắp xếp đơn vị hành chính cấp xã của TP. Hồ Chí Minh.",
+    "El-Geneidy, A., Grimsrud, M., Wasfi, R., Tétreault, P., & Surprenant-Legault, J. (2014). New evidence on walking distances to transit stops. Transportation, 41(1), 193–210.",
+    "Strassburger, K., & Bretz, F. (2008). Compatible simultaneous lower confidence bounds for the Holm procedure and other Bonferroni-based closed tests. Statistics in Medicine, 27(24), 4914–4927.",
+    "Brannath, W., & Kluge, L. (2024). Informative simultaneous confidence intervals for graphical test procedures. arXiv:2402.13719.",
+    "tidytransit (R package), vignette 'frequency': stop-level headways, median, default 06:00–22:00."
+  ]
+}
