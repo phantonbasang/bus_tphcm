@@ -1,0 +1,17 @@
+%% S6. Sơ đồ triển khai trên máy cá nhân
+flowchart TB
+  subgraph MAY["Máy cá nhân (Windows, conda bus_tphcm; Node.js khi cần build)"]
+    TD["Trình duyệt<br/>front-end đã build"]
+    UV["uvicorn + FastAPI<br/>cổng 8000 · web/chay_web.bat"]
+    subgraph TM["Thư mục dự án (web chỉ đọc phần nghiên cứu)"]
+      D1[("data/gtfs · data/processed")]
+      D2[("giao_thuc/dinh_nghia_chot.json")]
+      D3[("web/backend/du_lieu · địa điểm")]
+      D4[("web/frontend/dist<br/>bản đồ ngoại tuyến")]
+    end
+  end
+  TD -- "http://127.0.0.1:8000" --> UV
+  UV --> D1
+  UV --> D2
+  UV --> D3
+  UV --> D4

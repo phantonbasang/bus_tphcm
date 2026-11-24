@@ -1,0 +1,13 @@
+ca,http,thong_bao,dat
+Thiếu tọa độ điểm đến,422,Thiếu vĩ độ điểm đến. Thiếu kinh độ điểm đến.,True
+Giờ 25:00,422,Giờ không hợp lệ: 25:00. Ghi theo dạng giờ:phút từ 00:00 đến 23:59.,True
+Giờ chữ,422,"Giờ đi ghi theo dạng giờ:phút, ví dụ 07:30.",True
+Loại ngày cũ 'ngay_thuong',422,"Loại ngày phải là T2, T4 (thứ Ba, Tư, Năm), T6, T7 hoặc CN.",True
+Tọa độ ngoài vùng (Hà Nội),422,"Tọa độ điểm đi (21.0285; 105.8542) nằm ngoài vùng có dữ liệu xe buýt. Chọn một điểm trong TP.HCM; ghi vĩ độ trước, kinh độ sau.",True
+Mã trạm không có,422,Không có trạm mã khong_co (điểm đi). Chọn trạm trong danh sách gợi ý.,True
+Điểm đến trùng điểm đi,422,Điểm đến trùng điểm đi. Chọn một điểm đến khác.,True
+Vĩ độ chữ,422,Giá trị vĩ độ điểm đi không hợp lệ: kiểm lại kiểu và khoảng cho phép.,True
+Tuyến không có,422,Không có tuyến khong_co. Chọn tuyến trong danh sách.,True
+Trạm không có,422,Không có trạm mã khong_co. Tìm trạm bằng ô tìm kiếm.,True
+Loại ngày sai ở trang tuyến,422,"Loại ngày phải là T2, T4 (thứ Ba, Tư, Năm), T6, T7 hoặc CN.",True
+Gợi ý thiếu q,422,Thiếu nội dung tìm.,True

@@ -15,3 +15,13 @@ cong_cu/
 
 # Tài liệu hết hiệu lực (thay bằng LuanVanF_Brief-GiaoThucThucNghiem_v2.md)
 LuanVanF_Brief-GiaoThucThucNghiem_v1.md
+
+# Web
+web/frontend/node_modules/
+web/frontend/dist/
+# Bản đồ nền ngoại tuyến 86 MB, chép từ web cũ (xem web/README.md)
+web/frontend/public/ban_do/
+web/tests/node_modules/
+web/frontend/tools/
+# Nhật ký chạy tạm của kiểm thử web (kết quả nằm ở W*.md, W*.csv)
+web/tests/ket_qua/log_*.txt

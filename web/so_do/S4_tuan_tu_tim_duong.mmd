@@ -1,0 +1,32 @@
+%% S4. Biểu đồ tuần tự một truy vấn tìm đường (POST /api/tim)
+sequenceDiagram
+  actor HK as Hành khách
+  participant FE as Front-end (React)
+  participant API as Back-end (api.py)
+  participant DV as Lớp dịch vụ định tuyến
+  participant LOI as Lõi định tuyến (src)
+  participant TT as Thông tin mạng
+  HK->>FE: chọn điểm đi, điểm đến, giờ, loại ngày, bấm Tìm đường
+  FE->>API: POST /api/tim (tọa độ hoặc mã trạm, giờ, loại ngày)
+  API->>API: kiểm đầu vào (sai thì 422, thông báo tiếng Việt)
+  API->>DV: tim(...)
+  alt hai đầu là trạm
+    DV->>LOI: tim_phuong_an(lịch, trạm đi, trạm đến)
+  else có đầu là tọa độ
+    DV->>LOI: TimTuToaDo.dat_hai_diem (trạm ảo nối bằng mạng đi bộ, tối đa 500 m)
+    DV->>LOI: tim_phuong_an(lịch có trạm ảo)
+    opt có đầu không có trạm trong 500 m (ngoài mô hình)
+      DV->>DV: 3 trạm gần nhất theo đường phố
+      DV->>LOI: tim_phuong_an từ (tới) trạm gần nhất, giờ lên = giờ đi + xe ôm ước lượng
+    end
+  end
+  LOI-->>DV: F, A, B theo định nghĩa đã khóa
+  DV->>LOI: dai_dien (quy tắc hòa) cho mỗi giá trị F, A, B
+  DV->>DV: tự kiểm T, K, W, gộp phương án trùng, vẽ đường đi bộ
+  DV-->>API: kết quả
+  API->>TT: bo_sung_ket_qua (đường xe theo shape, km, tần suất, chuyến sau)
+  TT->>LOI: tuyến chung (src/danh_gia/tuyen_chung)
+  TT-->>API: thêm lộ trình cùng nghiệm
+  API->>DV: gan_doan_xa_tram (chặng xe ôm ở đầu, cuối nếu có)
+  API-->>FE: JSON (phuong_an, nhom_trung, bien_the, mo_rong, thuat_toan)
+  FE-->>HK: ba phương án, chi tiết chặng, bản đồ

@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Bảng màu "Xe buýt Sài Gòn" (bản F:\Bus, 18/11/2026).
+   Lấy cảm hứng từ thân xe buýt TP.HCM: xanh lá đậm, sọc vàng. Nền lạnh, chữ xanh đen thay cho đen thuần.
+   Tên biến giữ nguyên như bản cũ nên mọi lớp bg-xxx, text-xxx, border-xxx trong JSX tự đổi theo.
+   Độ tương phản (WCAG): chữ chính 15:1, chữ phụ 7,4:1, chữ mờ 5,5:1, màu nhấn trên nền trắng 5,7:1. */
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-nen: #F1F5F6;        /* nền trang: xám lạnh rất nhạt */
+  --color-chu: #0E2A33;        /* chữ chính: xanh đen */
+  --color-phu: #46595F;        /* chữ phụ */
+  --color-mo: #5A6C73;         /* chữ mờ, nét đi bộ */
+  --color-vien: #DDE5E8;       /* viền nhạt */
+  --color-vien-dam: #C5D1D6;   /* viền ô nhập, nút */
+  --color-nhan: #007550;       /* màu nhấn: xanh thân xe buýt */
+  --color-nhan-dam: #006246;   /* dải đầu trang, nút khi rê chuột */
+  --color-nhan-nhat: #E1F3EA;
+  --color-xam-nhat: #EBF0F2;
+  --color-vang: #FFC21A;       /* sọc vàng trên thân xe: chỉ dùng cho dải đầu trang, logo, mục đang chọn */
+  --color-vang-nhat: #FFF1C7;  /* nền ô giá vé */
+  --color-vang-dam: #6E4A00;   /* chữ trên nền vàng nhạt */
+  --color-canh: #8A4300;       /* cảnh báo: chữ */
+  --color-canh-nen: #FFF0D9;   /* cảnh báo: nền */
+  --color-dich: #D6461A;       /* ghim điểm đến */
+  --color-ban-do: #E6ECEE;     /* nền bản đồ khi chưa tải */
+
+  --shadow-noi: 0 1px 2px rgba(14, 42, 51, 0.06), 0 6px 18px rgba(14, 42, 51, 0.08);
+  --shadow-chon: 0 0 0 1px var(--color-nhan), 0 8px 22px rgba(0, 117, 80, 0.16);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-nen);
+  color: var(--color-chu);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-vang-nhat);
+  color: var(--color-chu);
+}
+
+/* Số phút, giờ, giá vé: chữ số đều nhau để các thẻ thẳng hàng */
+.so-deu {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Dải đầu trang kiểu thân xe buýt: nền xanh, sọc vàng mảnh phía dưới */
+.dai-xe-buyt {
+  background: var(--color-nhan-dam);
+  box-shadow: inset 0 -4px 0 var(--color-vang);
+}
+
+/* Viền tiêu điểm rõ khi dùng bàn phím */
+:focus-visible {
+  outline: 2px solid var(--color-nhan);
+  outline-offset: 2px;
+}
+.dai-xe-buyt :focus-visible {
+  outline-color: var(--color-vang);
+}
+
+/* Thanh cuộn mảnh trong khung trái */
+aside {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-vien-dam) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Nút phóng to / thu nhỏ của MapLibre: to hơn cho dễ bấm */
+.maplibregl-ctrl-group {
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-noi) !important;
+  overflow: hidden;
+}
+.maplibregl-ctrl-group button {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* Khung nổi khi bấm vào bản đồ (chọn điểm đi / điểm đến) */
+.maplibregl-popup-content {
+  border-radius: 14px !important;
+  padding: 10px !important;
+  box-shadow: 0 8px 24px rgba(14, 42, 51, 0.18) !important;
+  font-family: var(--font-sans);
+}

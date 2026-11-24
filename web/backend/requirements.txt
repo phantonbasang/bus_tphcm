@@ -1,0 +1,5 @@
+# Thư viện thêm cho back-end web (cài vào môi trường conda bus_tphcm của phần nghiên cứu)
+fastapi==0.115.6
+uvicorn==0.32.1
+httpx==0.28.1
+# osmium, shapely, scipy, numpy, pandas: đã có trong requirements.txt của phần nghiên cứu

@@ -98,3 +98,7 @@ Người dùng quen chạy bằng notebook. Vì vậy:
 
 - Trao đổi với người dùng bằng tiếng Việt có đầy đủ dấu. Ngắn gọn, nói rõ cái gì là sự thật, giả định hay ý kiến.
 - Tài liệu bàn giao đặt tên `project_content-type_vN.ext`, ví dụ `LuanVanF_Report-KetQuaS2_v1.md`. Đã có tệp cùng tên thì tăng số phiên bản.
+
+## Giai đoạn web (H)
+
+Đọc `LuanVanF_Brief-WebHeThong_v2.md` trước khi làm web (bản 1 hết hiệu lực, không dùng). Bản 2 có quy trình làm trọn H0–H7, đặc tả tìm địa điểm tiếng Việt, điểm dừng bắt buộc ở mục 13.2. Nguyên tắc bắt buộc: máy chủ gọi thẳng hàm trong `src\`, định nghĩa đọc từ `giao_thuc\dinh_nghia_chot.json`, lịch theo đúng loại ngày, không viết lại thuật toán. Web cũ ở `F:\Luan van new` và bản thiết kế lại ở `F:\Bus` chỉ đọc. Mọi thứ của web nằm trong `web\` (`backend\`, `frontend\`, `tests\`, `anh_chup\`), tách khỏi phần nghiên cứu; web không ghi gì vào `src\`, `tests\`, `outputs\`, `giao_thuc\`, `data\`. Không thay đổi kết quả nghiên cứu nào.

@@ -1,0 +1,17 @@
+%% S3. Luồng dữ liệu: từ nguồn thô tới lõi định tuyến và bộ gợi ý của web
+flowchart LR
+  eBMS[("eBMS JSON<br/>lưu 09/10/2026")] --> LS["A2 Làm sạch"] --> NS["A3 Nội suy giờ"] --> GTFS[("GTFS<br/>166 tuyến · 5.870 trạm<br/>20.366 chuyến")]
+  GTFS --> LICH[("Lịch chạy 5 loại ngày<br/>lich_chay_*.npz")]
+  OSM[("OSM vietnam-latest.osm.pbf<br/>dữ liệu 14/10/2026")] --> MDB["A6 Mạng đi bộ<br/>băng qua đường +50 m"] --> MANG[("mang_di_bo.npz<br/>bảng đi bộ giữa trạm")]
+  MANG --> LICH
+  LICH --> LOI["Lõi định tuyến<br/>src/dinh_tuyen"]
+  MANG --> LOI
+  DN[("dinh_nghia_chot.json<br/>B1 · nới 25% · sàn 15 phút<br/>h 50 m · c 1")] --> LOI
+  OSM --> TRICH["trich_dia_diem.py<br/>điểm đón của vùng rộng"] --> DD[("dia_diem_osm_tphcm.csv<br/>82.002 địa điểm")]
+  GTFS --> TRICH
+  DD --> GY["Bộ gợi ý địa điểm"]
+  GTFS --> GYT["Bộ gợi ý trạm"]
+  LOI --> API["Back-end FastAPI"]
+  GY --> API
+  GYT --> API
+  API --> FE["Front-end React"]
