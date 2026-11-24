@@ -1,0 +1,9 @@
+Tệp: F:\bus_tphcm\data\raw\osm\vietnam-latest.osm.pbf  (331 MB), dữ liệu tính đến: 2026-10-14T20:21:12Z
+Đang đọc (đọc hai lượt để dựng vùng từ relation; tệp cả nước mất vài phút) ...
+Đọc xong sau 39 giây: 32844 điểm, 70987 đường/vùng từ way, 113 vùng từ relation trong khung TP.HCM
+Vùng rộng đổi điểm đón sang trạm xe buýt trong khuôn viên: 128 địa điểm
+
+103944 dòng thô -> 82002 địa điểm sau khi bỏ trùng và gộp đoạn đường
+Theo nhóm: {'highway': 30180, 'amenity': 15928, 'dia_chi': 10433, 'building': 8342, 'shop': 7695, 'place': 5023, 'tourism': 1728, 'office': 1441, 'leisure': 924, 'historic': 170, 'public_transport': 45, 'healthcare': 35, 'railway': 33, 'aeroway': 25}
+Có số nhà + tên đường: 24926
+Đã lưu: F:\bus_tphcm\web\backend\du_lieu\dia_diem_osm_tphcm.csv

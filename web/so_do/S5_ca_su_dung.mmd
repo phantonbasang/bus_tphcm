@@ -1,0 +1,25 @@
+%% S5. Sơ đồ ca sử dụng: tác nhân Hành khách
+flowchart LR
+  HK(("Hành khách"))
+  subgraph HT["Hệ thống tìm lộ trình xe buýt TP.HCM"]
+    UC1(["Tìm lộ trình giữa hai trạm,<br/>hai địa điểm hoặc hai điểm trên bản đồ"])
+    UC2(["Gợi ý địa điểm, trạm khi gõ"])
+    UC3(["Chọn giờ đi và loại ngày (5 lịch)"])
+    UC4(["Xem ba phương án:<br/>Nhanh nhất, Ít chuyển tuyến, Ít đi bộ"])
+    UC5(["Xem chi tiết chặng,<br/>tần suất, chuyến sau"])
+    UC6(["Xem lộ trình cùng nghiệm<br/>(tuyến chung)"])
+    UC7(["Điểm ngoài 500 m: lộ trình qua trạm gần nhất,<br/>gợi ý xe ôm, xe máy cho đoạn xa trạm"])
+    UC8(["Tra cứu tuyến theo loại ngày"])
+    UC9(["Tra cứu trạm:<br/>tuyến qua trạm, chuyến kế tiếp"])
+    UC10(["Dùng vị trí hiện tại,<br/>chia sẻ đường dẫn lộ trình"])
+  end
+  HK --- UC1
+  HK --- UC4
+  HK --- UC8
+  HK --- UC9
+  HK --- UC10
+  UC1 -. "include" .-> UC2
+  UC1 -. "include" .-> UC3
+  UC4 -. "extend" .-> UC5
+  UC4 -. "extend" .-> UC6
+  UC1 -. "extend" .-> UC7

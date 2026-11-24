@@ -1,0 +1,26 @@
+%% S1. Sơ đồ tổng quát hệ thống: 4 tầng của web, cạnh quy trình dữ liệu (A) và quy trình thực nghiệm (E, F) của nghiên cứu
+flowchart TB
+  subgraph NC_DL["Quy trình dữ liệu A1–A10"]
+    direction TB
+    a1["A1 Đọc eBMS lưu ngày 09/10/2026"] --> a2["A2 Làm sạch, gắn nhãn 12 loại vấn đề"]
+    a2 --> a3["A3 Nội suy giờ trạm giữa theo shape"] --> a4["A4 Đóng gói GTFS, A5 kiểm validator"]
+    a4 --> a7["A7 Lịch chạy 5 loại ngày<br/>T2, T4, T6, T7, CN"]
+    a6["A6 Mạng đi bộ OSM<br/>băng qua đường +50 m"] --> a7
+  end
+  subgraph WEB["Hệ thống web (web/)"]
+    direction TB
+    FE["Front-end: React + Vite + Tailwind + MapLibre<br/>ô tìm địa điểm · giờ, loại ngày · ba phương án F/A/B<br/>chi tiết chặng · trang Tuyến · trang Trạm · bản đồ ngoại tuyến"]
+    BE["Back-end: FastAPI (web/backend/api.py)<br/>/api/tim · /api/goi_y · /api/tuyen · /api/tram<br/>/api/tram_gan · /api/ten_diem · /api/thong_tin"]
+    DV["Lớp dịch vụ<br/>dich_vu_dinh_tuyen.py · thong_tin_mang.py<br/>goi_y_tram.py · goi_y_dia_diem.py"]
+    LOI["Lõi định tuyến (src/dinh_tuyen)<br/>RAPTOR · McRAPTOR (T, K, W) · Ω · chọn F, A, B<br/>quy tắc quay đầu · quy tắc hòa · TimTuToaDo · tuyến chung"]
+    TEP["Dữ liệu (tệp, chỉ đọc)<br/>GTFS · lịch 5 loại ngày · mạng đi bộ<br/>dinh_nghia_chot.json · địa điểm OSM"]
+    FE -- "HTTP / JSON" --> BE --> DV -- "gọi hàm Python" --> LOI -- "nạp vào bộ nhớ khi khởi động" --> TEP
+  end
+  subgraph NC_TN["Quy trình thực nghiệm E, F"]
+    direction TB
+    e1["E1, E2: mẫu S1 → lưới 361 định nghĩa<br/>→ khóa định nghĩa"] --> e3["E3, E4: mẫu S2 trên 5 lịch"]
+    e3 --> f1["F1–F7: kiểm định K1, K2, K4; tốc độ"]
+  end
+  a7 --> TEP
+  TEP --> e1
+  e1 -. "dinh_nghia_chot.json (SHA-256 đã khóa)" .-> LOI

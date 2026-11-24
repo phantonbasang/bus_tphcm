@@ -1,0 +1,94 @@
+%% S2. Sơ đồ thực thể – liên kết (ERD): GTFS, dữ liệu sau tiền xử lý và bảng địa điểm của web
+erDiagram
+  AGENCY ||--o{ ROUTES : "vận hành"
+  ROUTES ||--o{ TRIPS : "có"
+  CALENDAR ||--o{ TRIPS : "service_id"
+  TRIPS ||--|{ STOP_TIMES : "gồm"
+  STOPS ||--o{ STOP_TIMES : "dừng tại"
+  SHAPES ||--o{ TRIPS : "shape_id"
+  FARE_ATTRIBUTES ||--o{ FARE_RULES : "fare_id"
+  ROUTES ||--o| FARE_RULES : "giá vé"
+  STOPS ||--o{ DI_BO_GIUA_TRAM : "cặp trạm trong 500 m"
+  ROUTES ||--o{ ROUTE_PATTERN : "tách theo dãy trạm, FIFO"
+  ROUTE_PATTERN ||--o{ TRIPS : "gồm chuyến"
+  LICH_CHAY ||--o{ ROUTE_PATTERN : "theo loại ngày"
+  STOPS ||--o{ DIA_DIEM_OSM : "điểm đón"
+  AGENCY {
+    string agency_id PK
+    string agency_name
+  }
+  ROUTES {
+    string route_id PK
+    string agency_id FK
+    string route_short_name
+    string route_long_name
+    string route_color
+  }
+  TRIPS {
+    string trip_id PK
+    string route_id FK
+    string service_id FK
+    string shape_id FK
+    int direction_id
+    string trip_headsign
+  }
+  STOP_TIMES {
+    string trip_id PK
+    int stop_sequence PK
+    string stop_id FK
+    time arrival_time
+    time departure_time
+    float shape_dist_traveled
+  }
+  STOPS {
+    string stop_id PK
+    string stop_code
+    string stop_name
+    float stop_lat
+    float stop_lon
+    int wheelchair_boarding
+  }
+  CALENDAR {
+    string service_id PK
+    date start_date
+    date end_date
+    int cac_thu_trong_tuan
+  }
+  SHAPES {
+    string shape_id PK
+    int shape_pt_sequence PK
+    float shape_pt_lat
+    float shape_pt_lon
+    float shape_dist_traveled
+  }
+  FARE_ATTRIBUTES {
+    string fare_id PK
+    int price
+  }
+  FARE_RULES {
+    string fare_id FK
+    string route_id FK
+  }
+  DI_BO_GIUA_TRAM {
+    string tram_a FK
+    string tram_b FK
+    int met_duong_pho
+  }
+  ROUTE_PATTERN {
+    int tuyen PK
+    string route_id FK
+    int huong
+    string day_tram
+  }
+  LICH_CHAY {
+    string loai_ngay PK
+    date ngay_dai_dien
+  }
+  DIA_DIEM_OSM {
+    string osm_id PK
+    string ten
+    string loai
+    float vi_do
+    float kinh_do
+    string diem_don FK
+  }
