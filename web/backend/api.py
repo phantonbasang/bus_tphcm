@@ -154,7 +154,7 @@ def tim(yeu_cau: YeuCauTim):
         kq = dv.tim(**yc)
     except ValueError as loi:
         raise HTTPException(422, str(loi)) from None
-    return bo_khoa_noi_bo(dv.gan_doan_xa_tram(trang_thai["thong_tin"].bo_sung_ket_qua(kq)))
+    return bo_khoa_noi_bo(dv.them_gio_tram_len(dv.gan_doan_xa_tram(trang_thai["thong_tin"].bo_sung_ket_qua(kq))))
 
 
 @app.get("/api/goi_y")

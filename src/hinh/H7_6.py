@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from src.hinh import kieu_hinh  # noqa: F401  (đặt kiểu hình chung)
+from src.hinh import kieu_hinh  # đặt kiểu hình chung; đổi ký hiệu trước khi lưu
 from src.hinh import mau_sac as ms
 from src.tien_ich import OUTPUTS, ghi_bang_bam
 
@@ -41,6 +41,7 @@ def ve() -> None:
                 va="bottom", fontsize=8, transform=ax.get_xaxis_transform())
     fig.suptitle(f"Kiểm định tầng 1 trên S2, lịch chính (n = {int(du_lieu.iloc[0].n)} truy vấn)", fontsize=11)
     fig.tight_layout()
+    kieu_hinh.doi_ky_hieu(fig)
     fig.savefig(thu_muc / "H7_6.png", dpi=ms.DPI)
     plt.close(fig)
     ghi_bang_bam([thu_muc / "H7_6.csv"], ghi_chu="H7.6 dữ liệu vẽ")

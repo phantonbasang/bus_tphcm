@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src.hinh import kieu_hinh  # noqa: F401  (đặt kiểu hình chung)
+from src.hinh import kieu_hinh  # đặt kiểu hình chung; đổi ký hiệu trước khi lưu
 from src.hinh import mau_sac as ms
 from src.tien_ich import OUTPUTS
 
@@ -40,7 +40,8 @@ def ve() -> None:
     ax.set_title("A, B là điểm Pareto có / không có hỗ trợ (số trên cột: % không hỗ trợ; vạch: KTC 95%)", fontsize=10)
     ax.legend(fontsize=7.5, ncol=2, loc="lower left")
     fig.tight_layout()
-    fig.savefig(OUTPUTS / "hinh" / "H7_10.png", dpi=ms.DPI)
+    kieu_hinh.doi_ky_hieu(fig)
+    fig.savefig(OUTPUTS / "hinh" / "H7_10.png", dpi=ms.DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 

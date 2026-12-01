@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src.hinh import kieu_hinh  # noqa: F401  (đặt kiểu hình chung)
+from src.hinh import kieu_hinh  # đặt kiểu hình chung; đổi ký hiệu trước khi lưu
 from src.hinh import mau_sac as ms
 from src.tien_ich import OUTPUTS
 
@@ -38,7 +38,8 @@ def ve() -> None:
             f"P* < 0: {100 * (s2 < 0).mean():.1f}%".replace(".", ","), transform=ax.transAxes, ha="right", fontsize=8)
     ax.legend(fontsize=7.5, loc="upper left")
     fig.tight_layout()
-    fig.savefig(OUTPUTS / "hinh" / "H7_9.png", dpi=ms.DPI)
+    kieu_hinh.doi_ky_hieu(fig)
+    fig.savefig(OUTPUTS / "hinh" / "H7_9.png", dpi=ms.DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 

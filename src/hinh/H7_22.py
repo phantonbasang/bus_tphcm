@@ -17,7 +17,7 @@ import pandas as pd
 
 from src.danh_gia.e1_pareto import _lich
 from src.du_lieu.lich_ngay import LICH_CHINH
-from src.hinh import kieu_hinh  # noqa: F401  (đặt kiểu hình chung)
+from src.hinh import kieu_hinh  # đặt kiểu hình chung; đổi ký hiệu trước khi lưu
 from src.hinh import mau_sac as ms
 from src.tien_ich import OUTPUTS
 
@@ -71,7 +71,8 @@ def ve() -> None:
                   ["A", "B", "đi bộ"], fontsize=8, loc="upper right")
     fig.suptitle("Ca vi phạm K4 tiêu biểu: W_A, W_B nằm hai bên một ranh giới bậc 50 m (★ điểm đi, ■ điểm đến)", fontsize=11)
     fig.tight_layout()
-    fig.savefig(OUTPUTS / "hinh" / "H7_22.png", dpi=ms.DPI)
+    kieu_hinh.doi_ky_hieu(fig)
+    fig.savefig(OUTPUTS / "hinh" / "H7_22.png", dpi=ms.DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 

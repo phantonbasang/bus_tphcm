@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from src.hinh import kieu_hinh  # noqa: F401  (đặt kiểu hình chung)
+from src.hinh import kieu_hinh  # đặt kiểu hình chung; đổi ký hiệu trước khi lưu
 from src.hinh import mau_sac as ms
 from src.tien_ich import OUTPUTS
 
@@ -31,6 +31,7 @@ def ve() -> None:
         ax.set_xlabel("m (hệ số đi bộ)")
     truc[0].set_ylabel("P (phút mỗi lần chuyển)")
     fig.colorbar(hm, ax=truc, label="% cặp đạt bậc đi bộ của B")
+    kieu_hinh.doi_ky_hieu(fig)
     fig.savefig(OUTPUTS / "hinh" / "H7_11.png", dpi=ms.DPI, bbox_inches="tight")
     plt.close(fig)
 
