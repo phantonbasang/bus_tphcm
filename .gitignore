@@ -25,3 +25,7 @@ web/tests/node_modules/
 web/frontend/tools/
 # Nhật ký chạy tạm của kiểm thử web (kết quả nằm ở W*.md, W*.csv)
 web/tests/ket_qua/log_*.txt
+
+# Khóa luận: tệp tạm và toàn văn bài báo (có bản quyền, chỉ dùng để máy so câu gốc)
+luan_van/_tam/
+luan_van/tai_lieu/toan_van/

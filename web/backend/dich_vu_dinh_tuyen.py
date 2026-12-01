@@ -58,6 +58,11 @@ TOC_DO_XE_OM_KMH = 20.0      # tốc độ trung bình xe máy trong đô thị 
 PHUT_DON_XE = 5              # thời gian gọi và chờ xe (giả định)
 KHONG_CHAY = 10**7           # giờ gán cho chuyến của tuyến bị tránh (tranh_tuyen): không bao giờ đi được
 HE_SO_DUONG_VONG = 1.3       # khi chỉ có khoảng cách đường thẳng (điểm cách trạm trên 3 km): quãng đường ≈ 1,3 × đường thẳng
+# Giờ hoạt động của trạm (tiện ích hiển thị của web, không thuộc mô hình đã kiểm định): trạm "đang hoạt động" lúc g nếu còn
+# chuyến lên xe từ g trở đi và chuyến đầu ngày không muộn hơn g quá NGUONG_CHUA_CHAY_PHUT. Không trạm nào quanh điểm đi đang
+# hoạt động (vd 01:00, 23:00) thì web không đề xuất lộ trình (trang_thai "ngoai_gio_hoat_dong"), chỉ báo giờ chạy của các trạm.
+NGUONG_CHUA_CHAY_PHUT = 30
+SO_TRAM_BAO_GIO = 8          # số trạm gần điểm đi (gần trước) ghi kèm giờ hoạt động
 
 
 def doi_gio(giay) -> str:
@@ -121,6 +126,7 @@ class DichVuDinhTuyen:
         self.mang = MangDiBo.nap(TEP_MANG)
         self.mang._chuan_bi()
         self.bo_tim = {loai: TimTuToaDo(self.lich[loai], self.mang) for loai in NAM_LOAI_NGAY}
+        self.gio_tram = {loai: self._tinh_gio_tram(self.lich[loai]) for loai in NAM_LOAI_NGAY}
         self.khoa = threading.Lock()
         self.giay_nap = time.perf_counter() - t0
 
@@ -244,6 +250,168 @@ class DichVuDinhTuyen:
                        "phut_di_bo": int(np.ceil(m / self.ts.toc_do_di_bo / 60))})
         return ra
 
+    # ------------------------------------------------------------------ giờ hoạt động của trạm (tiện ích hiển thị)
+    @staticmethod
+    def _tinh_gio_tram(lich) -> dict:
+        """Giờ hoạt động của mỗi trạm theo lịch một loại ngày (giây; không có thì inf, -inf):
+        dau, cuoi: chuyến đầu, chuyến cuối lên được xe (chuyến của chính ngày đó; bỏ trạm cuối tuyến, trạm không cho lên);
+        cuoi_dem: chuyến cuối lên được xe sau nửa đêm của các chuyến hôm trước còn chạy (giờ từ 00:00);
+        den_dau, den_cuoi: chuyến đầu, chuyến cuối xuống được xe ở trạm (chuyến của chính ngày đó)."""
+        n = lich.so_tram
+        kq = {"dau": np.full(n, np.inf), "cuoi": np.full(n, -np.inf), "cuoi_dem": np.full(n, -np.inf),
+              "den_dau": np.full(n, np.inf), "den_cuoi": np.full(n, -np.inf)}
+        for r in range(lich.so_tuyen):
+            lech = np.asarray(lich.lech_ngay[r])
+            tram = np.asarray(lich.tuyen_tram[r])
+            len_xe = np.asarray(lich.tuyen_len[r], dtype=bool).copy()
+            len_xe[-1] = False
+            xuong = np.asarray(lich.tuyen_xuong[r], dtype=bool).copy()
+            xuong[0] = False
+            gd = np.asarray(lich.gio_di[r], dtype=np.float64)
+            gt = np.asarray(lich.gio_den[r], dtype=np.float64)
+            if (lech == 0).any() and len_xe.any():
+                g = gd[lech == 0][:, len_xe]
+                np.minimum.at(kq["dau"], tram[len_xe], g.min(axis=0))
+                np.maximum.at(kq["cuoi"], tram[len_xe], g.max(axis=0))
+            if (lech == 0).any() and xuong.any():
+                g = gt[lech == 0][:, xuong]
+                np.minimum.at(kq["den_dau"], tram[xuong], g.min(axis=0))
+                np.maximum.at(kq["den_cuoi"], tram[xuong], g.max(axis=0))
+            if (lech == -1).any() and len_xe.any():
+                np.maximum.at(kq["cuoi_dem"], tram[len_xe], gd[lech == -1][:, len_xe].max(axis=0))
+        return kq
+
+    @staticmethod
+    def gio_hien(giay) -> str | None:
+        """Giờ để hiển thị: quá nửa đêm (giờ GTFS từ 24:00) ghi '00:15 hôm sau'."""
+        if not np.isfinite(giay):
+            return None
+        giay = int(giay)
+        return f"{doi_gio(giay - 86400)} hôm sau" if giay >= 86400 else doi_gio(giay)
+
+    def tinh_trang_tram(self, loai: str, ma: str, g: int) -> dict:
+        """Giờ hoạt động của một trạm theo loại ngày và tình trạng lúc g:
+        dang_chay | het_chuyen (chuyến cuối trước g) | chua_chay (chuyến đầu sau g quá ngưỡng) | khong_co_chuyen (cả ngày)."""
+        p = self.chi_so[loai].get(str(ma))
+        gt = self.gio_tram[loai]
+        dau, cuoi, dem = (gt["dau"][p], gt["cuoi"][p], gt["cuoi_dem"][p]) if p is not None else (np.inf, -np.inf, -np.inf)
+        if 0 <= g <= dem:                      # sau nửa đêm, chuyến của hôm trước còn chạy qua trạm
+            tt = "dang_chay"
+        elif not np.isfinite(dau):
+            tt = "khong_co_chuyen"
+        elif g > cuoi:
+            tt = "het_chuyen"
+        elif dau > g + NGUONG_CHUA_CHAY_PHUT * 60:
+            tt = "chua_chay"
+        else:
+            tt = "dang_chay"
+        return {"gio_dau": self.gio_hien(dau), "gio_cuoi": self.gio_hien(cuoi), "tinh_trang": tt,
+                "chuyen_dem_den": self.gio_hien(dem) if 0 <= g <= dem else None,
+                "_dau": float(dau), "_cuoi": float(cuoi)}
+
+    def tram_quanh_diem_den(self, loai: str, toa_den: tuple, ma_tram_den) -> list[tuple[str, float]]:
+        """Các trạm quanh điểm đến (trong bán kính đi bộ), gần trước: [(mã trạm, mét)]."""
+        return self.tram_quanh_diem_di(loai, toa_den, ma_tram_den)
+
+    def bao_gio_toi_den(self, loai: str, cac_tram: list[tuple[str, float]]) -> dict:
+        """Giờ có xe tới các trạm quanh điểm đến (chuyến đầu, chuyến cuối xuống được xe), để giải thích khi không có lộ trình."""
+        gt = self.gio_tram[loai]
+        the = []
+        for ma, met in cac_tram:
+            p = self.chi_so[loai].get(ma)
+            t = self.tram_theo_ma.get(ma, {"ten": ma, "ma_hien_thi": ma})
+            the.append({"ma": ma, "ten": t["ten"], "ma_hien_thi": t["ma_hien_thi"], "met": int(round(met)),
+                        "gio_dau": self.gio_hien(gt["den_dau"][p]), "gio_cuoi": self.gio_hien(gt["den_cuoi"][p]),
+                        "_cuoi": float(gt["den_cuoi"][p])})
+        co = [t for t in the if np.isfinite(t["_cuoi"])]
+        muon = max(co, key=lambda t: (t["_cuoi"], -t["met"])) if co else None
+        bo = lambda t: {k: v for k, v in t.items() if not k.startswith("_")} if t else None
+        return {"so_tram": len(the), "tram_den": [bo(t) for t in the[:SO_TRAM_BAO_GIO]], "muon_nhat": bo(muon)}
+
+    def tram_quanh_diem_di(self, loai: str, toa_di: tuple, ma_tram_di) -> list[tuple[str, float]]:
+        """Các trạm thuật toán được đi bộ ra lên xe (trong bán kính đi bộ), gần trước: [(mã trạm, mét)].
+        Điểm đi là trạm: chính trạm đó và các trạm đi bộ tới được từ nó; điểm đi là tọa độ: trạm trong bán kính theo đường phố."""
+        lich, r = self.lich[loai], self.ts.ban_kinh_di_bo
+        if ma_tram_di is not None:
+            a = self.chi_so[loai][str(ma_tram_di)]
+            ke, met = np.asarray(lich.di_bo_tram[a]), np.asarray(lich.di_bo_met[a], dtype=np.float64)
+            ds = [(str(ma_tram_di), 0.0)] + [(str(lich.ma_tram[p]), float(m)) for p, m in zip(ke, met) if m <= r and p < lich.so_tram]
+        else:
+            tram, met = self.bo_tim[loai].tram_trong_ban_kinh(*toa_di, r)
+            ds = [(str(lich.ma_tram[p]), float(m)) for p, m in zip(tram.tolist(), met.tolist())]
+        gap = {}
+        for ma, m in ds:
+            gap[ma] = min(m, gap.get(ma, np.inf))
+        return sorted(gap.items(), key=lambda x: (x[1], x[0]))
+
+    def bao_gio_hoat_dong(self, loai: str, cac_tram: list[tuple[str, float]], g: int) -> dict:
+        """Giờ hoạt động của các trạm quanh điểm đi lúc g: còn trạm nào đang hoạt động không, chuyến sớm nhất còn trong ngày,
+        chuyến đầu ngày theo từng loại ngày (để gợi ý tìm sáng hôm sau)."""
+        the = []
+        for ma, met in cac_tram:
+            t = self.tram_theo_ma.get(ma, {"ten": ma, "ma_hien_thi": ma})
+            the.append({"ma": ma, "ten": t["ten"], "ma_hien_thi": t["ma_hien_thi"], "met": int(round(met)),
+                        **self.tinh_trang_tram(loai, ma, g)})
+        con_chay = any(t["tinh_trang"] == "dang_chay" for t in the)
+        sau = [t for t in the if t["tinh_trang"] == "chua_chay"]
+        som = min(sau, key=lambda t: (t["_dau"], t["met"])) if sau else None
+        co_chuyen = [t for t in the if np.isfinite(t["_cuoi"])]
+        muon = max(co_chuyen, key=lambda t: (t["_cuoi"], -t["met"])) if co_chuyen else None
+        theo_loai = {}
+        for l in NAM_LOAI_NGAY:
+            dau = [self.tinh_trang_tram(l, ma, 0)["_dau"] for ma, _ in cac_tram]
+            theo_loai[l] = self.gio_hien(min(dau)) if dau and np.isfinite(min(dau)) else None
+        bo = lambda t: {k: v for k, v in t.items() if not k.startswith("_")} if t else None
+        return {"gio": doi_gio(g), "nguong_phut": NGUONG_CHUA_CHAY_PHUT, "con_chay": con_chay,
+                "so_tram": len(the), "tram_di": [bo(t) for t in the[:SO_TRAM_BAO_GIO]],
+                "som_nhat": bo(som), "chuyen_som_nhat": som["gio_dau"] if som else None,
+                "muon_nhat": bo(muon), "chuyen_dau_theo_loai": theo_loai}
+
+    def them_gio_tram_len(self, kq: dict) -> dict:
+        """Mỗi chặng xe của mọi lộ trình: giờ hoạt động của trạm lên xe (gio_tram_len), để ghi 'trạm có chuyến từ … đến …'."""
+        if kq.get("trang_thai") != "co_hanh_trinh":
+            return kq
+        loai = kq["dau_vao"]["loai_ngay"]
+        for pa in kq["phuong_an"].values():
+            for ch in pa["cac_chang"]:
+                if ch["loai"] == "xe" and "gio_tram_len" not in ch:
+                    gl = self.tinh_trang_tram(loai, ch["cac_tram"][0].get("ma", ""), 0)
+                    ch["gio_tram_len"] = {"gio_dau": gl["gio_dau"], "gio_cuoi": gl["gio_cuoi"]}
+        return kq
+
+    def _kiem_ngoai_gio(self, tra_ve: dict, loai: str, g: int):
+        """Cờ ngoai_gio_hoat_dong (web không đề xuất lộ trình, chỉ báo giờ chạy) khi:
+        - không trạm nào quanh điểm đi đang hoạt động lúc g (vd 01:00, 23:30); hoặc
+        - lộ trình nhanh nhất phải lên xe ở trạm chưa bắt đầu hoặc đã hết giờ hoạt động lúc người dùng ra tới trạm (vd hỏi
+          00:20 mà chuyến đi được sớm nhất là 04:36): tức là phải chờ qua đêm.
+        Kết quả của thuật toán (trang_thai, phuong_an) giữ nguyên để kiểm thử W1–W3 vẫn so được với nghiên cứu; front-end thấy
+        cờ thì không hiện lộ trình. lo_trinh_som_nhat: chuyến sớm nhất đi được, để gợi ý tìm lại đúng giờ đó."""
+        gh = tra_ve.get("gio_hoat_dong")
+        ngoai = bool(gh) and not gh["con_chay"]
+        if tra_ve.get("trang_thai") == "co_hanh_trinh":
+            pa, t = tra_ve["phuong_an"]["F"], g
+            for ch in pa["cac_chang"]:
+                if ch["loai"] == "xe":
+                    break
+                t += ch.get("giay", 0)
+            else:
+                ch = None
+            if ch is not None:
+                tt = self.tinh_trang_tram(loai, ch["cac_tram"][0]["ma"], t)
+                if tt["tinh_trang"] in ("chua_chay", "het_chuyen"):
+                    gio_len = int(ch["_goc"]["gio_len"])
+                    ra_tram = (t - g) + int(self.ts.dem_len_xe)     # đi bộ ra trạm + đệm lên xe của mô hình
+                    di = (gio_len - ra_tram) // 60 * 60                  # làm tròn xuống phút: đi lúc đó kịp chuyến
+                    tra_ve["lo_trinh_som_nhat"] = {
+                        "gio_di": self.gio_hien(di), "gio_len": self.gio_hien(gio_len),
+                        "hom_sau": gio_len >= 86400, "so_tuyen": ch["so_tuyen"], "tram": ch["cac_tram"][0]["ten"],
+                        "ma_hien_thi": ch["cac_tram"][0].get("ma_hien_thi", ""),
+                        "gio_dau_tram": tt["gio_dau"], "gio_cuoi_tram": tt["gio_cuoi"],
+                        "_gio_len": gio_len, "_ra_tram": ra_tram}
+                    ngoai = True
+        if ngoai:
+            tra_ve["ngoai_gio_hoat_dong"] = True
+
     def tim(self, vi_do_di, kinh_do_di, vi_do_den, kinh_do_den, gio="07:00", loai_ngay="T4",
             ma_tram_di=None, ma_tram_den=None, day_du=False, xa_tram=True, gio_giay=None, tranh_tuyen=None) -> dict:
         """API /api/tim. Trả về cùng dạng front-end dùng (phuong_an, nhom_trung, mo_rong, thuat_toan...).
@@ -274,6 +442,11 @@ class DichVuDinhTuyen:
                               "ban_kinh": int(self.ts.ban_kinh_di_bo), "noi_ti_le": self.dn.noi},
                   "met_duong_thang": round(float(np.hypot(x1 - x2, y1 - y2)), 1),
                   "dinh_nghia": {"ma": self.ma_dinh_nghia, "sha256": self.bam_dinh_nghia, "ngay_du_lieu": NGAY_DU_LIEU}}
+        # Giờ hoạt động của các trạm quanh điểm đi (thông tin hiển thị; kết quả thuật toán bên dưới giữ nguyên)
+        with self.khoa:
+            quanh = self.tram_quanh_diem_di(loai_ngay, toa_di, ma_tram_di)
+        if quanh:
+            tra_ve["gio_hoat_dong"] = self.bao_gio_hoat_dong(loai_ngay, quanh, g)
         with self.khoa:
             if ma_tram_di is not None and ma_tram_den is not None:
                 a, b = self.chi_so[loai_ngay][str(ma_tram_di)], self.chi_so[loai_ngay][str(ma_tram_den)]
@@ -300,6 +473,13 @@ class DichVuDinhTuyen:
                                              tranh_tuyen)
                 finally:
                     bo_tim._tra_lai(self.ts)
+        if not tranh_tuyen:
+            self._kiem_ngoai_gio(tra_ve, loai_ngay, g)
+        if tra_ve.get("trang_thai") == "khong_co_hanh_trinh":      # để giải thích: xe tới các trạm quanh điểm đến chạy tới mấy giờ
+            with self.khoa:
+                quanh_den = self.tram_quanh_diem_den(loai_ngay, toa_den, ma_tram_den)
+            if quanh_den:
+                tra_ve["gio_toi_den"] = self.bao_gio_toi_den(loai_ngay, quanh_den)
         if tra_ve.get("trang_thai") == "khong_co_tram_gan" and xa_tram:
             tra_ve = self._tim_xa_tram(tra_ve, g, loai_ngay, toa_di, toa_den, ma_tram_di, ma_tram_den, day_du, tranh_tuyen)
         if tranh_tuyen:
@@ -321,8 +501,23 @@ class DichVuDinhTuyen:
         toán đã kiểm định cho phần xe buýt; nếu điểm đi xa trạm thì giờ lên ở trạm = giờ đi + thời gian xe ôm ước lượng.
         Trả về kết quả có lộ trình (mo_rong.ket_qua = "doan_xa_tram"), hoặc tra_ve cũ nếu không trạm nào có lộ trình."""
         mr = tra_ve["mo_rong"]
-        cap = [(a, b) for a in (mr["diem_di"] or [None]) for b in (mr["diem_den"] or [None])]
+        # Giờ hoạt động của các trạm gần nhất. Trạm gần điểm đi xét lúc tới trạm (giờ đi + xe ôm); trạm không hoạt động lúc đó
+        # bị bỏ qua và được ghi lại để web nói rõ vì sao đề xuất trạm xa hơn.
+        for t in mr["diem_di"] or []:
+            t.update({k: v for k, v in self.tinh_trang_tram(loai_ngay, t["ma"], g + self.uoc_luong_xe_om(t)["giay"]).items()
+                      if not k.startswith("_")})
+        for t in mr["diem_den"] or []:
+            tt = self.tinh_trang_tram(loai_ngay, t["ma"], 0)
+            t.update({"gio_dau": tt["gio_dau"], "gio_cuoi": tt["gio_cuoi"]})
+        cap = [(a, b) for a in (mr["diem_di"] or [None]) for b in (mr["diem_den"] or [None])
+               if a is None or a["tinh_trang"] == "dang_chay"]
         cap.sort(key=lambda p: sum(t["met"] for t in p if t))
+        quanh = [(t["ma"], t["met"]) for t in mr["diem_di"] or []]
+        if quanh:
+            tra_ve["gio_hoat_dong"] = {**self.bao_gio_hoat_dong(loai_ngay, quanh, g), "xa_tram": True}
+        if mr["diem_di"] and not cap:      # mọi trạm gần nhất của điểm đi đều không hoạt động lúc này
+            tra_ve["ngoai_gio_hoat_dong"] = True
+            return tra_ve
         for a, b in cap:
             xo_di = self.uoc_luong_xe_om(a) if a else None
             xo_den = self.uoc_luong_xe_om(b) if b else None
@@ -334,8 +529,15 @@ class DichVuDinhTuyen:
                               gio_giay=g + (xo_di["giay"] if xo_di else 0))
             except ValueError:          # trạm gần nhất của hai đầu trùng nhau
                 continue
+            if kq.get("ngoai_gio_hoat_dong"):          # chỉ có lộ trình chờ qua đêm từ trạm này: không dùng
+                if "lo_trinh_som_nhat" in kq and "lo_trinh_som_nhat" not in tra_ve:
+                    lo = dict(kq["lo_trinh_som_nhat"])
+                    lo["gio_di"] = self.gio_hien((lo["_gio_len"] - lo["_ra_tram"] - (xo_di["giay"] if xo_di else 0)) // 60 * 60)
+                    tra_ve["lo_trinh_som_nhat"] = lo
+                continue
             if kq.get("trang_thai") != "co_hanh_trinh":
                 continue
+            kq.pop("gio_hoat_dong", None)      # của trạm thay cho điểm đi (khoảng cách tính từ trạm), không phải của điểm đi
             kq.update({"dau_vao": tra_ve["dau_vao"], "met_duong_thang": tra_ve["met_duong_thang"],
                        "trang_thai_mo_hinh": "khong_co_tram_gan", "che_do": "xa_tram",
                        "so_tram_gan_diem_di": tra_ve["so_tram_gan_diem_di"],
@@ -347,6 +549,8 @@ class DichVuDinhTuyen:
                              "gia_dinh": {"toc_do_kmh": TOC_DO_XE_OM_KMH, "phut_don_xe": PHUT_DON_XE,
                                           "he_so_duong_vong": HE_SO_DUONG_VONG}}
             return kq
+        if "lo_trinh_som_nhat" in tra_ve:      # chỉ có lộ trình chờ qua đêm: không đề xuất, báo giờ hoạt động
+            tra_ve["ngoai_gio_hoat_dong"] = True
         return tra_ve
 
     def gan_doan_xa_tram(self, kq: dict) -> dict:

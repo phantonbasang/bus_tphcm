@@ -104,6 +104,7 @@ export const ngayHomNay = () => ngayISO(new Date())
 export const hopLeNgay = (iso) => /^\d{4}-\d{2}-\d{2}$/.test(iso ?? '') && !Number.isNaN(docNgay(iso).getTime())
 export const thuCuaNgay = (iso) => TEN_THU[docNgay(iso).getDay()]
 export const loaiNgayCuaNgay = (iso) => LICH_THEO_THU[docNgay(iso).getDay()]
+export const themNgay = (iso, soNgay) => { const d = docNgay(iso); d.setDate(d.getDate() + soNgay); return ngayISO(d) }
 export const ngoaiHieuLuc = (iso) => iso < HIEU_LUC_LICH.tu || iso > HIEU_LUC_LICH.den
 // Ngày gần nhất (từ hôm nay) có loại lịch cho trước, vd 'T4' -> thứ Ba/Tư/Năm gần nhất
 export function ngayGanNhatCuaLoai(loai, tu = ngayHomNay()) {

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { DiBoTungDoan, TheTuyen } from './ThanhPhuongAn.jsx'
 import XeLan from './XeLan.jsx'
+import { BaoNgoaiGio, GhiChuGioTram } from './GioHoatDong.jsx'
 import { TEN_LOAI_NGAY, chenhChu, chuyenTuyenChu, congPhut, tenPhuongAn, kmVN, mauNet, phutTuGio, soVN, tienVN } from '../tien_ich.js'
 
 // Chi tiết hành trình của phương án đang chọn, dạng dòng thời gian:
@@ -10,10 +11,6 @@ const BAO_TRANG_THAI = {
   khong_co_tram_gan: {
     tieu_de: 'Không có trạm xe buýt trong 500 m đi bộ',
     chu: 'Từ các trạm gần nhất cũng không có chuyến xe buýt phù hợp vào giờ này. Nên đi xe ôm, xe ôm công nghệ hoặc taxi; hoặc bấm một trạm gần nhất ở khung phía trên và thử giờ khác.',
-  },
-  khong_co_hanh_trinh: {
-    tieu_de: 'Không tìm được hành trình',
-    chu: 'Không có chuyến xe buýt phù hợp vào giờ và loại ngày này. Thử giờ khác (xe buýt thường chạy khoảng 05:00–21:00) hoặc loại ngày khác.',
   },
 }
 
@@ -121,7 +118,10 @@ function nhomTen(ketQua, ma) {
   return (ketQua.nhom_trung.find((n) => n[0] === ma) ?? [ma]).map(tenPhuongAn).join(', ')
 }
 
-export default function ChiTiet({ ketQua, dangChon, tenDiemDi, tenDiemDen, onSaoChep, daSaoChep }) {
+export default function ChiTiet({ ketQua, dangChon, tenDiemDi, tenDiemDen, onSaoChep, daSaoChep, ngay, onTimLai }) {
+  if (ketQua.trang_thai === 'ngoai_gio_hoat_dong' || ketQua.trang_thai === 'khong_co_hanh_trinh') {
+    return <BaoNgoaiGio ketQua={ketQua} ngay={ngay} onTimLai={onTimLai} />
+  }
   if (ketQua.trang_thai !== 'co_hanh_trinh') {
     const bao = BAO_TRANG_THAI[ketQua.trang_thai] ?? { tieu_de: 'Không có kết quả', chu: ketQua.trang_thai }
     return (
@@ -217,11 +217,7 @@ export default function ChiTiet({ ketQua, dangChon, tenDiemDi, tenDiemDen, onSao
           Lộ trình khác của <b className="text-chu">{nhomTen(ketQua, pa.la_lua_chon_cua)}</b> · {chenhChu(pa.cham_hon_giay)} so với lộ trình đề xuất
         </p>
       )}
-      {(pa.gio_di >= '20:30' || pa.gio_di < '05:00') && (
-        <p className="mb-3.5 rounded-lg bg-canh-nen px-3 py-2 text-xs leading-relaxed text-canh">
-          Gần hết giờ hoạt động: nhiều tuyến chỉ chạy tới khoảng 21:00–22:00 và thưa chuyến. Nên kiểm tra giờ chuyến cuối ở trang Tuyến.
-        </p>
-      )}
+      <GhiChuGioTram ketQua={ketQua} pa={pa} />
 
       <ol className="flex flex-col">
         <DongTram gio={pa.gio_di} mau="#007550" ten={tenDiemDi} dam />

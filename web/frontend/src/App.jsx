@@ -7,6 +7,7 @@ import TrangTuyen from './components/TrangTuyen.jsx'
 import TrangTram from './components/TrangTram.jsx'
 import DauTrang, { Logo, MucChinh } from './components/DauTrang.jsx'
 import { layTenDiem, timDuong } from './api.js'
+import { khoangGio, lyDoTram } from './components/GioHoatDong.jsx'
 import {
   CAC_PHUONG_AN, VI_DU, docThamSoUrl, gioHienTai, kmVN, loaiNgayCuaNgay, ngayGanNhatCuaLoai, ngayHomNay, taoUrl, trongVung,
 } from './tien_ich.js'
@@ -51,17 +52,28 @@ const maTram = (d) => (d?.loai === 'tram' && d.ma ? String(d.ma) : null)
 
 // Điểm đi / điểm đến không có trạm nào trong 500 m đi bộ: theo mô hình đã kiểm định thì không có hành trình.
 // Hiện các trạm gần nhất (khoảng cách theo đường phố) để người dùng chọn làm điểm đi / điểm đến rồi tìm lại.
-function BaoMoRong({ moRong, onDungTram }) {
+function BaoMoRong({ moRong, loaiNgay, onDungTram }) {
   if (moRong.ket_qua === 'doan_xa_tram') {
-    const doan = [['điểm đi', moRong.xe_om_di], ['điểm đến', moRong.xe_om_den]].filter(([, x]) => x)
+    const doan = [['di', 'điểm đi', moRong.xe_om_di, moRong.diem_di], ['den', 'điểm đến', moRong.xe_om_den, moRong.diem_den]]
+      .filter(([, , x]) => x)
     return (
       <div role="status" className="mb-3 rounded-2xl border border-[#F6D9A8] bg-canh-nen px-4 py-2.5 text-[13px] leading-relaxed text-canh"
            title="Không có trạm trong 500 m đi bộ. Thời gian xe ôm là ước lượng (20 km/giờ, cộng 5 phút gọi xe)">
-        {doan.map(([nhan, x]) => (
-          <p key={nhan}>
-            Trạm gần {nhan} nhất <b>{x.tram.ten_tram}</b> cách {kmVN(x.met)} · xe ôm ~{x.phut}′
-          </p>
-        ))}
+        {doan.map(([loai, nhan, x, ds]) => {
+          // Điểm đi: các trạm gần hơn trạm được chọn mà không dùng được (hết chuyến, chưa có chuyến, không có tuyến tới điểm đến)
+          const boQua = loai === 'di' ? (ds ?? []).filter((t) => t.ma !== x.tram.ma && t.met < x.tram.met) : []
+          return (
+            <div key={loai}>
+              {boQua.map((t) => (
+                <p key={t.ma}>Trạm gần {nhan} nhất <b>{t.ten_tram}</b> (cách {kmVN(t.met)}) {lyDoTram(t, loaiNgay)}.</p>
+              ))}
+              <p>
+                {boQua.length > 0 ? 'Nên ra trạm' : `Trạm gần ${nhan} nhất`} <b>{x.tram.ten_tram}</b> cách {kmVN(x.met)} · xe ôm ~{x.phut}′
+                {x.tram.gio_dau && <> · trạm {khoangGio(x.tram)}</>}
+              </p>
+            </div>
+          )
+        })}
       </div>
     )
   }
@@ -70,7 +82,7 @@ function BaoMoRong({ moRong, onDungTram }) {
   return (
     <div role="status" className="mb-3 rounded-2xl border border-[#F6D9A8] bg-canh-nen px-4 py-3 text-[13px] leading-relaxed text-canh">
       <p className="font-bold">Không có trạm xe buýt trong {moRong.ban_kinh} m đi bộ</p>
-      <p className="mt-1">Giờ này các trạm gần nhất cũng hết chuyến phù hợp. Đi xe ôm, taxi, hoặc chọn một trạm rồi thử giờ khác.</p>
+      <p className="mt-1">Giờ này từ các trạm gần nhất cũng không có chuyến phù hợp tới điểm đến (giờ chạy của từng trạm ghi bên dưới). Đi xe ôm, taxi, hoặc chọn một trạm rồi thử giờ khác.</p>
       {phan.map(([loai, nhan, ds]) => (
         <div key={loai} className="mt-2">
           <p className="font-semibold">Trạm gần {nhan} nhất:</p>
@@ -81,7 +93,8 @@ function BaoMoRong({ moRong, onDungTram }) {
                         className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-vien-dam bg-white px-3 py-2 text-left text-chu hover:bg-nhan-nhat">
                   <span className="min-w-0"><span className="block font-semibold">{t.ten_tram}</span>
                     <span className="block text-xs text-phu">Mã {t.ma_hien_thi}</span></span>
-                  <span className="shrink-0 text-right text-xs text-phu">{kmVN(t.met)}{t.theo_duong_pho ? '' : ' (đường thẳng)'}<br />~{t.phut_di_bo} phút đi bộ</span>
+                  <span className="shrink-0 text-right text-xs text-phu">{kmVN(t.met)}{t.theo_duong_pho ? '' : ' (đường thẳng)'}<br />~{t.phut_di_bo} phút đi bộ
+                    {t.gio_dau && <><br />chuyến {t.gio_dau}–{t.gio_cuoi}</>}</span>
                 </button>
               </li>
             ))}
@@ -186,7 +199,12 @@ export default function App() {
         vi_do_den: dv.diemDen.vi_do, kinh_do_den: dv.diemDen.kinh_do,
         gio, loai_ngay: dv.loaiNgay, ma_tram_di: maTram(dv.diemDi), ma_tram_den: maTram(dv.diemDen),
       }
-      const duLieu = await timDuong(yeuCau)
+      const goc = await timDuong(yeuCau)
+      // Ngoài giờ hoạt động (đêm khuya, rạng sáng, hoặc chỉ có lộ trình chờ qua đêm): back-end vẫn trả kết quả thuật toán,
+      // web không đề xuất lộ trình mà chỉ báo giờ chạy của các trạm và gợi ý tìm lại đúng giờ có xe.
+      const duLieu = goc.ngoai_gio_hoat_dong
+        ? { ...goc, trang_thai: 'ngoai_gio_hoat_dong', trang_thai_thuat_toan: goc.trang_thai, phuong_an: undefined, nhom_trung: undefined }
+        : goc
       setKetQua({ khoa, duLieu })
       if (duLieu.trang_thai === 'co_hanh_trinh' && window.matchMedia('(max-width: 767px)').matches) {
         setTimeout(() => vungKetQua.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
@@ -230,6 +248,12 @@ export default function App() {
     setPhuongAn(ma)
     // Chỉ nhớ ưu tiên F, A, B; các lộ trình cùng giờ đến khác tuyến (F1, B1…) chỉ có trong một lần tìm
     if (CAC_PHUONG_AN.some((p) => p.ma === ma)) ghiUuTien(ma)
+  }
+
+  // Ngoài giờ hoạt động: tìm lại đúng giờ có xe (cùng ngày, hoặc sáng hôm sau khi đã hết chuyến)
+  function timLucKhac(gio, ngayMoi = ngay) {
+    setCheDoGio('chon'); setGioChon(gio); setNgay(ngayMoi)
+    thucHienTim({ ...dauVao, cheDoGio: 'chon', gioChon: gio, loaiNgay: loaiNgayCuaNgay(ngayMoi) })
   }
 
   // Dùng trạm gần nhất (khi điểm ngoài 500 m) làm điểm đi / điểm đến rồi tìm lại ngay
@@ -348,7 +372,9 @@ export default function App() {
 
           <div ref={vungKetQua} className="scroll-mt-2 px-6 pt-5">
             {dangTim && <KhungChoKetQua />}
-            {!dangTim && kq?.mo_rong && <BaoMoRong moRong={kq.mo_rong} onDungTram={dungTramGan} />}
+            {!dangTim && kq?.mo_rong && kq.trang_thai !== 'ngoai_gio_hoat_dong' && (
+              <BaoMoRong moRong={kq.mo_rong} loaiNgay={kq.dau_vao.loai_ngay} onDungTram={dungTramGan} />
+            )}
             {!dangTim && kq?.trang_thai === 'co_hanh_trinh' && (
               <DanhSachLoTrinh ketQua={kq} dangChon={dangChon} onChon={chonPhuongAn} theoGioThuc={cheDoGio === 'bay_gio'} />
             )}
@@ -357,7 +383,7 @@ export default function App() {
           {kq && !dangTim && (
             <div className="mt-[18px] border-t border-vien px-6 pb-8 pt-5">
               <ChiTiet ketQua={kq} dangChon={dangChon} tenDiemDi={tenDi} tenDiemDen={tenDen}
-                       onSaoChep={saoChepDuongDan} daSaoChep={daSaoChep} />
+                       onSaoChep={saoChepDuongDan} daSaoChep={daSaoChep} ngay={ngay} onTimLai={timLucKhac} />
             </div>
           )}
           {!kq && <div className="pb-8" />}

@@ -48,7 +48,7 @@ def ve() -> None:
         ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.01", fc=mau, ec=kh.MAU_MO))
         ax.text(x, y + 0.055, tieu_de, ha="center", va="center", fontsize=9, fontweight="bold")
         ax.text(x, y - 0.035, noi_dung, ha="center", va="center", fontsize=7.8)
-        ax.text(x + w / 2 - 0.005, y - h / 2 + 0.012, buoc, ha="right", va="bottom", fontsize=7, color=kh.MAU_MO)
+        ax.text(x + w / 2 - 0.005, y - h / 2 + 0.012, f"Bước {i + 1}", ha="right", va="bottom", fontsize=7, color=kh.MAU_MO)
     for a, b in mui:
         (x1, y1), (x2, y2) = vi_tri[a], vi_tri[b]
         if abs(y1 - y2) < 1e-9:
