@@ -4,11 +4,11 @@ Khóa luận: *Xây dựng hệ thống trợ lý thông minh hỗ trợ tìm ki
 
 Với một truy vấn (trạm đi, trạm đến, giờ xuất phát), hệ thống tìm mọi hành trình không bị trội theo ba tiêu chí: thời gian, số lần chuyển, quãng đi bộ. Từ tập đó nó đề xuất ba phương án: **F** (nhanh nhất), **A** (ít chuyển nhất trong giới hạn thời gian) và **B** (ít đi bộ). Phần thực nghiệm kiểm xem A và B có thật sự khác F và có ích hay không, theo một giao thức đã khóa trước khi chạy.
 
-Tài liệu gốc (đọc theo thứ tự ưu tiên khi mâu thuẫn):
+Kế hoạch thực nghiệm đã khóa nằm trong thư mục `giao_thuc/`:
 
-1. `LuanVanF_Brief-GiaoThucThucNghiem_v2.md`: mẫu, thực nghiệm, giả thuyết, phép kiểm thống kê.
-2. `LuanVanF_Brief-DeXuatThuatToan_v1.md`: định nghĩa, mệnh đề, phép kiểm phần mềm.
-3. `LuanVanF_Report-KeHoachLamLai3Ngay_v5.md`: kế hoạch các bước.
+1. `giao_thuc_v2.json`: quần thể, cách rút mẫu, giả thuyết, phép kiểm thống kê và ngưỡng đạt.
+2. `dinh_nghia_chot.json`: định nghĩa ba phương án F, A, B được chọn trên mẫu S1.
+3. `nhat_ky_chot.md`: mã băm SHA-256 và thời điểm khóa từng tệp.
 
 Mọi con số trong README này lấy từ `outputs/so_lieu.json`.
 
@@ -177,7 +177,7 @@ Các kết quả khác: S1 và S2 gần như trùng (F3); K1 > 50% ở cả 13 c
 
 ## 7. Kiểm thử
 
-- `tests/test_c_thuat_toan.py`: 16 phép kiểm của Brief thuật toán (so Dijkstra, vét cạn mạng nhỏ, Pareto không làm tròn, FIFO…).
+- `tests/test_c_thuat_toan.py`: phép kiểm 1 đến 16 và ba phép kiểm phụ (so Dijkstra, vét cạn mạng nhỏ, Pareto không làm tròn, FIFO…).
 - `tests/test_17_quay_dau.py`: phép kiểm 17, quy tắc quay đầu không làm đổi tập Pareto.
 - `tests/test_dai_dien.py`: quy tắc hòa.
 - `tests/test_e_thuc_nghiem.py`, `test_f1.py`, `test_x1_e8.py`, `test_x2.py`: thực nghiệm và kiểm định trên ví dụ biết trước đáp án.
