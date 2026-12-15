@@ -29,3 +29,9 @@ web/tests/ket_qua/log_*.txt
 # Khóa luận: tệp tạm và toàn văn bài báo (có bản quyền, chỉ dùng để máy so câu gốc)
 luan_van/_tam/
 luan_van/tai_lieu/toan_van/
+
+# Tài liệu làm việc nội bộ, giữ ở máy, không đưa lên repo
+CLAUDE.md
+LuanVanF_Brief-DeXuatThuatToan_v1.md
+LuanVanF_Brief-GiaoThucThucNghiem_v2.md
+LuanVanF_Report-KeHoachLamLai3Ngay_v5.md
